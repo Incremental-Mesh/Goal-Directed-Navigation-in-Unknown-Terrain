@@ -132,13 +132,20 @@ exact grid endpoints. The exporter snaps the final sample to the declared
 goal; the C++ loader applies the same interpretation to older files with
 trajectory samples. This keeps Euclidean distance a lower bound on motion cost.
 
+The exporter builds each collision trace by walking the segments between the
+stored trajectory points. An exact corner crossing advances diagonally. A
+segment that enters a neighboring cell includes that cell even for a very
+short visit. For older custom control sets, re-export the primitives and
+regenerate the matching mesh tables with `tools/Numbering configurations/run.py`.
+
 **D* Extra Lite:** Use `--mode repeated-dstar-extra-lite` with the same
-arguments as `repeated-mpaa`. The planner searches backward from the exact
-goal over directed motion primitives, preserves its tree between replans,
-cuts branches invalidated by newly observed obstacles, and reopens surviving
-frontier seeds. The mode uses lattice predecessors and does not require
-`--mesh`. The report, `result_DStarExtraLite.txt`, includes counts for
-cut nodes and reopened seeds.
+arguments as `repeated-mpaa`. The mode runs two variants on separate observed
+maps. Both search backward over the same directed motion primitives and use
+the same tree repair and tie-breaking. The lattice variant checks each incoming
+primitive separately; the endpoint mesh variant shares collision checks along
+common reversed swept-cell prefixes. Neither needs `--mesh`. The report,
+`result_DStarExtraLite.txt`, includes per-variant counts for cut nodes and
+reopened seeds.
 
 Single mode also writes `result_RevisedMeshAstar.txt` (with the same output
 prefix and result format). In C++, select `ALGO_REVISED_MESH_ASTAR` in the

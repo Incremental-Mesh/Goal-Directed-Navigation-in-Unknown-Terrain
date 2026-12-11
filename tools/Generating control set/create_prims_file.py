@@ -7,6 +7,8 @@ It also handles the generation of symmetrical primitives (rotations by 90 degree
 """
 
 from typing import List, Tuple, Optional
+from fractions import Fraction
+from pathlib import Path
 import copy  # copy.deepcopy allows deep copying of class instances including internal structures
 import math
 import matplotlib
@@ -14,11 +16,11 @@ import sys
 import numpy as np
 
 # Adjust path to point to tools/common/
-sys.path.append("../common/")
+sys.path.append(str(Path(__file__).resolve().parents[1] / "common"))
 from KC_structs import *
 from KC_graphics import *
 
-def _sample_primitive(traj: ShortTrajectory, ds: float) -> List[Tuple[float, float]]:
+def _sample_primitive(traj: ShortTrajectory, ds: float = 0.1) -> List[Tuple[float, float]]:
     # The optimizer stops within a tolerance. The lattice transition itself
     # starts at the origin and ends at the exact serialized grid pose.
     start = (0.0, 0.0)
@@ -30,32 +32,41 @@ def _sample_primitive(traj: ShortTrajectory, ds: float) -> List[Tuple[float, flo
     return points
 
 
+def _collision_trace(points: List[Tuple[float, float]]) -> List[Tuple[int, int]]:
+    """Walk the serialized polyline in order through integer-centered grid cells."""
+    # Shift the grid so floor() gives the cell index. Exact crossing times
+    # distinguish a diagonal corner crossing from a short visit to a side cell.
+    half = Fraction(1, 2)
+    grid_points = [(Fraction(x) + half, Fraction(y) + half) for x, y in points]
+    cells = [(math.floor(grid_points[0][1]), math.floor(grid_points[0][0]))]
+    for (x0, y0), (x1, y1) in zip(grid_points, grid_points[1:]):
+        if (x0, y0) == (x1, y1):
+            continue
+        times = {0, 1}
+        for start, end in ((x0, x1), (y0, y1)):
+            low, high = sorted((start, end))
+            for boundary in range(math.floor(low) + 1, math.ceil(high)):
+                times.add((boundary - start) / (end - start))
+
+        # Each open interval between crossings lies in one cell. Coincident
+        # crossings advance diagonally, as allowed by the mesh step table.
+        ordered = sorted(times)
+        for enter, leave in zip(ordered, ordered[1:]):
+            t = (enter + leave) * half
+            cell = (math.floor(y0 + t * (y1 - y0)), math.floor(x0 + t * (x1 - x0)))
+            if cell != cells[-1]:
+                cells.append(cell)
+    return cells
+
+
 def get_prim_collision(traj: ShortTrajectory) -> List[Tuple[int, int]]:
-    """
-    Calculates the collision footprint of the trajectory (collision trace).
-    Returns a list of grid cell coordinates (i, j) that the trajectory passes through.
-    
-    The cells are listed in the order they are traversed by the trajectory 
-    (sorted by their occurrence time along the curve).
-    """
-    
-    # We use a dictionary to store (i,j) pairs. 
-    # Dict keys are unique, and crucially, modern Python preserves insertion order.
-    ij_coord = {}  
-    
-    # Sample points along the trajectory with a very fine step to ensure no cell is missed
-    for x, y in _sample_primitive(traj, ds=0.01):
-        i = int(round(y, 0))  # Round to nearest integer to get grid row index
-        j = int(round(x, 0))  # Round to nearest integer to get grid column index
-        ij_coord[(i, j)] = (i, j)  # Add to footprint (duplicates are automatically handled)
-        
-    return ij_coord.values() 
+    return _collision_trace(_sample_primitive(traj))
 
 def save_primitive(file: str, prim: ShortTrajectory, theta_discrete: Theta) -> None: 
     """
     Appends a single primitive to a text file in the specific format required by the planner.
     """
-    points = _sample_primitive(prim, ds=0.1)
+    points = _sample_primitive(prim)
     length = max(math.fsum(math.dist(a, b) for a, b in zip(points, points[1:])),
                  math.dist(points[0], points[-1]))  # Guard against roundoff on straight paths.
     
@@ -93,7 +104,7 @@ def save_primitive(file: str, prim: ShortTrajectory, theta_discrete: Theta) -> N
 
         # 5. Collision footprint (i, j)
         f.write(f"collision is:\n")
-        for i, j in get_prim_collision(prim):
+        for i, j in _collision_trace(points):
             f.write(f"{i} {j}\n")
         f.write(f"---\n")
 

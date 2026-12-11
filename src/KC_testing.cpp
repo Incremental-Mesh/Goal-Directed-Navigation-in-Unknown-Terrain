@@ -354,11 +354,14 @@ static void solve_repeated_instance(const string &map_file, const string &prim_f
         {"RevisedMeshAstar", false, ALGO_REVISED_MESH_ASTAR}
     };
     if (suite == RepeatedSuite::DStarExtraLite) {
-        IncrementalScenario scenario(world, controls, query, visibility_radius);
-        DStarExtraLite planner(scenario.planning_map(), controls);
-        run_repeated_episode(out, scenario, planner, controls);
-        out << "Tree nodes cut: " << planner.nodes_cut << '\n'
-            << "Frontier seeds reopened: " << planner.seeds_reopened << '\n';
+        using Predecessors = DStarExtraLite::Predecessors;
+        for (auto predecessors : {Predecessors::Lattice, Predecessors::Mesh}) {
+            IncrementalScenario scenario(world, controls, query, visibility_radius);
+            DStarExtraLite planner(scenario.planning_map(), controls, predecessors);
+            run_repeated_episode(out, scenario, planner, controls);
+            out << "Tree nodes cut: " << planner.nodes_cut << '\n'
+                << "Frontier seeds reopened: " << planner.seeds_reopened << "\n\n";
+        }
     } else if (suite != RepeatedSuite::Legacy) {
         using Mode = EndpointAstar::Mode;
         using Successors = EndpointAstar::Successors;
@@ -533,7 +536,7 @@ void print_help() {
     cout << "   Use --mode repeated-mpaa with the same arguments; omit --mesh and use weight 1.\n";
     cout << "5. Endpoint Comparison (Repeated, Adaptive, and Multipath A*):\n";
     cout << "   Use --mode repeated-compare with the same arguments as repeated-mpaa.\n";
-    cout << "6. D* Extra Lite (Directed Motion-Primitive Lattice):\n";
+    cout << "6. D* Extra Lite (Lattice and Endpoint Mesh):\n";
     cout << "   Use --mode repeated-dstar-extra-lite with the same arguments as repeated-mpaa.\n";
 }
 

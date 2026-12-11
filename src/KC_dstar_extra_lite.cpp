@@ -4,7 +4,9 @@
 
 #include <chrono>
 #include <cmath>
+#include <map>
 #include <set>
+#include <tuple>
 
 namespace {
 
@@ -18,8 +20,9 @@ Vertex successor(const Vertex &from, const Primitive &primitive) {
 
 } // namespace
 
-DStarExtraLite::DStarExtraLite(Map &map, ControlSet &controls)
-    : map(map), controls(controls) {
+DStarExtraLite::DStarExtraLite(Map &map, ControlSet &controls, Predecessors predecessors)
+    : name(predecessors == Predecessors::Mesh ? "D* Extra Lite-Mesh" : "D* Extra Lite-Lattice"),
+      map(map), controls(controls), predecessors(predecessors) {
     for (const Primitive *primitive : controls.list_all_prims) {
         if (!primitive) continue;
         incoming[primitive->goal->theta].push_back(primitive->id);
@@ -33,6 +36,47 @@ DStarExtraLite::DStarExtraLite(Map &map, ControlSet &controls)
         for (const auto &offset : offsets)
             sweep_offsets.push_back({offset.first, offset.second, primitive->id});
     }
+    if (predecessors == Predecessors::Mesh) compile_predecessor_mesh();
+}
+
+void DStarExtraLite::compile_predecessor_mesh() {
+    // Key a branch by its parent and its cell relative to the motion endpoint.
+    // Incoming motions with identical reverse prefixes use the same nodes.
+    std::map<std::tuple<size_t, int, int>, size_t> children;
+    predecessor_mesh.push_back({0, 0});
+    reverse_traces.resize(controls.list_all_prims.size());
+    for (const Primitive *primitive : controls.list_all_prims) {
+        if (!primitive) continue;
+        auto &trace = reverse_traces[primitive->id];
+        size_t branch = 0;
+        trace.push_back(branch); // Match the lattice check of the endpoint itself.
+        for (size_t k = primitive->swept_cells_i.size(); k > 0; --k) {
+            const int i = primitive->swept_cells_i[k - 1] - primitive->goal->i;
+            const int j = primitive->swept_cells_j[k - 1] - primitive->goal->j;
+            if (i == 0 && j == 0) continue; // Already checked at the root.
+            const auto child = children.emplace(std::make_tuple(branch, i, j), predecessor_mesh.size());
+            branch = child.first->second;
+            if (child.second) predecessor_mesh.push_back({i, j});
+            trace.push_back(branch);
+        }
+    }
+}
+
+bool DStarExtraLite::mesh_motion_is_free(const Vertex &to, int primitive_id) {
+    // Evaluate the reverse mesh lazily, after the usual cost-dominance check.
+    // Cached results belong only to this endpoint expansion, never a replan.
+    for (size_t branch : reverse_traces[primitive_id]) {
+        auto &cell = predecessor_mesh[branch];
+        if (cell.checked_at != mesh_expansion) {
+            const int i = to.i + cell.i;
+            const int j = to.j + cell.j;
+            ++checked_cells;
+            cell.free = map.in_bounds(i, j) && map.traversable(i, j);
+            cell.checked_at = mesh_expansion;
+        }
+        if (!cell.free) return false; // All descendants cross this blocked cell.
+    }
+    return true;
 }
 
 bool DStarExtraLite::valid_pose(const Vertex &v) const {
@@ -180,6 +224,8 @@ void DStarExtraLite::search() {
         }
 
         ++steps;
+        const bool use_mesh = predecessors == Predecessors::Mesh;
+        if (use_mesh) ++mesh_expansion;
         for (int id : incoming[to.theta]) {
             const auto &primitive = *controls.list_all_prims[id];
             const Vertex from = predecessor(to, primitive);
@@ -188,7 +234,9 @@ void DStarExtraLite::search() {
             const double cost = g + controls.cost(id);
             const auto old = tree.find(previous);
             if (old != tree.end() && old->second.g <= cost) continue;
-            if (!endpoint_motion_is_free(map, from, primitive, checked_cells)) continue;
+            const bool free = use_mesh ? mesh_motion_is_free(to, id)
+                                       : endpoint_motion_is_free(map, from, primitive, checked_cells);
+            if (!free) continue;
             const bool queued = old != tree.end() && old->second.queued;
             tree[previous] = {cost, state, id, queued};
             enqueue(previous);
