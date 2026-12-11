@@ -53,7 +53,7 @@ static inline bool check_cell(Map *task_map, int i, int j, int *stats_cnt) {
     return task_map->in_bounds(i, j) && task_map->traversable(i, j);
 }
 
-static inline bool check_primitive(Map *task_map, int i, int j, int start_idx, Primitive *prim, int &stats_cnt) {
+static inline bool check_primitive(Map *task_map, int i, int j, int start_idx, const Primitive *prim, int &stats_cnt) {
     /*
      Checks if a motion primitive 'prim', when applied at (i, j), is collision-free.
      'start_idx' allows skipping the first few cells of the trace (optimization).
@@ -74,8 +74,10 @@ static inline bool check_primitive(Map *task_map, int i, int j, int start_idx, P
 // StateLatticeParams Implementation
 // -----------------------------------------------------------------------------
 
-StateLatticeParams::StateLatticeParams(Vertex *start, Vertex *finish, Map *map, ControlSet *control_set, 
-                                        float w, float R, int A) {
+StateLatticeParams::StateLatticeParams(const Vertex *start, const Vertex *finish, Map *map,
+                                     ControlSet *control_set, float w, float R, int A,
+                                     EndpointHeuristic endpoint_heuristic, OpenTieBreak tie_break)
+    : endpoint_heuristic(std::move(endpoint_heuristic)) {
     this->task_map = map;
     this->start = start;
     this->finish = finish;
@@ -86,7 +88,7 @@ StateLatticeParams::StateLatticeParams(Vertex *start, Vertex *finish, Map *map, 
     rassert(R >= 0.0 && A >= 0 && w >= 0.0 && A < NUM_HEADINGS, "Invalid search parameters!");
 
     this->control_set = control_set;
-    this->ast = new SearchTree();
+    this->ast = new SearchTree(tie_break);
 }
 
 ptrVertex StateLatticeParams::get_start_vertex() {
@@ -126,13 +128,12 @@ void StateLatticeParams::get_successors(ptrSearchNode current, vector<ptrSearchN
             ++k;
             const int id = step.primitive_id;
             const int heading = control_set->list_all_prims[id]->goal->theta;
-            if (!task_map->in_bounds(i, j) || ast->was_expanded(i, j, heading)) continue;
+            const bool endpoint_free = endpoint_heuristic ? check_cell(task_map, i, j, &checked_cells)
+                                                          : task_map->in_bounds(i, j);
+            if (!endpoint_free || ast->was_expanded(i, j, heading)) continue;
 
             ptrSearchNode node = HEAP->new_SearchNode(HEAP->new_Vertex(i, j, heading));
-            node->parent = current;
-            node->incoming_primitive = id;
-            node->g = current->g + control_set->cost(id);
-            node->f = node->g + heuristic(node);
+            set_successor_cost(node, current, id);
             list.push_back(node);
         }
         return;
@@ -151,7 +152,8 @@ void StateLatticeParams::get_successors(ptrSearchNode current, vector<ptrSearchN
         // 2. Collision-free motion (unless Lazy evaluation is active).
         // 3. Not previously expanded (Duplicate detection).
         
-        bool collision_free = lazy || check_primitive(task_map, v->i, v->j, 0, prim, checked_cells);
+        bool collision_free = lazy || (endpoint_heuristic ? motion_is_free(*v.operator->(), *prim)
+                                      : check_primitive(task_map, v->i, v->j, 0, prim, checked_cells));
         
         if (collision_free && 
             task_map->in_bounds(next_i, next_j) &&
@@ -159,20 +161,34 @@ void StateLatticeParams::get_successors(ptrSearchNode current, vector<ptrSearchN
         {
             ptrVertex u = HEAP->new_Vertex(next_i, next_j, next_theta);
             ptrSearchNode new_node = HEAP->new_SearchNode(u);
-            new_node->parent = current;
-            new_node->g = current->g + (float)control_set->cost(prim_id);
-            new_node->f = new_node->g + heuristic(new_node);
+            set_successor_cost(new_node, current, prim_id);
 
             list.push_back(new_node);
         }
     }
 }
 
-float StateLatticeParams::heuristic(ptrSearchNode node) {
+void StateLatticeParams::set_successor_cost(ptrSearchNode node, ptrSearchNode parent, int primitive_id) {
+    node->parent = parent;
+    if (endpoint_mesh || endpoint_heuristic) node->incoming_primitive = primitive_id;
+    const double g = parent->g + control_set->cost(primitive_id);
+    // Keep the legacy float rounding; learned endpoint heuristics use double.
+    node->g = endpoint_heuristic ? g : static_cast<float>(g);
+    const double f = node->g + heuristic(node);
+    node->f = endpoint_heuristic ? f : static_cast<float>(f);
+}
+
+bool StateLatticeParams::motion_is_free(const Vertex &from, const Primitive &primitive) {
+    return check_primitive(task_map, from.i, from.j, 0, &primitive, checked_cells) &&
+           check_cell(task_map, from.i + primitive.goal->i, from.j + primitive.goal->j, &checked_cells);
+}
+
+double StateLatticeParams::heuristic(ptrSearchNode node) {
     /*
      Euclidean distance heuristic.
      Admissible and consistent for 2D geometric costs.
     */
+    if (endpoint_heuristic) return endpoint_heuristic(node->vertex);
     return w * sqrtf((float)euclid_dist_sq(node->vertex->i, node->vertex->j, finish->i, finish->j));
 }
 
@@ -490,8 +506,8 @@ void MeshGraphParams::get_successors(ptrSearchNode current, vector<ptrSearchNode
                 
                 mesh_set_parent(current, new_node, mesh_info);
                 
-                new_node->g = current->g + (float)control_set->cost(prim_id); // Full primitive cost
-                new_node->f = new_node->g + heuristic(new_node);
+                new_node->g = static_cast<float>(current->g + control_set->cost(prim_id));
+                new_node->f = static_cast<float>(new_node->g + heuristic(new_node));
                 
                 list.push_back(new_node);
             }
@@ -523,8 +539,8 @@ void MeshGraphParams::get_successors(ptrSearchNode current, vector<ptrSearchNode
             
             mesh_set_parent(current, new_node, mesh_info);
             
-            new_node->g = current->g + cost;
-            new_node->f = new_node->g + heuristic(new_node);
+            new_node->g = static_cast<float>(current->g + cost);
+            new_node->f = static_cast<float>(new_node->g + heuristic(new_node));
 
             list.push_back(new_node);
         }

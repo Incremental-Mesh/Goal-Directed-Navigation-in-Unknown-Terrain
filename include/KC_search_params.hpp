@@ -4,6 +4,8 @@
 #include "KC_heap.hpp"
 #include "KC_searching.hpp"
 
+#include <functional>
+
 struct StateLatticeParams {
     /*
      Encapsulates the context and parameters for Lattice-based A* search.
@@ -12,7 +14,7 @@ struct StateLatticeParams {
     */
 
     Map *task_map;             // The environment map.
-    Vertex *start, *finish;    // Start and Goal states (discrete coordinates + heading).
+    const Vertex *start, *finish; // Start and goal (discrete coordinates + heading).
     
     // Goal Definition Parameters:
     // A state is considered a goal if it is within distance R and angle tolerance A
@@ -28,8 +30,13 @@ struct StateLatticeParams {
     int checked_cells = 0;     // Counter for collision checks (performance metric).
     bool endpoint_mesh = false;
 
-    StateLatticeParams(Vertex *start, Vertex *finish, Map *map, ControlSet *control_set, 
-                       float w = 1.0, float R = 3.0, int A = 1);
+    // Opt in to the exact-endpoint policy: an explicit heuristic, double
+    // costs in the search, and occupancy checks at motion endpoints.
+    using EndpointHeuristic = std::function<double(ptrVertex)>;
+    StateLatticeParams(const Vertex *start, const Vertex *finish, Map *map, ControlSet *control_set,
+                       float w = 1.0, float R = 3.0, int A = 1,
+                       EndpointHeuristic endpoint_heuristic = {},
+                       OpenTieBreak tie_break = OpenTieBreak::Legacy);
 
     ptrVertex get_start_vertex();
     bool is_goal(ptrVertex v);
@@ -38,10 +45,15 @@ struct StateLatticeParams {
     // logical 'lazy' flag enables Lazy A* evaluation strategy if needed.
     void get_successors(ptrSearchNode v, vector<ptrSearchNode> &list, bool lazy = false);
     
-    float heuristic(ptrSearchNode v);
+    double heuristic(ptrSearchNode v);
+    bool motion_is_free(const Vertex &from, const Primitive &primitive);
     bool lazy_check_collision(ptrSearchNode v);
     
     ~StateLatticeParams();
+
+private:
+    EndpointHeuristic endpoint_heuristic;
+    void set_successor_cost(ptrSearchNode node, ptrSearchNode parent, int primitive_id);
 };
 
 struct MeshGraphParams {

@@ -109,6 +109,24 @@ revealing hidden terrain. The combined `result_RepeatedPlanning.txt` report
 uses the chosen output prefix and separates planning wall time from full
 episode wall time.
 
+**Multipath Adaptive A\*:** Use `--mode repeated-mpaa` with the repeated
+mode arguments, but omit `--mesh` and use weight 1. It runs both basic
+FIFO variants on separate observed maps and writes `result_MPAA.txt` with
+the chosen output prefix. Both adapt their heuristic across replans and can
+finish a search early by joining a still-valid cached route to the exact goal.
+The lattice variant checks primitives individually; the mesh variant uses
+the revised endpoint mesh to share collision checks across motion prefixes.
+The movement loop replans only when the current route is invalidated.
+
+**Controlled endpoint comparison:** Use `--mode repeated-compare` with
+the same arguments as `repeated-mpaa`. It runs Repeated A* (no learning),
+Adaptive A* (heuristic learning only), and MPAA* (learning plus suffix reuse),
+each with lattice and endpoint-mesh successors. All six use the existing
+A* loop, OPEN/CLOSED structures and node pool, with the same initial scaled
+distance heuristic and `(row, column, heading)` tie-break. Basic MPAA* still
+uses FIFO for equal priorities. The report is
+`result_EndpointComparison.txt` with the chosen prefix.
+
 Single mode also writes `result_RevisedMeshAstar.txt` (with the same output
 prefix and result format). In C++, select `ALGO_REVISED_MESH_ASTAR` in the
 existing `SearchAlgorithm` constructor. This mode checks shared swept-cell

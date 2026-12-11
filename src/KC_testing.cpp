@@ -23,6 +23,7 @@
 #include "KC_astar.hpp"
 #include "KC_algorithms.hpp"
 #include "KC_incremental.hpp"
+#include "KC_mpaa.hpp"
 #include "common.hpp"
 #include "rassert.hpp"
 
@@ -210,8 +211,9 @@ static bool remaining_plan_is_clear(Map &map, const ControlSet &controls, Vertex
     return true;
 }
 
+template <typename Planner>
 static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
-                                 SearchAlgorithm &planner, ControlSet &controls) {
+                                 Planner &planner, ControlSet &controls) {
     using Clock = chrono::steady_clock;
     Vertex goal = scenario.goal();
     int replans = 0;
@@ -301,22 +303,27 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
          << " moves, " << replans << " replans)\n";
 }
 
+enum class RepeatedSuite { Legacy, MPAA, EndpointComparison };
+
 static void solve_repeated_instance(const string &map_file, const string &prim_file,
                                     const string &mesh_file, const string &start_str,
                                     const string &goal_str, const string &out_prefix,
-                                    float w, double visibility_radius) {
+                                    float w, double visibility_radius, RepeatedSuite suite) {
     Map world;
     world.read_file_to_cells(map_file);
     ControlSet controls;
     controls.load_primitives(prim_file);
     MeshInfo mesh;
-    mesh.load(mesh_file);
+    if (suite == RepeatedSuite::Legacy) mesh.load(mesh_file);
 
     int si, sj, st, gi, gj, gt;
     parse_state_string(start_str, si, sj, st);
     parse_state_string(goal_str, gi, gj, gt);
     const PlanningQuery query{Vertex(si, sj, st), Vertex(gi, gj, gt)};
-    const string report_file = out_prefix + "result_RepeatedPlanning.txt";
+    const string report_name = suite == RepeatedSuite::EndpointComparison ? "result_EndpointComparison.txt"
+                             : suite == RepeatedSuite::MPAA ? "result_MPAA.txt"
+                             : "result_RepeatedPlanning.txt";
+    const string report_file = out_prefix + report_name;
     ofstream out(report_file);
     if (!out) throw runtime_error("Cannot write repeated-planning report: " + report_file);
     out << setprecision(9)
@@ -334,12 +341,30 @@ static void solve_repeated_instance(const string &map_file, const string &prim_f
         {"MeshA*", false, ALGO_MESH_ASTAR},
         {"RevisedMeshAstar", false, ALGO_REVISED_MESH_ASTAR}
     };
-    for (const auto &config : planners) {
-        IncrementalScenario scenario(world, controls, query, visibility_radius);
-        // Goal tolerance is independent of visibility radius; repeated mode uses exact goals.
-        SearchAlgorithm planner(config.name, &scenario.planning_map(), &controls, &mesh,
-                                config.lazy, w, 0.0f, 0, config.algorithm);
-        run_repeated_episode(out, scenario, planner, controls);
+    if (suite != RepeatedSuite::Legacy) {
+        using Mode = EndpointAstar::Mode;
+        using Successors = EndpointAstar::Successors;
+        using TieBreak = EndpointAstar::TieBreak;
+        const bool comparison = suite == RepeatedSuite::EndpointComparison;
+        const auto tie_break = comparison ? TieBreak::Pose : TieBreak::FIFO;
+        out << "Tie-break: " << (comparison ? "row, column, heading" : "FIFO") << "\n\n";
+        for (auto mode : {Mode::Repeated, Mode::Adaptive, Mode::Multipath}) {
+            if (!comparison && mode != Mode::Multipath) continue;
+            for (auto successors : {Successors::Lattice, Successors::Mesh}) {
+                IncrementalScenario scenario(world, controls, query, visibility_radius);
+                EndpointAstar planner(scenario.planning_map(), controls, successors, mode, tie_break);
+                run_repeated_episode(out, scenario, planner, controls);
+                out << "Cached suffix reuses (" << planner.name << "): " << planner.suffix_reuses << "\n\n";
+            }
+        }
+    } else {
+        for (const auto &config : planners) {
+            IncrementalScenario scenario(world, controls, query, visibility_radius);
+            // Goal tolerance is independent of visibility radius; repeated mode uses exact goals.
+            SearchAlgorithm planner(config.name, &scenario.planning_map(), &controls, &mesh,
+                                    config.lazy, w, 0.0f, 0, config.algorithm);
+            run_repeated_episode(out, scenario, planner, controls);
+        }
     }
     out.close();
     if (!out) throw runtime_error("Cannot finish repeated-planning report: " + report_file);
@@ -486,6 +511,10 @@ void print_help() {
     cout << "                --start \"10 10 0\" --goal \"50 50 4\" --out-prefix \"res/0_\" --weight 1.5\n";
     cout << "3. Repeated Planning Mode (Exact Goal, Partial Visibility):\n";
     cout << "   Use the single-run arguments with --mode repeated --visibility-radius <cells>.\n";
+    cout << "4. Multipath Adaptive A* (Lattice and Endpoint Mesh):\n";
+    cout << "   Use --mode repeated-mpaa with the same arguments; omit --mesh and use weight 1.\n";
+    cout << "5. Endpoint Comparison (Repeated, Adaptive, and Multipath A*):\n";
+    cout << "   Use --mode repeated-compare with the same arguments as repeated-mpaa.\n";
 }
 
 int main(int argc, char* argv[]) {
@@ -528,14 +557,22 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    if (mode == "single" || mode == "repeated") {
-        if (map_file.empty() || prim_file.empty() || mesh_file.empty() || 
+    const RepeatedSuite suite = mode == "repeated-compare" ? RepeatedSuite::EndpointComparison
+                              : mode == "repeated-mpaa" ? RepeatedSuite::MPAA
+                              : RepeatedSuite::Legacy;
+    const bool endpoint_suite = suite != RepeatedSuite::Legacy;
+    if (mode == "single" || mode == "repeated" || endpoint_suite) {
+        if (map_file.empty() || prim_file.empty() || (!endpoint_suite && mesh_file.empty()) ||
             start_str.empty() || goal_str.empty()) {
             cerr << "Error: Missing arguments for " << mode << " mode." << endl;
             print_help();
             return 1;
         }
-        if (mode == "repeated") {
+        if (mode != "single") {
+            if (endpoint_suite && w != 1.0f) {
+                cerr << "Error: " << mode << " requires --weight 1.\n";
+                return 1;
+            }
             double visibility_radius;
             try {
                 size_t parsed = 0;
@@ -550,7 +587,7 @@ int main(int argc, char* argv[]) {
                 MyHEAP heap;
                 HEAP = &heap;
                 solve_repeated_instance(map_file, prim_file, mesh_file, start_str, goal_str,
-                                        out_prefix, w, visibility_radius);
+                                        out_prefix, w, visibility_radius, suite);
             } catch (const exception &error) {
                 cerr << "Repeated planning failed: " << error.what() << '\n';
                 return 1;

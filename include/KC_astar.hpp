@@ -39,8 +39,8 @@ static inline void add_start_node_to_open(T *params) {
     params->ast->add_to_open(start_node);
 }
 
-template <typename T>
-static inline ptrSearchNode StepAstar(T *params, bool lazy = false) {
+template <typename T, typename GoalCondition>
+static inline ptrSearchNode StepAstar(T *params, bool lazy, GoalCondition &is_goal) {
     /*
      Performs a single iteration (step) of the A* algorithm:
      1. Pops the best node from OPEN.
@@ -80,10 +80,8 @@ static inline ptrSearchNode StepAstar(T *params, bool lazy = false) {
         }
     }
 
-    ptrVertex v = current->vertex;
-    
     // Check if the current node satisfies the goal condition.
-    if (params->is_goal(v)) {
+    if (is_goal(current)) {
         return current;
     }
 
@@ -101,8 +99,8 @@ static inline ptrSearchNode StepAstar(T *params, bool lazy = false) {
     return NULL_Node; // Goal not yet reached in this step.
 }
 
-template <typename T>
-ResultSearch AstarSearch(T *params, bool lazy = false) {
+template <typename T, typename GoalCondition>
+ResultSearch AstarSearch(T *params, bool lazy, GoalCondition is_goal) {
     /*
      Executes the complete A* search loop.
      
@@ -118,7 +116,7 @@ ResultSearch AstarSearch(T *params, bool lazy = false) {
     while (!params->ast->open_is_empty()) {
         step_count++;
         
-        ptrSearchNode result_node = StepAstar(params, lazy);
+        ptrSearchNode result_node = StepAstar(params, lazy, is_goal);
         
         if (!(result_node == NULL_Node)) {
             // Path found.
@@ -128,4 +126,16 @@ ResultSearch AstarSearch(T *params, bool lazy = false) {
 
     // OPEN list exhausted, no path found.
     return ResultSearch(false, step_count, NULL_Node);
+}
+
+template <typename T>
+static inline ptrSearchNode StepAstar(T *params, bool lazy = false) {
+    auto is_goal = [params](ptrSearchNode node) { return params->is_goal(node->vertex); };
+    return StepAstar(params, lazy, is_goal);
+}
+
+template <typename T>
+ResultSearch AstarSearch(T *params, bool lazy = false) {
+    return AstarSearch(params, lazy,
+                       [params](ptrSearchNode node) { return params->is_goal(node->vertex); });
 }

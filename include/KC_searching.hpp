@@ -3,6 +3,7 @@
 #include <vector>
 #include <queue>
 #include <cstdint> // For uint8_t
+#include <unordered_map>
 
 #include "KC_heap.hpp"
 #include "KC_structs.hpp"
@@ -43,8 +44,9 @@ struct SearchNode {
     */
 
     ptrVertex vertex;        // The underlying state/cell in the graph.
-    float g, f;              // Cost-to-come and total estimated cost.
-    int incoming_primitive = -1; // Set by the endpoint mesh successor generator.
+    double g = 0.0, f = 0.0; // Cost-to-come and total estimated cost.
+    int incoming_primitive = -1; // Set when the actual primitive ID must be retained.
+    size_t open_order = 0;    // FIFO position when OPEN uses explicit tie-breaking.
     ptrSearchNode parent;    // Pointer to the parent node (for path reconstruction).
     
     // Flag indicating if this node must be preserved in memory after being closed.
@@ -56,12 +58,17 @@ struct SearchNode {
     SearchNode(ptrVertex v);
 };
 
+// FIFO and pose ordering also keep one best entry per state for eager endpoint
+// searches. Legacy lazy search must keep alternative unvalidated entries.
+enum class OpenTieBreak { Legacy, FIFO, Pose };
+
 struct NodeCompare {
     /*
      Comparator for the priority queue (OPEN list).
      Orders nodes such that the node with the lowest f-value is at the top.
     */
-    bool operator() (ptrSearchNode const (&n1), ptrSearchNode const (&n2));
+    OpenTieBreak tie_break = OpenTieBreak::Legacy;
+    bool operator() (ptrSearchNode const (&n1), ptrSearchNode const (&n2)) const;
 };
 
 struct SearchTree {
@@ -81,7 +88,7 @@ struct SearchTree {
     // Keeps track of expanded nodes to facilitate memory cleanup and path reconstruction.
     vector<ptrSearchNode> expanded_nodes;
 
-    SearchTree();
+    explicit SearchTree(OpenTieBreak tie_break = OpenTieBreak::Legacy);
     
     bool open_is_empty();
     void add_to_open(ptrSearchNode item);
@@ -94,4 +101,9 @@ struct SearchTree {
     ptrSearchNode get_best_node_from_open();
     
     ~SearchTree();
+
+private:
+    OpenTieBreak tie_break;
+    std::unordered_map<size_t, ptrSearchNode> best_open;
+    size_t next_open_order = 0;
 };

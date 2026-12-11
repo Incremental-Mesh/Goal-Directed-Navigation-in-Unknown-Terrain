@@ -147,20 +147,26 @@ SearchNode::SearchNode(ptrVertex v) {
     mem_after_closed = true; 
 }
 
-bool NodeCompare::operator() (ptrSearchNode const (&n1), ptrSearchNode const (&n2)) {
+bool NodeCompare::operator() (ptrSearchNode const (&n1), ptrSearchNode const (&n2)) const {
     /*
      Comparator for min-priority queue.
      Returns true if n1 is "less desirable" than n2 (has higher f-value).
      This places the node with the LOWEST f-value at the top().
     */
-    return n1->f > n2->f;  
+    if (n1->f != n2->f) return n1->f > n2->f;
+    if (tie_break == OpenTieBreak::FIFO) return n1->open_order > n2->open_order;
+    if (tie_break == OpenTieBreak::Pose) {
+        const auto a = n1->vertex, b = n2->vertex;
+        return tie(a->i, a->j, a->theta) > tie(b->i, b->j, b->theta);
+    }
+    return false;
 }
 
 // -----------------------------------------------------------------------------
 // SearchTree (OPEN/CLOSED) Implementation
 // -----------------------------------------------------------------------------
 
-SearchTree::SearchTree() {
+SearchTree::SearchTree(OpenTieBreak tie_break) : open(NodeCompare{tie_break}), tie_break(tie_break) {
     /*
      Initializes the Search Tree.
      We allocate a bitset large enough to cover the entire state space:
@@ -209,6 +215,28 @@ bool SearchTree::open_is_empty() {
 }
 
 void SearchTree::add_to_open(ptrSearchNode item) {
+    if (tie_break != OpenTieBreak::Legacy) {
+        const auto v = item->vertex;
+        const auto key = index_in_closed(v->i, v->j, v->theta);
+        auto entry = best_open.emplace(key, item);
+        if (entry.second) {
+            item->open_order = next_open_order++;
+        } else {
+            const auto previous = entry.first->second;
+            if (item->g >= previous->g) {
+                if (tie_break == OpenTieBreak::Pose && item->g == previous->g &&
+                    item->parent == previous->parent) {
+                    // Same endpoint and cost from the same parent: keep the
+                    // primitive choice independent of successor order.
+                    previous->incoming_primitive = min(previous->incoming_primitive, item->incoming_primitive);
+                }
+                HEAP->delete_SearchNode(item);
+                return;
+            }
+            item->open_order = previous->open_order;
+            entry.first->second = item;
+        }
+    }
     open.push(item);
 }
 
@@ -270,6 +298,16 @@ ptrSearchNode SearchTree::get_best_node_from_open() {
     while (!open_is_empty()) {
         ptrSearchNode best_node = open.top();
         open.pop();
+
+        if (tie_break != OpenTieBreak::Legacy) {
+            const auto v = best_node->vertex;
+            const auto entry = best_open.find(index_in_closed(v->i, v->j, v->theta));
+            if (entry == best_open.end() || !(entry->second == best_node)) {
+                HEAP->delete_SearchNode(best_node);
+                continue;
+            }
+            best_open.erase(entry);
+        }
         
         // Check if this state is already in CLOSED
         // (This handles duplicate states added to OPEN with higher costs)
