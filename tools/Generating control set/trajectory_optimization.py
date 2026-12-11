@@ -24,7 +24,7 @@ import numpy as np
 import sys
 # Adjust path to point to tools/common/
 sys.path.append("../common/") 
-from KC_structs import *
+from structs import *
 
 def get_residual(traj: ShortTrajectory) -> np.ndarray:
     """

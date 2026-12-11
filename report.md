@@ -1,37 +1,54 @@
-# Lattice vs. endpoint mesh in repeated planning
+# Latest long benchmarks for incremental planning
 
-The endpoint mesh reduced collision checks by **62–63%** across Repeated A*, Adaptive A*, and MPAA*. Within each lattice/mesh pair in the larger benchmark, the planners had the same outcomes, executed paths, search steps, and number of replans. The collision-check savings therefore reflect shared-prefix checking rather than a change in which states were searched.
+Mesh reduced collision checks by **64.6–65.3%** for Repeated A*, Adaptive A*, and MPAA*, and by **43.5–45.9%** for D* Extra Lite. All lattice/mesh pairs followed identical paths within each algorithm. The A* mesh variants took **5.4–8.7% less** search time on the median paired query; D* Extra Lite stayed within **1%** of lattice.
 
 ## Benchmark setup
 
-Both runs used the shared legacy A* engine, the base control set, exact pose goals, heuristic weight 1, and a pose-based tie-break. The maps were Labyrinth, ht_0_hightown, Moscow_0_512, and AR0304SR. Visibility radii were 20 and 50 cells. The endpoint mesh was compiled before timing.
+The two runs cover **8 planner variants and 3,200 episodes**. Each variant used the same 50 long exact-pose queries per map on Labyrinth, ht_0_hightown, Moscow_0_512, and AR0304SR, at visibility radius 20 and 50. Both runs used corrected base trajectories and unscaled Euclidean distance (weight 1). The six A* variants used the same pose tie-break.
 
-Each table reports totals as **lattice → mesh**. **Search + reconstruction** excludes search-tree setup and cleanup; **planning wall time** includes them. Neither timer includes sensing or executing motion primitives. M and B denote millions and billions of collision checks.
+**Search time** is the internal timer summed over an episode’s replans. The tables show the median and arithmetic mean across all 200 episodes per row. The timer excludes per-search setup and cleanup. Neither includes sensing, executing motion, or validating the saved plan outside the planner. Collision checks and replans are totals; M and B denote millions and billions.
 
-## Configured benchmark: six jointly solved longer queries
+[Benchmark query list](data/long_queries.txt) · [Raw A* results](res/long_all_algorithms_R20_R50.txt) · [Raw D* Extra Lite results](res/dstar_extra_lite_50long_R20_R50.txt)
 
-The [raw report](res/legacy_endpoint_full_R20_R50.txt) contains 576 episodes: 40 configured queries and eight longer queries, each tested at both radii with all six planner variants. The table covers the six longer queries solved by every variant at both radii. The two other longer queries returned `no_path` for every variant at both radii and are retained in the raw report.
+## Radius 20
 
-| Planner | Radius | Collision checks | Search + reconstruction | Planning wall time |
-|---|---:|---:|---:|---:|
-| Repeated A* | 20 | 22.86M → 8.63M | 528 → 467 ms | 2.258 → 2.238 s |
-| Adaptive A* | 20 | 17.22M → 6.47M | 434 → 394 ms | 2.199 → 2.150 s |
-| MPAA* | 20 | 17.09M → 6.42M | 446 → 397 ms | 2.216 → 2.186 s |
-| Repeated A* | 50 | 16.35M → 6.04M | 405 → 324 ms | 1.023 → 0.932 s |
-| Adaptive A* | 50 | 16.31M → 6.03M | 403 → 365 ms | 1.025 → 0.988 s |
-| MPAA* | 50 | 16.31M → 6.03M | 402 → 381 ms | 1.038 → 1.025 s |
+| Algorithm | Variant | Goals reached | Collision checks | Replans | Median search time (ms) | Mean search time (ms) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Repeated A* | Lattice | 200/200 | 16.55B | 2,397 | 302.5 | 5,131.6 |
+| Repeated A* | Mesh | 200/200 | 5.79B | 2,397 | 295.5 | 4,520.2 |
+| Adaptive A* | Lattice | 200/200 | 7.41B | 2,021 | 260.6 | 3,098.1 |
+| Adaptive A* | Mesh | 200/200 | 2.62B | 2,021 | 268.9 | 2,997.6 |
+| MPAA* | Lattice | 200/200 | 6.40B | 1,987 | 289.2 | 2,647.6 |
+| MPAA* | Mesh | 200/200 | 2.26B | 1,987 | 275.5 | 2,544.2 |
+| D* Extra Lite | Lattice | 199/200 | 762.67M | 1,929 | 249.9 | 985.7 |
+| D* Extra Lite | Mesh | 199/200 | 412.53M | 1,929 | 242.1 | 999.8 |
 
-## Expanded benchmark: 50 long queries per map
+## Radius 50
 
-The [raw report](res/legacy_endpoint_50long_R20_R50.txt) contains 2,400 episodes: 200 queries, two radii, and six planner variants. Queries were sampled across three straight-line distance bands from 55 to under 135 cells and screened for exact-pose reachability on a fully known crop. No partial-map result was used to select queries. Every episode reached its goal.
+| Algorithm | Variant | Goals reached | Collision checks | Replans | Median search time (ms) | Mean search time (ms) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Repeated A* | Lattice | 200/200 | 11.08B | 1,047 | 217.7 | 3,581.7 |
+| Repeated A* | Mesh | 200/200 | 3.85B | 1,047 | 217.8 | 3,013.6 |
+| Adaptive A* | Lattice | 200/200 | 4.89B | 902 | 236.2 | 1,789.2 |
+| Adaptive A* | Mesh | 200/200 | 1.69B | 902 | 239.2 | 1,892.4 |
+| MPAA* | Lattice | 200/200 | 4.81B | 903 | 267.0 | 1,938.7 |
+| MPAA* | Mesh | 200/200 | 1.67B | 903 | 233.4 | 1,804.6 |
+| D* Extra Lite | Lattice | 200/200 | 550.21M | 843 | 206.6 | 726.3 |
+| D* Extra Lite | Mesh | 200/200 | 310.83M | 843 | 208.8 | 698.9 |
 
-| Planner | Radius | Collision checks | Search + reconstruction | Planning wall time |
-|---|---:|---:|---:|---:|
-| Repeated A* | 20 | 16.43B → 6.16B | 631.3 → 567.3 s | 928.5 → 859.4 s |
-| Adaptive A* | 20 | 6.98B → 2.63B | 302.8 → 326.8 s | 554.8 → 595.5 s |
-| MPAA* | 20 | 6.50B → 2.45B | 318.1 → 290.0 s | 574.2 → 542.1 s |
-| Repeated A* | 50 | 13.45B → 4.98B | 443.9 → 417.9 s | 580.7 → 557.3 s |
-| Adaptive A* | 50 | 5.52B → 2.05B | 257.3 → 245.4 s | 394.9 → 383.1 s |
-| MPAA* | 50 | 5.28B → 1.96B | 227.7 → 233.8 s | 353.9 → 367.7 s |
+## Mesh vs. lattice by algorithm and radius
 
-Across the six planner/radius groups, the median paired query took **7–9% less search + reconstruction time** and **2–3% less planning wall time** with mesh. The summed timings did not always favor mesh: Adaptive A* at radius 20 and MPAA* at radius 50 were exceptions. A few long episodes and overlapping benchmark workers make those timing totals load-dependent. The collision-check reduction is the more reliable comparison.
+Check reduction is based on the total collision checks. The time ratio is the median of the **per-query** mesh/lattice search time ratios, not the ratio of the two medians shown above. A ratio below 1.0 favors mesh.
+
+| Algorithm | Radius | Mesh check reduction | Median search time ratio |
+| --- | ---: | ---: | ---: |
+| Repeated A* | 20 | 65.0% | 0.940× |
+| Adaptive A* | 20 | 64.6% | 0.938× |
+| MPAA* | 20 | 64.7% | 0.946× |
+| D* Extra Lite | 20 | 45.9% | 1.005× |
+| Repeated A* | 50 | 65.3% | 0.913× |
+| Adaptive A* | 50 | 65.3% | 0.932× |
+| MPAA* | 50 | 65.3% | 0.920× |
+| D* Extra Lite | 50 | 43.5% | 1.009× |
+
+Both D* Extra Lite variants returned `no_path` on Hightown query 224 at radius 20, stopping at the same pose `(300, 316, 0)`. The other 399 queries reached the goal for both variants.

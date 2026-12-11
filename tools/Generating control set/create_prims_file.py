@@ -17,8 +17,8 @@ import numpy as np
 
 # Adjust path to point to tools/common/
 sys.path.append(str(Path(__file__).resolve().parents[1] / "common"))
-from KC_structs import *
-from KC_graphics import *
+from structs import *
+from graphics import *
 
 def _sample_primitive(traj: ShortTrajectory, ds: float = 0.1) -> List[Tuple[float, float]]:
     # The optimizer stops within a tolerance. The lattice transition itself
@@ -123,7 +123,7 @@ def save_and_show(file: str, prim: ShortTrajectory, theta_discrete: Theta,
         theta_discrete: Discretization logic.
         central_sym: If True, generates and saves 3 additional versions rotated by 
                      +90, +180, and +270 degrees (rotational symmetry).
-        show: If True, plots the primitives using KC_graphics.
+        show: If True, plots the primitives using graphics.
         ax: Matplotlib axes for plotting.
         
     Note: If show=True and central_sym=True, 4 primitives will be drawn in 

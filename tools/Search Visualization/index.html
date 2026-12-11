@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MeshAStar · Search visualizer</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<main><div class="title"><h1>Search visualizer</h1><button id="export" disabled>↓ &nbsp; Export GIF</button></div>
+<div class="layout"><aside><h2>Search configuration</h2><fieldset id="settings">
+<label>Algorithm<select id="algo"><option>Repeated A*</option><option>Adaptive A*</option><option>Multipath Adaptive A*</option><option>D* Extra Lite</option></select></label>
+<label>Graph type<select id="graph"><option>Lattice</option><option>Endpoint mesh</option></select></label>
+<label>Map<select id="map"></select></label>
+<label>Visibility radius <span class="unit">cells</span><input id="radius" type="number" min="0" step="any" value="20"></label>
+<div id="poses"></div>
+<button class="primary" id="run">▶ &nbsp; Run search</button></fieldset></aside>
+<section><article><div class="bar"><div><h2 id="mapTitle">Map</h2><small id="dims"></small></div><div class="map-controls"><select id="terrain" aria-label="Terrain visibility"><option value="all">All terrain</option><option value="current">Currently visible</option><option value="observed">All observed terrain</option></select><select id="view" aria-label="Map view"><option>Route view</option><option>Full map</option></select></div></div>
+<div class="plot"><canvas id="canvas" width="900" height="510" aria-label="Search map and trajectory"></canvas></div>
+<div class="legend"><span><i class="start"></i>Start</span><span><i class="goal"></i>Goal</span><span><i class="agent"></i>Agent</span><span><i class="plan"></i>Plan</span><span><i class="trail"></i>Executed</span><span><i class="disk"></i>Visibility</span><span id="unknown" hidden><i class="unknown"></i>Unknown terrain</span></div>
+<div class="playback"><button id="play" disabled>Play</button><input id="seek" type="range" min="0" max="0" value="0" aria-label="Executed move" disabled><output id="count">0 / 0</output><select id="speed" aria-label="Playback speed"><option value="500">1×</option><option value="250">2×</option><option value="125">4×</option></select></div></article>
+<article class="results"><div class="bar"><h2>Run metrics</h2><output id="status" role="status">Loading maps…</output></div><div id="metrics"></div></article></section></div></main>
+<script src="/gif.js"></script><script src="/app.js"></script></body></html>
