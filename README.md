@@ -100,6 +100,15 @@ To view available command-line arguments:
 ./mesh_astar --mode single --map maps/Labyrinth.map --prim data/base_control_set.txt --mesh data/base_mesh_info.txt --start "124 180 4" --goal "631 742 0" --out-prefix "./" --weight 8.0
 ```
 
+**Repeated planning with partial visibility:** Use the same arguments with
+`--mode repeated --visibility-radius <cells>`. Each planner starts with its
+own optimistic map and plans to the exact goal. It observes after executing
+each primitive and keeps following the remaining plan unless a newly observed
+obstacle blocks it. A blocked move ends the run without
+revealing hidden terrain. The combined `result_RepeatedPlanning.txt` report
+uses the chosen output prefix and separates planning wall time from full
+episode wall time.
+
 Single mode also writes `result_RevisedMeshAstar.txt` (with the same output
 prefix and result format). In C++, select `ALGO_REVISED_MESH_ASTAR` in the
 existing `SearchAlgorithm` constructor. This mode checks shared swept-cell

@@ -1,0 +1,972 @@
+Supplemental repeated-planning scenarios: longer obstacle-focused queries
+Maps: Labyrinth, ht_0_hightown, Moscow_0_512, AR0304SR
+Control set: data/base_control_set.txt
+Mesh: data/base_mesh_info.txt
+Visibility radii: 20, 50 cells
+Heuristic weight: 1
+Goal: exact row, column, and heading
+Sampling: one seeded heading pair per scenario row; one query per distance band [30,50) and [55,90) per map.
+Eligible reference distance <=120 and >=1.10 times straight-line separation. Prefer the first entry whose first eager lattice plan is invalidated at radius 20 while following it; if none, use the first eligible entry.
+Screening is outside benchmark timers. Identical queries and fresh observed maps for all planner/radius pairs.
+Compiled endpoint mesh prewarmed outside episode timers. Planner order rotates across query/radius pairs.
+
+=== Labyrinth | query 115 | radius 20 ===
+Scenario row: 115
+Start: 868 461 0
+Goal: 829 461 7
+Straight-line distance: 39
+Reference distance: 46.3137085
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: LBA*
+Status: reached
+Final pose: 829 461 7
+Replans: 4
+Executed moves: 22
+Executed cost: 78.1915221
+Search steps: 17461
+Planner collision checks: 3680266
+Search + reconstruction (s): 0.065
+Planning wall time (s): 0.3845175
+Episode wall time (s): 0.3847523
+Executed primitive IDs: 452 727 713 454 589 589 749 467 723 589 749 391 391 391 391 391 391 387 475 551 712 453
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 829 461 7
+Replans: 3
+Executed moves: 22
+Executed cost: 78.1915221
+Search steps: 13959
+Planner collision checks: 165121
+Search + reconstruction (s): 0.054
+Planning wall time (s): 0.3456267
+Episode wall time (s): 0.345858
+Executed primitive IDs: 452 727 713 454 589 589 749 467 723 589 749 391 391 391 391 391 391 387 475 551 712 453
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 829 461 7
+Replans: 4
+Executed moves: 22
+Executed cost: 78.1915221
+Search steps: 87885
+Planner collision checks: 181637
+Search + reconstruction (s): 0.065
+Planning wall time (s): 0.4310507
+Episode wall time (s): 0.4312756
+Executed primitive IDs: 452 727 713 454 589 589 749 467 723 589 749 391 391 391 391 391 387 391 475 551 712 453
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 829 461 7
+Replans: 4
+Executed moves: 22
+Executed cost: 78.1915221
+Search steps: 17461
+Planner collision checks: 1140301
+Search + reconstruction (s): 0.062
+Planning wall time (s): 0.4143656
+Episode wall time (s): 0.4146088
+Executed primitive IDs: 452 727 713 454 589 589 749 467 723 589 749 391 391 391 391 391 391 387 475 551 712 453
+
+=== Labyrinth | query 115 | radius 50 ===
+Scenario row: 115
+Start: 868 461 0
+Goal: 829 461 7
+Straight-line distance: 39
+Reference distance: 46.3137085
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 829 461 7
+Replans: 1
+Executed moves: 16
+Executed cost: 77.2474723
+Search steps: 14993
+Planner collision checks: 271532
+Search + reconstruction (s): 0.083
+Planning wall time (s): 0.1934582
+Episode wall time (s): 0.1940242
+Executed primitive IDs: 452 727 713 454 589 589 749 387 387 387 387 391 475 551 712 453
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 829 461 7
+Replans: 1
+Executed moves: 16
+Executed cost: 77.2474723
+Search steps: 81678
+Planner collision checks: 167989
+Search + reconstruction (s): 0.055
+Planning wall time (s): 0.1421276
+Episode wall time (s): 0.1426629
+Executed primitive IDs: 452 727 713 454 589 589 749 387 387 391 387 387 475 551 712 453
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 829 461 7
+Replans: 1
+Executed moves: 16
+Executed cost: 77.2474723
+Search steps: 14992
+Planner collision checks: 947362
+Search + reconstruction (s): 0.06
+Planning wall time (s): 0.1648789
+Episode wall time (s): 0.1654344
+Executed primitive IDs: 452 727 713 454 589 589 749 387 387 387 387 391 475 551 712 453
+
+Algorithm: LBA*
+Status: reached
+Final pose: 829 461 7
+Replans: 1
+Executed moves: 16
+Executed cost: 77.2474723
+Search steps: 14992
+Planner collision checks: 3108235
+Search + reconstruction (s): 0.061
+Planning wall time (s): 0.1518384
+Episode wall time (s): 0.1523839
+Executed primitive IDs: 452 727 713 454 589 589 749 387 387 387 387 391 475 551 712 453
+
+=== Labyrinth | query 164 | radius 20 ===
+Scenario row: 164
+Start: 378 722 6
+Goal: 429 693 11
+Straight-line distance: 58.6685606
+Reference distance: 64.7695526
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 429 693 11
+Replans: 3
+Executed moves: 20
+Executed cost: 66.3885144
+Search steps: 73880
+Planner collision checks: 162105
+Search + reconstruction (s): 0.052
+Planning wall time (s): 0.2920372
+Episode wall time (s): 0.2922336
+Executed primitive IDs: 553 465 745 385 417 485 485 485 485 485 485 485 485 485 485 485 565 585 713 454
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 429 693 11
+Replans: 3
+Executed moves: 20
+Executed cost: 66.3885144
+Search steps: 15182
+Planner collision checks: 1069319
+Search + reconstruction (s): 0.051
+Planning wall time (s): 0.3283969
+Episode wall time (s): 0.3286032
+Executed primitive IDs: 553 465 745 385 417 485 485 485 485 485 485 485 485 485 485 485 565 585 713 454
+
+Algorithm: LBA*
+Status: reached
+Final pose: 429 693 11
+Replans: 3
+Executed moves: 20
+Executed cost: 66.3885144
+Search steps: 15182
+Planner collision checks: 3316773
+Search + reconstruction (s): 0.062
+Planning wall time (s): 0.3114077
+Episode wall time (s): 0.3116188
+Executed primitive IDs: 553 465 745 385 417 485 485 485 485 485 485 485 485 485 485 485 565 585 713 454
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 429 693 11
+Replans: 3
+Executed moves: 27
+Executed cost: 66.3982123
+Search steps: 15119
+Planner collision checks: 143210
+Search + reconstruction (s): 0.051
+Planning wall time (s): 0.3151678
+Episode wall time (s): 0.315411
+Executed primitive IDs: 553 389 465 745 389 389 389 389 389 389 389 417 485 485 485 485 485 485 485 485 485 485 485 565 585 713 454
+
+=== Labyrinth | query 164 | radius 50 ===
+Scenario row: 164
+Start: 378 722 6
+Goal: 429 693 11
+Straight-line distance: 58.6685606
+Reference distance: 64.7695526
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 429 693 11
+Replans: 1
+Executed moves: 20
+Executed cost: 66.3885144
+Search steps: 4458
+Planner collision checks: 285092
+Search + reconstruction (s): 0.014
+Planning wall time (s): 0.1023354
+Episode wall time (s): 0.102965
+Executed primitive IDs: 553 465 745 385 417 485 485 485 485 485 485 485 485 485 485 485 565 585 713 454
+
+Algorithm: LBA*
+Status: reached
+Final pose: 429 693 11
+Replans: 1
+Executed moves: 20
+Executed cost: 66.3885144
+Search steps: 4458
+Planner collision checks: 918599
+Search + reconstruction (s): 0.015
+Planning wall time (s): 0.1141872
+Episode wall time (s): 0.1148192
+Executed primitive IDs: 553 465 745 385 417 485 485 485 485 485 485 485 485 485 485 485 565 585 713 454
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 429 693 11
+Replans: 1
+Executed moves: 20
+Executed cost: 66.3885144
+Search steps: 4458
+Planner collision checks: 72584
+Search + reconstruction (s): 0.018
+Planning wall time (s): 0.1135431
+Episode wall time (s): 0.1141737
+Executed primitive IDs: 553 465 745 385 417 485 485 485 485 485 485 485 485 485 485 485 565 585 713 454
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 429 693 11
+Replans: 1
+Executed moves: 20
+Executed cost: 66.3885144
+Search steps: 21512
+Planner collision checks: 46570
+Search + reconstruction (s): 0.014
+Planning wall time (s): 0.1028094
+Episode wall time (s): 0.1034263
+Executed primitive IDs: 553 465 745 385 417 485 485 485 485 485 485 485 485 485 485 485 565 585 713 454
+
+=== ht_0_hightown | query 96 | radius 20 ===
+Scenario row: 96
+Start: 285 145 14
+Goal: 261 165 1
+Straight-line distance: 31.2409987
+Reference distance: 38.1421356
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: LBA*
+Status: no_path
+Final pose: 277 162 15
+Replans: 6
+Executed moves: 6
+Executed cost: 19.256197
+Search steps: 4212869
+Planner collision checks: 943987593
+Search + reconstruction (s): 46.789
+Planning wall time (s): 47.3979338
+Episode wall time (s): 47.3980594
+Executed primitive IDs: 547 388 456 563 590 590
+
+Algorithm: LazyLBA*
+Status: no_path
+Final pose: 277 162 15
+Replans: 6
+Executed moves: 6
+Executed cost: 19.256197
+Search steps: 4212869
+Planner collision checks: 27234994
+Search + reconstruction (s): 45.444
+Planning wall time (s): 46.0354314
+Episode wall time (s): 46.0355524
+Executed primitive IDs: 547 388 456 563 590 590
+
+Algorithm: MeshA*
+Status: no_path
+Final pose: 277 162 15
+Replans: 6
+Executed moves: 6
+Executed cost: 19.256197
+Search steps: 33648982
+Planner collision checks: 67219384
+Search + reconstruction (s): 34.533
+Planning wall time (s): 35.0899968
+Episode wall time (s): 35.0901184
+Executed primitive IDs: 547 388 456 563 590 590
+
+Algorithm: RevisedMeshAstar
+Status: no_path
+Final pose: 277 162 15
+Replans: 6
+Executed moves: 6
+Executed cost: 19.256197
+Search steps: 4212869
+Planner collision checks: 303189747
+Search + reconstruction (s): 45.656
+Planning wall time (s): 46.2480007
+Episode wall time (s): 46.2481227
+Executed primitive IDs: 547 388 456 563 590 590
+
+=== ht_0_hightown | query 96 | radius 50 ===
+Scenario row: 96
+Start: 285 145 14
+Goal: 261 165 1
+Straight-line distance: 31.2409987
+Reference distance: 38.1421356
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: LazyLBA*
+Status: no_path
+Final pose: 285 145 14
+Replans: 1
+Executed moves: 0
+Executed cost: 0
+Search steps: 4153750
+Planner collision checks: 29022230
+Search + reconstruction (s): 45.272
+Planning wall time (s): 45.4205085
+Episode wall time (s): 45.4206698
+Executed primitive IDs:
+
+Algorithm: MeshA*
+Status: no_path
+Final pose: 285 145 14
+Replans: 1
+Executed moves: 0
+Executed cost: 0
+Search steps: 33128635
+Planner collision checks: 65709888
+Search + reconstruction (s): 33.233
+Planning wall time (s): 33.3842465
+Episode wall time (s): 33.3844075
+Executed primitive IDs:
+
+Algorithm: RevisedMeshAstar
+Status: no_path
+Final pose: 285 145 14
+Replans: 1
+Executed moves: 0
+Executed cost: 0
+Search steps: 4153750
+Planner collision checks: 298106327
+Search + reconstruction (s): 45.851
+Planning wall time (s): 46.0056514
+Episode wall time (s): 46.0058094
+Executed primitive IDs:
+
+Algorithm: LBA*
+Status: no_path
+Final pose: 285 145 14
+Replans: 1
+Executed moves: 0
+Executed cost: 0
+Search steps: 4153750
+Planner collision checks: 929195598
+Search + reconstruction (s): 48.651
+Planning wall time (s): 48.8101054
+Episode wall time (s): 48.8102666
+Executed primitive IDs:
+
+=== ht_0_hightown | query 152 | radius 20 ===
+Scenario row: 152
+Start: 232 115 11
+Goal: 203 163 14
+Straight-line distance: 56.0802996
+Reference distance: 61.7695526
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 203 163 14
+Replans: 3
+Executed moves: 18
+Executed cost: 61.1465336
+Search steps: 1850
+Planner collision checks: 3973
+Search + reconstruction (s): 0.002
+Planning wall time (s): 0.234189
+Episode wall time (s): 0.2343864
+Executed primitive IDs: 725 715 384 388 468 590 590 590 606 487 487 487 487 487 567 715 388 456
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 203 163 14
+Replans: 3
+Executed moves: 18
+Executed cost: 61.1465336
+Search steps: 455
+Planner collision checks: 26141
+Search + reconstruction (s): 0.001
+Planning wall time (s): 0.2326972
+Episode wall time (s): 0.2328936
+Executed primitive IDs: 725 715 384 388 468 590 590 590 606 487 487 487 487 487 567 715 388 456
+
+Algorithm: LBA*
+Status: reached
+Final pose: 203 163 14
+Replans: 3
+Executed moves: 18
+Executed cost: 61.1465336
+Search steps: 455
+Planner collision checks: 85963
+Search + reconstruction (s): 0.001
+Planning wall time (s): 0.2078286
+Episode wall time (s): 0.2080199
+Executed primitive IDs: 725 715 384 388 468 590 590 590 606 487 487 487 487 487 567 715 388 456
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 203 163 14
+Replans: 3
+Executed moves: 18
+Executed cost: 61.1465336
+Search steps: 455
+Planner collision checks: 6441
+Search + reconstruction (s): 0.002
+Planning wall time (s): 0.2123508
+Episode wall time (s): 0.2125472
+Executed primitive IDs: 725 715 384 388 468 590 590 590 606 487 487 487 487 487 567 715 388 456
+
+=== ht_0_hightown | query 152 | radius 50 ===
+Scenario row: 152
+Start: 232 115 11
+Goal: 203 163 14
+Straight-line distance: 56.0802996
+Reference distance: 61.7695526
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 203 163 14
+Replans: 2
+Executed moves: 19
+Executed cost: 61.0595595
+Search steps: 1389
+Planner collision checks: 72677
+Search + reconstruction (s): 0.003
+Planning wall time (s): 0.139848
+Episode wall time (s): 0.1405298
+Executed primitive IDs: 725 715 384 388 468 590 590 590 590 742 487 487 487 487 487 539 715 388 456
+
+Algorithm: LBA*
+Status: reached
+Final pose: 203 163 14
+Replans: 2
+Executed moves: 19
+Executed cost: 61.0595595
+Search steps: 1389
+Planner collision checks: 257507
+Search + reconstruction (s): 0.004
+Planning wall time (s): 0.1488418
+Episode wall time (s): 0.149486
+Executed primitive IDs: 725 715 388 384 468 590 590 590 590 742 487 487 487 487 487 539 715 388 456
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 203 163 14
+Replans: 2
+Executed moves: 19
+Executed cost: 61.0595595
+Search steps: 1389
+Planner collision checks: 24661
+Search + reconstruction (s): 0.007
+Planning wall time (s): 0.1414219
+Episode wall time (s): 0.1420815
+Executed primitive IDs: 725 715 384 388 468 590 590 590 590 742 487 487 487 487 487 539 715 388 456
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 203 163 14
+Replans: 2
+Executed moves: 19
+Executed cost: 61.0595595
+Search steps: 6437
+Planner collision checks: 13484
+Search + reconstruction (s): 0.003
+Planning wall time (s): 0.1467803
+Episode wall time (s): 0.147421
+Executed primitive IDs: 725 715 384 388 468 590 590 590 590 742 487 487 487 487 487 539 715 388 456
+
+=== Moscow_0_512 | query 119 | radius 20 ===
+Scenario row: 119
+Start: 429 483 10
+Goal: 465 497 6
+Straight-line distance: 38.6264158
+Reference distance: 46.5269119
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: LBA*
+Status: no_path
+Final pose: 446 504 0
+Replans: 9
+Executed moves: 11
+Executed cost: 39.3590728
+Search steps: 4184403
+Planner collision checks: 937484038
+Search + reconstruction (s): 45.371
+Planning wall time (s): 46.0981363
+Episode wall time (s): 46.098311
+Executed primitive IDs: 550 715 452 591 591 591 591 639 484 508 719
+
+Algorithm: LazyLBA*
+Status: no_path
+Final pose: 446 504 0
+Replans: 9
+Executed moves: 11
+Executed cost: 39.3590728
+Search steps: 4184403
+Planner collision checks: 27133259
+Search + reconstruction (s): 42.2
+Planning wall time (s): 42.9456832
+Episode wall time (s): 42.9459978
+Executed primitive IDs: 550 715 452 591 591 591 591 639 484 508 719
+
+Algorithm: MeshA*
+Status: no_path
+Final pose: 446 504 0
+Replans: 9
+Executed moves: 11
+Executed cost: 39.3590728
+Search steps: 33536532
+Planner collision checks: 66578873
+Search + reconstruction (s): 31.768
+Planning wall time (s): 32.4973037
+Episode wall time (s): 32.4975485
+Executed primitive IDs: 550 715 452 591 591 591 591 639 484 508 719
+
+Algorithm: RevisedMeshAstar
+Status: no_path
+Final pose: 446 504 0
+Replans: 9
+Executed moves: 11
+Executed cost: 39.3590728
+Search steps: 4184403
+Planner collision checks: 301087425
+Search + reconstruction (s): 43.391
+Planning wall time (s): 44.11948
+Episode wall time (s): 44.1196589
+Executed primitive IDs: 550 715 452 591 591 591 591 639 484 508 719
+
+=== Moscow_0_512 | query 119 | radius 50 ===
+Scenario row: 119
+Start: 429 483 10
+Goal: 465 497 6
+Straight-line distance: 38.6264158
+Reference distance: 46.5269119
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: LazyLBA*
+Status: no_path
+Final pose: 429 483 10
+Replans: 1
+Executed moves: 0
+Executed cost: 0
+Search steps: 4139181
+Planner collision checks: 27753257
+Search + reconstruction (s): 41.546
+Planning wall time (s): 41.6952317
+Episode wall time (s): 41.6954371
+Executed primitive IDs:
+
+Algorithm: MeshA*
+Status: no_path
+Final pose: 429 483 10
+Replans: 1
+Executed moves: 0
+Executed cost: 0
+Search steps: 33147367
+Planner collision checks: 65540359
+Search + reconstruction (s): 33.527
+Planning wall time (s): 33.6764014
+Episode wall time (s): 33.6766605
+Executed primitive IDs:
+
+Algorithm: RevisedMeshAstar
+Status: no_path
+Final pose: 429 483 10
+Replans: 1
+Executed moves: 0
+Executed cost: 0
+Search steps: 4139181
+Planner collision checks: 297613187
+Search + reconstruction (s): 42.38
+Planning wall time (s): 42.5305683
+Episode wall time (s): 42.5308286
+Executed primitive IDs:
+
+Algorithm: LBA*
+Status: no_path
+Final pose: 429 483 10
+Replans: 1
+Executed moves: 0
+Executed cost: 0
+Search steps: 4139181
+Planner collision checks: 926950110
+Search + reconstruction (s): 44.898
+Planning wall time (s): 45.0459525
+Episode wall time (s): 45.0460551
+Executed primitive IDs:
+
+=== Moscow_0_512 | query 151 | radius 20 ===
+Scenario row: 151
+Start: 393 160 14
+Goal: 373 106 14
+Straight-line distance: 57.5847202
+Reference distance: 63.9411255
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 373 106 14
+Replans: 3
+Executed moves: 19
+Executed cost: 81.6812944
+Search steps: 101946
+Planner collision checks: 208651
+Search + reconstruction (s): 0.078
+Planning wall time (s): 0.2926595
+Episode wall time (s): 0.2928486
+Executed primitive IDs: 555 463 746 466 746 414 586 586 586 586 586 586 586 586 602 534 716 461 728
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 373 106 14
+Replans: 7
+Executed moves: 28
+Executed cost: 81.9169154
+Search steps: 28125
+Planner collision checks: 1826398
+Search + reconstruction (s): 0.117
+Planning wall time (s): 0.677067
+Episode wall time (s): 0.677343
+Executed primitive IDs: 555 463 746 390 390 466 746 390 390 390 390 450 486 486 486 486 566 586 586 586 586 586 586 586 722 716 461 728
+
+Algorithm: LBA*
+Status: reached
+Final pose: 373 106 14
+Replans: 7
+Executed moves: 28
+Executed cost: 81.9169154
+Search steps: 28124
+Planner collision checks: 5919014
+Search + reconstruction (s): 0.135
+Planning wall time (s): 0.6992782
+Episode wall time (s): 0.6995496
+Executed primitive IDs: 555 463 746 390 390 466 746 390 390 390 390 450 486 486 486 486 566 586 586 586 586 586 586 586 722 716 461 728
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 373 106 14
+Replans: 7
+Executed moves: 28
+Executed cost: 81.9169154
+Search steps: 28128
+Planner collision checks: 346915
+Search + reconstruction (s): 0.153
+Planning wall time (s): 0.733736
+Episode wall time (s): 0.7340069
+Executed primitive IDs: 555 463 746 390 390 466 746 390 390 390 390 450 486 486 486 486 566 586 586 586 586 586 586 586 722 716 461 728
+
+=== Moscow_0_512 | query 151 | radius 50 ===
+Scenario row: 151
+Start: 393 160 14
+Goal: 373 106 14
+Straight-line distance: 57.5847202
+Reference distance: 63.9411255
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 373 106 14
+Replans: 2
+Executed moves: 24
+Executed cost: 80.7421837
+Search steps: 39151
+Planner collision checks: 2611146
+Search + reconstruction (s): 0.207
+Planning wall time (s): 0.4539087
+Episode wall time (s): 0.4547144
+Executed primitive IDs: 555 463 586 586 586 586 586 586 586 586 746 390 466 586 586 586 586 586 690 466 722 716 461 728
+
+Algorithm: LBA*
+Status: reached
+Final pose: 373 106 14
+Replans: 2
+Executed moves: 24
+Executed cost: 80.7421837
+Search steps: 39151
+Planner collision checks: 8372575
+Search + reconstruction (s): 0.227
+Planning wall time (s): 0.467297
+Episode wall time (s): 0.4681082
+Executed primitive IDs: 555 463 586 586 586 586 586 586 586 586 746 390 466 586 586 586 586 586 690 466 722 716 461 728
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 373 106 14
+Replans: 2
+Executed moves: 24
+Executed cost: 80.7421837
+Search steps: 39151
+Planner collision checks: 617347
+Search + reconstruction (s): 0.3
+Planning wall time (s): 0.5608536
+Episode wall time (s): 0.5617038
+Executed primitive IDs: 555 463 586 586 586 586 586 586 586 586 586 586 746 466 586 586 586 690 390 466 722 716 461 728
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 373 106 14
+Replans: 2
+Executed moves: 24
+Executed cost: 80.7421837
+Search steps: 219150
+Planner collision checks: 443050
+Search + reconstruction (s): 0.17
+Planning wall time (s): 0.3284083
+Episode wall time (s): 0.3291113
+Executed primitive IDs: 555 463 690 466 746 390 466 586 586 586 586 586 586 586 586 586 586 586 586 586 722 716 461 728
+
+=== AR0304SR | query 140 | radius 20 ===
+Scenario row: 140
+Start: 109 333 2
+Goal: 154 319 2
+Straight-line distance: 47.1274867
+Reference distance: 55.7695526
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: LBA*
+Status: reached
+Final pose: 154 319 2
+Replans: 4
+Executed moves: 17
+Executed cost: 75.8391051
+Search steps: 3511
+Planner collision checks: 677974
+Search + reconstruction (s): 0.015
+Planning wall time (s): 0.308646
+Episode wall time (s): 0.3089362
+Executed primitive IDs: 556 718 463 722 708 689 465 705 636 561 716 389 469 591 591 751 457
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 154 319 2
+Replans: 5
+Executed moves: 23
+Executed cost: 75.2215447
+Search steps: 4953
+Planner collision checks: 103168
+Search + reconstruction (s): 0.025
+Planning wall time (s): 0.3840694
+Episode wall time (s): 0.3843069
+Executed primitive IDs: 556 718 463 722 708 689 389 449 485 485 485 485 485 485 485 485 509 620 469 591 695 389 457
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 154 319 2
+Replans: 3
+Executed moves: 21
+Executed cost: 76.0296561
+Search steps: 14232
+Planner collision checks: 30745
+Search + reconstruction (s): 0.01
+Planning wall time (s): 0.2158134
+Episode wall time (s): 0.2160167
+Executed primitive IDs: 556 718 463 722 708 585 745 449 485 485 485 485 485 561 588 620 469 591 695 389 457
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 154 319 2
+Replans: 4
+Executed moves: 17
+Executed cost: 75.8391051
+Search steps: 3511
+Planner collision checks: 202661
+Search + reconstruction (s): 0.013
+Planning wall time (s): 0.2992622
+Episode wall time (s): 0.2994619
+Executed primitive IDs: 556 718 463 722 708 689 465 705 636 561 716 389 469 591 591 751 457
+
+=== AR0304SR | query 140 | radius 50 ===
+Scenario row: 140
+Start: 109 333 2
+Goal: 154 319 2
+Straight-line distance: 47.1274867
+Reference distance: 55.7695526
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 154 319 2
+Replans: 1
+Executed moves: 17
+Executed cost: 74.0593688
+Search steps: 3416
+Planner collision checks: 89011
+Search + reconstruction (s): 0.023
+Planning wall time (s): 0.1052166
+Episode wall time (s): 0.1057775
+Executed primitive IDs: 556 718 463 722 708 601 537 601 485 485 541 469 591 695 389 389 457
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 154 319 2
+Replans: 1
+Executed moves: 17
+Executed cost: 74.0593688
+Search steps: 15561
+Planner collision checks: 32465
+Search + reconstruction (s): 0.012
+Planning wall time (s): 0.0814826
+Episode wall time (s): 0.0820747
+Executed primitive IDs: 556 718 463 722 708 601 537 601 485 485 541 469 591 695 389 389 457
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 154 319 2
+Replans: 1
+Executed moves: 17
+Executed cost: 74.0593688
+Search steps: 3416
+Planner collision checks: 190423
+Search + reconstruction (s): 0.012
+Planning wall time (s): 0.0866458
+Episode wall time (s): 0.0873004
+Executed primitive IDs: 556 718 463 722 708 601 537 601 485 485 541 469 591 695 389 389 457
+
+Algorithm: LBA*
+Status: reached
+Final pose: 154 319 2
+Replans: 1
+Executed moves: 17
+Executed cost: 74.0593688
+Search steps: 3416
+Planner collision checks: 655907
+Search + reconstruction (s): 0.012
+Planning wall time (s): 0.0825789
+Episode wall time (s): 0.0831339
+Executed primitive IDs: 556 718 463 722 708 601 537 601 485 485 541 469 591 695 389 389 457
+
+=== AR0304SR | query 164 | radius 20 ===
+Scenario row: 164
+Start: 172 277 6
+Goal: 227 283 11
+Straight-line distance: 55.3263048
+Reference distance: 67.4264069
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 227 283 11
+Replans: 6
+Executed moves: 19
+Executed cost: 74.5222743
+Search steps: 216023
+Planner collision checks: 446610
+Search + reconstruction (s): 0.191
+Planning wall time (s): 0.6361564
+Episode wall time (s): 0.6363945
+Executed primitive IDs: 557 719 416 484 484 484 484 484 484 512 385 465 745 389 389 465 585 713 454
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 227 283 11
+Replans: 6
+Executed moves: 19
+Executed cost: 74.5222743
+Search steps: 41436
+Planner collision checks: 2903970
+Search + reconstruction (s): 0.21
+Planning wall time (s): 0.783376
+Episode wall time (s): 0.7836113
+Executed primitive IDs: 557 719 416 484 484 484 484 484 484 512 389 389 385 465 745 465 585 713 454
+
+Algorithm: LBA*
+Status: reached
+Final pose: 227 283 11
+Replans: 6
+Executed moves: 19
+Executed cost: 74.5222743
+Search steps: 41436
+Planner collision checks: 9096370
+Search + reconstruction (s): 0.233
+Planning wall time (s): 0.8073497
+Episode wall time (s): 0.8075749
+Executed primitive IDs: 557 719 416 484 484 484 484 484 484 512 389 389 385 465 745 465 585 713 454
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 227 283 11
+Replans: 6
+Executed moves: 19
+Executed cost: 74.5222743
+Search steps: 41435
+Planner collision checks: 350425
+Search + reconstruction (s): 0.222
+Planning wall time (s): 0.7967079
+Episode wall time (s): 0.7969713
+Executed primitive IDs: 557 719 416 484 484 484 484 484 484 512 385 465 745 389 389 465 585 713 454
+
+=== AR0304SR | query 164 | radius 50 ===
+Scenario row: 164
+Start: 172 277 6
+Goal: 227 283 11
+Straight-line distance: 55.3263048
+Reference distance: 67.4264069
+Initial plan invalidated in radius-20 screening: yes
+
+Algorithm: RevisedMeshAstar
+Status: reached
+Final pose: 227 283 11
+Replans: 1
+Executed moves: 19
+Executed cost: 74.5222743
+Search steps: 6027
+Planner collision checks: 378057
+Search + reconstruction (s): 0.027
+Planning wall time (s): 0.1189463
+Episode wall time (s): 0.1195725
+Executed primitive IDs: 557 719 416 484 484 484 484 484 484 512 385 389 389 465 585 745 465 713 454
+
+Algorithm: LBA*
+Status: reached
+Final pose: 227 283 11
+Replans: 1
+Executed moves: 19
+Executed cost: 74.5222743
+Search steps: 6027
+Planner collision checks: 1238728
+Search + reconstruction (s): 0.03
+Planning wall time (s): 0.1174962
+Episode wall time (s): 0.1181163
+Executed primitive IDs: 557 719 416 484 484 484 484 484 484 512 385 389 389 465 585 745 465 713 454
+
+Algorithm: LazyLBA*
+Status: reached
+Final pose: 227 283 11
+Replans: 1
+Executed moves: 19
+Executed cost: 74.5222743
+Search steps: 6029
+Planner collision checks: 89211
+Search + reconstruction (s): 0.036
+Planning wall time (s): 0.1287978
+Episode wall time (s): 0.1296052
+Executed primitive IDs: 557 719 416 484 484 484 484 484 484 512 385 389 465 585 745 389 465 713 454
+
+Algorithm: MeshA*
+Status: reached
+Final pose: 227 283 11
+Replans: 1
+Executed moves: 19
+Executed cost: 74.5222743
+Search steps: 30173
+Planner collision checks: 63551
+Search + reconstruction (s): 0.024
+Planning wall time (s): 0.0939529
+Episode wall time (s): 0.0945728
+Executed primitive IDs: 557 719 416 484 484 484 484 484 484 512 385 465 745 389 389 465 585 713 454
+
