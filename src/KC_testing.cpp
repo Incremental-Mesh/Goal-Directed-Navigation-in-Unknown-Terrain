@@ -135,7 +135,7 @@ void solve_single_instance(string map_file, string prim_file, string mesh_file,
     cout << "Task: " << si << "," << sj << "," << st << " -> " << gi << "," << gj << "," << gt << endl;
     cout << "Heuristic Weight: " << w << endl;
 
-    // 3. Setup Algorithms. We run three variants.
+    // 3. Setup Algorithms.
     vector<SearchAlgorithm*> algos;
     
     // a) LazyLBA* (Lattice + Lazy)
@@ -146,6 +146,7 @@ void solve_single_instance(string map_file, string prim_file, string mesh_file,
     
     // c) MeshA* (Mesh + Check immediately, Lazy makes no sense here)
     algos.push_back(new SearchAlgorithm("MeshA*", map, control_set, mesh_info, false, w, GLOBAL_R, GLOBAL_A, ALGO_MESH_ASTAR));
+    algos.push_back(new SearchAlgorithm("RevisedMeshAstar", map, control_set, nullptr, false, w, GLOBAL_R, GLOBAL_A, ALGO_REVISED_MESH_ASTAR));
 
     // 4. Run and Dump
     for (auto algo : algos) {

@@ -103,16 +103,16 @@ static inline void reconstruct_path_lattice(ResultSearch *result, SearchAlgorith
         while (!(current->parent == NULL_Node)) {
             ptrSearchNode parent = current->parent;
 
-            // Instead of storing parent_prim_id in every node (waste of memory),
-            // we look up which primitive connects 'parent' to 'current'.
-            // Assumption (from the Problem Statement section): At most one primitive exists between two lattice states.
+            // The endpoint mesh records the actual incoming primitive. Legacy
+            // lattice nodes use the existing unique-transition lookup.
             
             int st = parent->vertex->theta;
             int ft = current->vertex->theta;
             int di = current->vertex->i - parent->vertex->i;
             int dj = current->vertex->j - parent->vertex->j;
 
-            int id = search->control_set->get_prim_between_states(st, di, dj, ft);
+            int id = current->incoming_primitive;
+            if (id < 0) id = search->control_set->get_prim_between_states(st, di, dj, ft);
             rassert(id >= 0, "Error: No primitive connects these lattice states!");
 
             search->path.push_back(id);
@@ -213,12 +213,15 @@ void SearchAlgorithm::solve(Vertex *start, Vertex *finish) {
     
     ResultSearch result;  
 
-    if (algo == ALGO_LATTICE_ASTAR) {
+    if (algo == ALGO_LATTICE_ASTAR || algo == ALGO_REVISED_MESH_ASTAR) {
         // --- State Lattice A* ---
         lattice_params = new StateLatticeParams(start, finish, map, control_set, w, R, A);
+        const bool revised = algo == ALGO_REVISED_MESH_ASTAR;
+        lattice_params->endpoint_mesh = revised;
+        if (revised) control_set->compile_endpoint_mesh();
 
         t0 = (double)clock();
-        result = AstarSearch(lattice_params, lazy);
+        result = AstarSearch(lattice_params, lazy && !revised);
         search_time = ((double)clock() - t0) / CLOCKS_PER_SEC;
 
         t0 = (double)clock();
@@ -269,6 +272,8 @@ void SearchAlgorithm::dump_result_of_search(string filename) {
         file << "=== Results: Lattice-Based A* ===" << endl;
     else if (algo == ALGO_MESH_ASTAR)
         file << "=== Results: MeshA* ===" << endl;
+    else if (algo == ALGO_REVISED_MESH_ASTAR)
+        file << "=== Results: Revised MeshA* ===" << endl;
     
     file << "Algorithm Instance: " << name << endl;
     file << "Parameters:" << endl;
@@ -276,7 +281,7 @@ void SearchAlgorithm::dump_result_of_search(string filename) {
     file << "  Map: " << map->filename << endl;
     file << "  Goal Tolerance: R = " << R << ", A = " << A << " (discrete headings)" << endl;
     file << "  Heuristic Weight (w): " << w << endl;
-    file << "  Lazy Evaluation: " << (lazy ? "Enabled" : "Disabled") << endl;
+    file << "  Lazy Evaluation: " << (lazy && algo != ALGO_REVISED_MESH_ASTAR ? "Enabled" : "Disabled") << endl;
     
     file << "Problem Instance:" << endl;
     file << "  Start:  (" << si << ", " << sj << ", " << st << ")" << endl;

@@ -1,0 +1,577 @@
+TOTAL_TESTS: 18
+=== Test 0 ===
+Start: 143 65 14
+Goal: 146 65 14
+---
+wall: 0.0765611
+Algorithm: LBA*
+result (solved, steps, cost): 1 1542 26.3858242
+metrics (length, AOL): 26.38582385 0.2373659215
+number of checked cells: 313880
+time in working: 0.006
+---
+wall: 0.0907345
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 1542 26.3858242
+metrics (length, AOL): 26.38582385 0.2373659215
+number of checked cells: 9082
+time in working: 0.007
+---
+wall: 0.0960193
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 1542 26.3858242
+metrics (length, AOL): 26.38582385 0.2373659215
+number of checked cells: 93354
+time in working: 0.005
+---
+wall: 0.0844645
+Algorithm: MeshA*
+result (solved, steps, cost): 1 4951 26.3858242
+metrics (length, AOL): 26.38582385 0.2373659215
+number of checked cells: 10095
+time in working: 0.004
+---
+=== Test 1 ===
+Start: 143 65 5
+Goal: 146 65 2
+---
+wall: 0.0906808
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 1346 28.42537117
+metrics (length, AOL): 28.42537125 0.2642811188
+number of checked cells: 9407
+time in working: 0.005
+---
+wall: 0.1176698
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 1346 28.42537117
+metrics (length, AOL): 28.42537125 0.2642811188
+number of checked cells: 86415
+time in working: 0.007
+---
+wall: 0.1108043
+Algorithm: MeshA*
+result (solved, steps, cost): 1 4693 28.42537117
+metrics (length, AOL): 28.42537125 0.2642811188
+number of checked cells: 9490
+time in working: 0.003
+---
+wall: 0.0938262
+Algorithm: LBA*
+result (solved, steps, cost): 1 1346 28.42537117
+metrics (length, AOL): 28.42537125 0.2642811188
+number of checked cells: 282086
+time in working: 0.006
+---
+=== Test 2 ===
+Start: 143 65 2
+Goal: 146 65 0
+---
+wall: 0.1018516
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 1976 27.5965538
+metrics (length, AOL): 27.59655228 0.2552559943
+number of checked cells: 122717
+time in working: 0.006
+---
+wall: 0.0856398
+Algorithm: MeshA*
+result (solved, steps, cost): 1 6875 27.5965538
+metrics (length, AOL): 27.59655228 0.2552559943
+number of checked cells: 13998
+time in working: 0.005
+---
+wall: 0.0932526
+Algorithm: LBA*
+result (solved, steps, cost): 1 1976 27.5965538
+metrics (length, AOL): 27.59655228 0.2552559943
+number of checked cells: 408425
+time in working: 0.007
+---
+wall: 0.0788038
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 1976 27.5965538
+metrics (length, AOL): 27.59655228 0.2552559943
+number of checked cells: 14604
+time in working: 0.008
+---
+=== Test 3 ===
+Start: 130 186 3
+Goal: 133 186 13
+---
+wall: 0.0657
+Algorithm: MeshA*
+result (solved, steps, cost): 1 3318 24.05593681
+metrics (length, AOL): 24.05593648 0.2221211042
+number of checked cells: 6647
+time in working: 0.003
+---
+wall: 0.104878
+Algorithm: LBA*
+result (solved, steps, cost): 1 1073 24.05593681
+metrics (length, AOL): 24.05593648 0.2221211042
+number of checked cells: 231529
+time in working: 0.006
+---
+wall: 0.109148
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 1073 24.05593681
+metrics (length, AOL): 24.05593648 0.2221211042
+number of checked cells: 5689
+time in working: 0.004
+---
+wall: 0.1012641
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 1073 24.05593681
+metrics (length, AOL): 24.05593648 0.2221211042
+number of checked cells: 71827
+time in working: 0.004
+---
+=== Test 4 ===
+Start: 130 186 9
+Goal: 133 186 8
+---
+wall: 0.0898857
+Algorithm: LBA*
+result (solved, steps, cost): 1 807 23.64902878
+metrics (length, AOL): 23.64902901 0.245277199
+number of checked cells: 174924
+time in working: 0.004
+---
+wall: 0.0941117
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 807 23.64902878
+metrics (length, AOL): 23.64902901 0.245277199
+number of checked cells: 4139
+time in working: 0.002
+---
+wall: 0.1038421
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 807 23.64902878
+metrics (length, AOL): 23.64902901 0.245277199
+number of checked cells: 55629
+time in working: 0.006
+---
+wall: 0.1001804
+Algorithm: MeshA*
+result (solved, steps, cost): 1 2271 23.64902878
+metrics (length, AOL): 23.64902901 0.245277199
+number of checked cells: 4668
+time in working: 0.002
+---
+=== Test 5 ===
+Start: 130 186 9
+Goal: 133 186 15
+---
+wall: 0.0886809
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 603 22.8504734
+metrics (length, AOL): 22.85047261 0.1775046849
+number of checked cells: 3106
+time in working: 0.002
+---
+wall: 0.0706563
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 603 22.8504734
+metrics (length, AOL): 22.85047261 0.1775046849
+number of checked cells: 41458
+time in working: 0.002
+---
+wall: 0.0645539
+Algorithm: MeshA*
+result (solved, steps, cost): 1 1661 22.8504734
+metrics (length, AOL): 22.85047261 0.1775046849
+number of checked cells: 3408
+time in working: 0.002
+---
+wall: 0.0753764
+Algorithm: LBA*
+result (solved, steps, cost): 1 603 22.8504734
+metrics (length, AOL): 22.85047261 0.1775046849
+number of checked cells: 131200
+time in working: 0.002
+---
+=== Test 6 ===
+Start: 108 167 15
+Goal: 107 167 7
+---
+wall: 0.0940694
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 1540 25.90803146
+metrics (length, AOL): 25.90803088 0.2775364129
+number of checked cells: 104693
+time in working: 0.005
+---
+wall: 0.0922411
+Algorithm: MeshA*
+result (solved, steps, cost): 1 4719 25.90803146
+metrics (length, AOL): 25.90803088 0.2775364129
+number of checked cells: 9567
+time in working: 0.003
+---
+wall: 0.0910269
+Algorithm: LBA*
+result (solved, steps, cost): 1 1540 25.90803146
+metrics (length, AOL): 25.90803088 0.2775364129
+number of checked cells: 333751
+time in working: 0.006
+---
+wall: 0.0914654
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 1540 25.90803146
+metrics (length, AOL): 25.90803088 0.2775364129
+number of checked cells: 8389
+time in working: 0.006
+---
+=== Test 7 ===
+Start: 108 167 10
+Goal: 107 167 14
+---
+wall: 0.0834819
+Algorithm: MeshA*
+result (solved, steps, cost): 1 3559 24.67107964
+metrics (length, AOL): 24.67107994 0.2540387637
+number of checked cells: 7178
+time in working: 0.002
+---
+wall: 0.0882425
+Algorithm: LBA*
+result (solved, steps, cost): 1 1140 24.67107964
+metrics (length, AOL): 24.67107994 0.2540387637
+number of checked cells: 237457
+time in working: 0.004
+---
+wall: 0.1079554
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 1140 24.67107964
+metrics (length, AOL): 24.67107994 0.2540387637
+number of checked cells: 6268
+time in working: 0.004
+---
+wall: 0.0967945
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 1140 24.67107964
+metrics (length, AOL): 24.67107994 0.2540387637
+number of checked cells: 70443
+time in working: 0.003
+---
+=== Test 8 ===
+Start: 108 167 11
+Goal: 107 167 5
+---
+wall: 0.0754679
+Algorithm: LBA*
+result (solved, steps, cost): 1 975 24.05593491
+metrics (length, AOL): 24.05593648 0.2221211042
+number of checked cells: 204556
+time in working: 0.003
+---
+wall: 0.0712277
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 975 24.05593491
+metrics (length, AOL): 24.05593648 0.2221211042
+number of checked cells: 5040
+time in working: 0.003
+---
+wall: 0.0700832
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 975 24.05593491
+metrics (length, AOL): 24.05593648 0.2221211042
+number of checked cells: 61860
+time in working: 0.003
+---
+wall: 0.0788005
+Algorithm: MeshA*
+result (solved, steps, cost): 1 2827 24.05593491
+metrics (length, AOL): 24.05593648 0.2221211042
+number of checked cells: 5723
+time in working: 0.002
+---
+=== Test 9 ===
+Start: 177 10 10
+Goal: 177 11 2
+---
+wall: 0.0932811
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 1327 25.26629829
+metrics (length, AOL): 25.26629899 0.2480541629
+number of checked cells: 7025
+time in working: 0.004
+---
+wall: 0.0945736
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 1327 25.26629829
+metrics (length, AOL): 25.26629899 0.2480541629
+number of checked cells: 82932
+time in working: 0.005
+---
+wall: 0.0869781
+Algorithm: MeshA*
+result (solved, steps, cost): 1 3995 25.26629829
+metrics (length, AOL): 25.26629899 0.2480541629
+number of checked cells: 8109
+time in working: 0.003
+---
+wall: 0.0962808
+Algorithm: LBA*
+result (solved, steps, cost): 1 1327 25.26629829
+metrics (length, AOL): 25.26629899 0.2480541629
+number of checked cells: 273302
+time in working: 0.005
+---
+=== Test 10 ===
+Start: 177 10 11
+Goal: 177 11 14
+---
+wall: 0.0851172
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 676 23.10273933
+metrics (length, AOL): 23.10273733 0.2171487464
+number of checked cells: 42005
+time in working: 0.003
+---
+wall: 0.0821509
+Algorithm: MeshA*
+result (solved, steps, cost): 1 1825 23.10273933
+metrics (length, AOL): 23.10273733 0.2171487464
+number of checked cells: 3766
+time in working: 0.001
+---
+wall: 0.092318
+Algorithm: LBA*
+result (solved, steps, cost): 1 676 23.10273933
+metrics (length, AOL): 23.10273733 0.2171487464
+number of checked cells: 138007
+time in working: 0.002
+---
+wall: 0.0820801
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 676 23.10273933
+metrics (length, AOL): 23.10273733 0.2171487464
+number of checked cells: 3428
+time in working: 0.002
+---
+=== Test 11 ===
+Start: 229 67 11
+Goal: 184 61 15
+---
+wall: 0.0670182
+Algorithm: MeshA*
+result (solved, steps, cost): 0 2 -1
+metrics (length, AOL): 0 0
+number of checked cells: 3
+time in working: 0
+---
+wall: 0.0642816
+Algorithm: LBA*
+result (solved, steps, cost): 0 1 -1
+metrics (length, AOL): 0 0
+number of checked cells: 73
+time in working: 0
+---
+wall: 0.0633297
+Algorithm: LazyLBA*
+result (solved, steps, cost): 0 2 -1
+metrics (length, AOL): 0 0
+number of checked cells: 73
+time in working: 0
+---
+wall: 0.0770236
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 0 1 -1
+metrics (length, AOL): 0 0
+number of checked cells: 5
+time in working: 0
+---
+=== Test 12 ===
+Start: 98 183 4
+Goal: 191 208 5
+---
+wall: 0.1236747
+Algorithm: LBA*
+result (solved, steps, cost): 1 5824 98.51077271
+metrics (length, AOL): 98.51079204 0.04414270289
+number of checked cells: 1215761
+time in working: 0.026
+---
+wall: 0.1338568
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 5824 98.51077271
+metrics (length, AOL): 98.51079204 0.04414270289
+number of checked cells: 61062
+time in working: 0.03
+---
+wall: 0.1231781
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 5824 98.51077271
+metrics (length, AOL): 98.51079204 0.04414270289
+number of checked cells: 379192
+time in working: 0.024
+---
+wall: 0.1064152
+Algorithm: MeshA*
+result (solved, steps, cost): 1 27448 98.51077271
+metrics (length, AOL): 98.51079204 0.04414270289
+number of checked cells: 62994
+time in working: 0.02
+---
+=== Test 13 ===
+Start: 87 152 1
+Goal: 178 221 7
+---
+wall: 0.0823862
+Algorithm: LazyLBA*
+result (solved, steps, cost): 0 5 -1
+metrics (length, AOL): 0 0
+number of checked cells: 308
+time in working: 0
+---
+wall: 0.1010326
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 0 4 -1
+metrics (length, AOL): 0 0
+number of checked cells: 22
+time in working: 0
+---
+wall: 0.0711027
+Algorithm: MeshA*
+result (solved, steps, cost): 0 9 -1
+metrics (length, AOL): 0 0
+number of checked cells: 14
+time in working: 0
+---
+wall: 0.064837
+Algorithm: LBA*
+result (solved, steps, cost): 0 4 -1
+metrics (length, AOL): 0 0
+number of checked cells: 308
+time in working: 0
+---
+=== Test 14 ===
+Start: 98 94 2
+Goal: 65 255 6
+---
+wall: 5.2816631
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 0 680824 -1
+metrics (length, AOL): 0 0
+number of checked cells: 42215040
+time in working: 5.206
+---
+wall: 4.1816772
+Algorithm: MeshA*
+result (solved, steps, cost): 0 4667713 -1
+metrics (length, AOL): 0 0
+number of checked cells: 9256760
+time in working: 4.103
+---
+wall: 5.7224002
+Algorithm: LBA*
+result (solved, steps, cost): 0 680824 -1
+metrics (length, AOL): 0 0
+number of checked cells: 139437864
+time in working: 5.646
+---
+wall: 9.2261883
+Algorithm: LazyLBA*
+result (solved, steps, cost): 0 680824 -1
+metrics (length, AOL): 0 0
+number of checked cells: 18847692
+time in working: 9.149
+---
+=== Test 15 ===
+Start: 11 88 15
+Goal: 180 7 3
+---
+wall: 0.2396878
+Algorithm: MeshA*
+result (solved, steps, cost): 1 225252 239.5520477
+metrics (length, AOL): 239.5518928 0.0519319076
+number of checked cells: 467733
+time in working: 0.169
+---
+wall: 0.3561637
+Algorithm: LBA*
+result (solved, steps, cost): 1 41690 239.5520477
+metrics (length, AOL): 239.5518928 0.0519319076
+number of checked cells: 8140618
+time in working: 0.21
+---
+wall: 0.5512524
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 41690 239.5520477
+metrics (length, AOL): 239.5518928 0.0519319076
+number of checked cells: 1330151
+time in working: 0.381
+---
+wall: 0.3433369
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 41690 239.5520477
+metrics (length, AOL): 239.5518928 0.0519319076
+number of checked cells: 2383842
+time in working: 0.185
+---
+=== Test 16 ===
+Start: 191 3 5
+Goal: 38 163 14
+---
+wall: 5.9210069
+Algorithm: LBA*
+result (solved, steps, cost): 0 680824 -1
+metrics (length, AOL): 0 0
+number of checked cells: 139437864
+time in working: 5.835
+---
+wall: 8.7007805
+Algorithm: LazyLBA*
+result (solved, steps, cost): 0 680824 -1
+metrics (length, AOL): 0 0
+number of checked cells: 18856576
+time in working: 8.56
+---
+wall: 5.3574297
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 0 680824 -1
+metrics (length, AOL): 0 0
+number of checked cells: 42215040
+time in working: 5.282
+---
+wall: 4.2059028
+Algorithm: MeshA*
+result (solved, steps, cost): 0 4427358 -1
+metrics (length, AOL): 0 0
+number of checked cells: 8841443
+time in working: 4.131
+---
+=== Test 17 ===
+Start: 254 214 9
+Goal: 5 75 15
+---
+wall: 5.344593
+Algorithm: LazyLBA*
+result (solved, steps, cost): 1 325604 330.3488464
+metrics (length, AOL): 330.3489997 0.04339737357
+number of checked cells: 7339342
+time in working: 4.955
+---
+wall: 3.2376416
+Algorithm: RevisedMeshAstar
+result (solved, steps, cost): 1 325604 330.3488464
+metrics (length, AOL): 330.3489997 0.04339737357
+number of checked cells: 20662069
+time in working: 3.003
+---
+wall: 1.9027359
+Algorithm: MeshA*
+result (solved, steps, cost): 1 2002654 330.3488464
+metrics (length, AOL): 330.3489997 0.04339737357
+number of checked cells: 3939314
+time in working: 1.818
+---
+wall: 2.9818986
+Algorithm: LBA*
+result (solved, steps, cost): 1 325604 330.3488464
+metrics (length, AOL): 330.3489997 0.04339737357
+number of checked cells: 67579522
+time in working: 2.75
+---

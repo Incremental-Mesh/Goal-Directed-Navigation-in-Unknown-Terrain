@@ -11,6 +11,7 @@ double metric_AOL(vector<int> path, ControlSet *control_set);
 // Algorithm Identifiers
 #define ALGO_LATTICE_ASTAR 0
 #define ALGO_MESH_ASTAR 1
+#define ALGO_REVISED_MESH_ASTAR 2
 
 struct SearchAlgorithm {
     /*
@@ -35,7 +36,7 @@ struct SearchAlgorithm {
     int A;      // Heading tolerance in discrete steps (e.g., A=1 allows error of +/- 1 index).
     
     bool lazy;  // Enables Lazy A* (postponed collision checking).
-    int algo;   // Selected algorithm: ALGO_LATTICE_ASTAR or ALGO_MESH_ASTAR.
+    int algo;   // Selected algorithm (one of the ALGO_* identifiers above).
     
     // Specific Search Contexts (Strategy Pattern)
     // Only one of these is active during a solve() call, depending on 'algo'.

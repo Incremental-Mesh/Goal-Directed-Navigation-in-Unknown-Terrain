@@ -97,6 +97,15 @@ struct ControlSet {
     void load_primitives(string file);
     vector<int>& get_prims_by_heading(int heading);
     float cost(int id);
+
+    struct MeshStep {
+        int i, j;
+        int primitive_id; // -1 for a collision check; otherwise emit an endpoint.
+        size_t after_subtree;
+    };
+
+    void compile_endpoint_mesh();
+    vector<vector<MeshStep>> endpoint_mesh;
     
     // Returns the ID of the primitive connecting the defined states.
     int get_prim_between_states(int st, int di, int dj, int ft);

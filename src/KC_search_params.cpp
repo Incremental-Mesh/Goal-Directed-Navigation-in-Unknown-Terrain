@@ -111,6 +111,32 @@ void StateLatticeParams::get_successors(ptrSearchNode current, vector<ptrSearchN
     */
 
     ptrVertex v = current->vertex;
+
+    if (endpoint_mesh) {
+        const auto &steps = control_set->endpoint_mesh[v->theta];
+        for (size_t k = 0; k < steps.size();) {
+            const auto &step = steps[k];
+            const int i = v->i + step.i;
+            const int j = v->j + step.j;
+            if (step.primitive_id < 0) {
+                k = check_cell(task_map, i, j, &checked_cells) ? k + 1 : step.after_subtree;
+                continue;
+            }
+
+            ++k;
+            const int id = step.primitive_id;
+            const int heading = control_set->list_all_prims[id]->goal->theta;
+            if (!task_map->in_bounds(i, j) || ast->was_expanded(i, j, heading)) continue;
+
+            ptrSearchNode node = HEAP->new_SearchNode(HEAP->new_Vertex(i, j, heading));
+            node->parent = current;
+            node->incoming_primitive = id;
+            node->g = current->g + control_set->cost(id);
+            node->f = node->g + heuristic(node);
+            list.push_back(node);
+        }
+        return;
+    }
     
     for (int prim_id : control_set->get_prims_by_heading(v->theta)) {
         Primitive *prim = control_set->list_all_prims[prim_id];

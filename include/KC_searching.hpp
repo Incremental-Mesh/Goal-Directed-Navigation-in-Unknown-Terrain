@@ -44,6 +44,7 @@ struct SearchNode {
 
     ptrVertex vertex;        // The underlying state/cell in the graph.
     float g, f;              // Cost-to-come and total estimated cost.
+    int incoming_primitive = -1; // Set by the endpoint mesh successor generator.
     ptrSearchNode parent;    // Pointer to the parent node (for path reconstruction).
     
     // Flag indicating if this node must be preserved in memory after being closed.

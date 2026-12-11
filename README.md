@@ -100,6 +100,12 @@ To view available command-line arguments:
 ./mesh_astar --mode single --map maps/Labyrinth.map --prim data/base_control_set.txt --mesh data/base_mesh_info.txt --start "124 180 4" --goal "631 742 0" --out-prefix "./" --weight 8.0
 ```
 
+Single mode also writes `result_RevisedMeshAstar.txt` (with the same output
+prefix and result format). In C++, select `ALGO_REVISED_MESH_ASTAR` in the
+existing `SearchAlgorithm` constructor. This mode checks shared swept-cell
+prefixes eagerly, queues only motion endpoints, and does not require
+`MeshInfo`. The original modes and batch benchmark output are unchanged.
+
 ## 🔬 Research Workflow
 
 If you intend to modify the algorithm or reproduce the full paper experiments, we recommend the following workflow:

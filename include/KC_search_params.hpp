@@ -26,6 +26,7 @@ struct StateLatticeParams {
     ControlSet *control_set;   // The Motion Primitive Library.
     
     int checked_cells = 0;     // Counter for collision checks (performance metric).
+    bool endpoint_mesh = false;
 
     StateLatticeParams(Vertex *start, Vertex *finish, Map *map, ControlSet *control_set, 
                        float w = 1.0, float R = 3.0, int A = 1);
