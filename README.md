@@ -1,48 +1,108 @@
-# MeshAStar: incremental motion-primitive planning
+# Goal-Directed Navigation in Unknown Terrain
 
-This repository compares lattice and endpoint-mesh variants of four incremental planners: Repeated A*, Adaptive A*, Multipath Adaptive A* (MPAA*), and D* Extra Lite. Lattice checks primitive traces separately; endpoint mesh shares checks along common swept-cell traces. D* Extra Lite checks incoming traces backward.
+This project compares the **Mesh** and **lattice** approaches to goal-directed navigation in unknown terrain with motion primitives. An agent must reach a specified grid cell with a given heading while discovering obstacles within a limited visibility range. It treats unknown cells as free, follows short trajectories called motion primitives, and replans when a newly observed obstacle blocks its path.
 
-The agent observes a disk of the map, plans to an exact goal pose, executes one whole primitive at a time, and reuses the saved path as long as it remains clear. Unknown cells are treated as free by the planner. Both variants of each planner use the same search settings and unscaled Euclidean distance (weight 1).
+The lattice approach checks the cells swept by each motion primitive independently. Mesh shares collision checks along common segments of primitive traces. To measure how this difference affects navigation, the benchmark runs both approaches on the same queries with each of four planners (Repeated A*, Adaptive A*, Multipath Adaptive A*, and D* Extra Lite). 
+
+![Animated run of the MPAA* lattice planner on the Moscow_0_512 map](examples/Moscow_0_512-MPAA_-Lattice.gif)
+
+*MPAA\* navigating the `Moscow_0_512` map with the lattice approach.*
 
 ## Build
 
-A C++17 compiler is required. Build from the repository root:
+Run the commands below in a Linux shell from the repository root. Building the planner requires GNU Make and g++ with C++17 support.
 
-~~~sh
+```sh
 make
-~~~
+```
 
-On Windows with Clang and an initialized compiler environment, run this in PowerShell:
+## Run the corridor example
 
-~~~powershell
-$src = (Get-ChildItem src -Filter '*.cpp').FullName
-clang++ -std=c++17 -O3 -Wall -Wextra -Werror -I include $src -o mesh_astar.exe
-~~~
+In the [example](examples/), the agent travels from left to right along a straight corridor. Run all six A* variants on the same map with the command below.
 
-## Run the long benchmark
+```sh
+./mesh_astar --mode repeated-compare --map examples/corridor.map --start "2 1 0" --goal "2 17 0" --visibility-radius 20
+```
 
-~~~sh
-./mesh_astar --mode benchmark
-~~~
+Compare `res/result_EndpointComparison.txt` with the [reference report](examples/result_EndpointComparison.txt). All six variants should reach the goal in two moves and report the following values. Timings vary between runs.
 
-The default [query list](data/long_queries.txt) has 50 exact-pose queries per map for Labyrinth, ht_0_hightown, Moscow_0_512, and AR0304SR. The benchmark runs the eight variants at radii 20 and 50 and writes a new log to res/benchmark.txt. It runs sequentially. Use --suite astar or --suite dstar to select a subset, --out to choose a different log, and --queries to use another query list in the same format.
+```text
+Status: reached
+Final pose: 2 17 0
+Replans: 1
+Executed moves: 2
+Executed cost: 16
+Executed primitive IDs: 384 384
+```
 
-See [report.md](report.md) for the latest recorded results and raw logs. Those recordings came from parallel workers, so their timings should not be directly compared with a new sequential run.
+## Inputs and outputs for a single run
 
-## Run one query
+| Option | Value |
+| --- | --- |
+| `--map` | Path to a MovingAI grid map. The header contains `type octile`, `height`, `width`, and `map`, followed by the rows of the grid. In the [corridor map](examples/corridor.map), `.` marks a free cell and `@` marks a wall. |
+| `--start`, `--goal` | Three quoted integers in the order `"row column heading"`. Rows and columns start at zero in the upper-left corner. Heading indices range from 0 to 15. Heading 0 points right in the example. |
+| `--visibility-radius` | Nonnegative observation radius in grid cells. |
+| `--prim` | Motion primitive file. Each record describes the starting heading, relative endpoint and final heading, path length, ID, trajectory points, and cells to check for collisions. Defaults to the [base control set](data/base_control_set.txt). |
+| `--out-prefix` | Optional report filename prefix. To write to an existing directory, include a trailing `/` in its path. Defaults to `res/`. |
 
-~~~sh
-./mesh_astar --mode repeated-compare --map maps/Labyrinth.map \
-  --start "465 637 12" --goal "495 574 5" --visibility-radius 20
-~~~
+The `repeated-compare` mode writes `result_EndpointComparison.txt`. To compare both D* Extra Lite variants on the same inputs, change the mode to `repeated-dstar-extra-lite` and open `result_DStarExtraLite.txt` in the output directory.
 
-Use --mode repeated-dstar-extra-lite to run the two D* Extra Lite variants instead. The command uses data/base_control_set.txt unless --prim is supplied. Optional --out-prefix controls where the report is written; the default is res/. Neither suite requires a mesh configuration file.
+Each algorithm reports its status, final pose, number of planner calls (`Replans` includes the first call), number and total cost of executed moves, and the primitive IDs in execution order. Use `Search steps` and `Planner collision checks` to compare search effort. Timings are in seconds. `Search + reconstruction` measures search and path reconstruction, while `Episode wall time` also includes sensing and movement.
 
-Primitive costs are the lengths of the sampled paths from the origin to the exact grid endpoints. The [control-set exporter](tools/Generating%20control%20set/create_prims_file.py) builds each collision trace by walking the segments between the stored trajectory points.
+## Reproduce the benchmark
 
-## Citation
+The [query list](data/long_queries.txt) contains 200 queries, 50 for each of the four [benchmark maps](maps/). Each data row gives the map name without its extension, a query ID unique within that map, the start pose, and the goal pose. For example, the first row uses `maps/Labyrinth.map`.
 
-If you use this code or ideas in your research, please cite our AAAI paper:
+```text
+Labyrinth 186 465 637 12 495 574 5
+```
+
+Run all eight planner variants sequentially on each query at visibility range of 20 and 50 cells, for a total of 3,200 episodes.
+
+```sh
+./mesh_astar --mode benchmark --out res/benchmark.txt
+```
+
+Use `--queries` to supply a query file in the same format. Use `--suite astar` for the six A* variants or `--suite dstar` for the two D* Extra Lite variants. Each run overwrites the specified output file. Each episode header identifies the map, query ID, and visibility radius.
+
+The [benchmark report](report.md) summarizes the recorded results and links to the raw logs. Those measurements came from parallel workers, so timings can differ from a sequential run.
+
+## Utilities
+
+### Search visualization
+
+The [visualizer](tools/Search%20Visualization/) displays an individual run in a browser. With Node.js installed, build the visualization runner and start its local server.
+
+```sh
+vis='tools/Search Visualization'
+mkdir -p "$vis/build"
+g++ -std=c++17 -O2 -I include "$vis/runner.cpp" \
+    src/dstar_extra_lite.cpp src/heap.cpp src/incremental.cpp src/mpaa.cpp \
+    src/search_params.cpp src/searching.cpp src/structs.cpp -o "$vis/build/runner"
+node "$vis/server.cjs"
+```
+
+Open the local URL printed in the terminal. Press Ctrl+C in the terminal to stop the server.
+
+### Control set generation
+
+[Control set generation](tools/Generating%20control%20set/) contains Jupyter notebooks for generating the base and additional primitive sets, a trajectory optimizer, and an export script. The generated sets are available in [data/](data/).
+
+## Code attribution and license
+
+This project uses code from [PathPlanning/MeshAStar](https://github.com/PathPlanning/MeshAStar), released under the MIT License. Copyright (c) 2026 Marat Agranovskiy (PathPlanning). The full copyright and permission notice is included in [LICENSE.txt](LICENSE.txt).
+
+## Research references
+
+### Comparing navigation algorithms
+
+Hernandez Ulloa, C., Baier, J. A., & Asin-Acha, R. (2020). Multipath Adaptive A*: Factors That Influence Performance in Goal-Directed Navigation in Unknown Terrain. *IEEE Access*, 8, 116724–116732. [IEEE article](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9120005) · [DOI](https://doi.org/10.1109/ACCESS.2020.3003344)
+
+The paper compares MPAA*, D* Lite, and D* Extra Lite and examines how heuristic accuracy affects their relative performance. It provides background for the choice of planners in this repository’s Mesh–lattice comparison.
+
+### Original MeshA* method
+
+If you use the upstream MeshA* implementation or method in your research, please cite the original paper.
 
 **APA:**
 

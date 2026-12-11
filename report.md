@@ -1,5 +1,4 @@
-# Latest long benchmarks for incremental planning
-
+# Mesh vs lattice
 Mesh reduced collision checks by **64.6–65.3%** for Repeated A*, Adaptive A*, and MPAA*, and by **43.5–45.9%** for D* Extra Lite. All lattice/mesh pairs followed identical paths within each algorithm. The A* mesh variants took **5.4–8.7% less** search time on the median paired query; D* Extra Lite stayed within **1%** of lattice.
 
 ## Benchmark setup
