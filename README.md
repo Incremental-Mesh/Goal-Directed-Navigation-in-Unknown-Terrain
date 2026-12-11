@@ -4,9 +4,9 @@ This project compares the **Mesh** and **lattice** approaches to goal-directed n
 
 The lattice approach checks the cells swept by each motion primitive independently. Mesh shares collision checks along common segments of primitive traces. To measure how this difference affects navigation, the benchmark runs both approaches on the same queries with each of four planners (Repeated A*, Adaptive A*, Multipath Adaptive A*, and D* Extra Lite). 
 
-![Animated run of the MPAA* lattice planner on the Moscow_0_512 map](examples/Moscow_0_512-MPAA_-Lattice.gif)
+![Animated run of the Multipath Adaptive A* Mesh planner on the Moscow_0_512 map](examples/Moscow_0_512-MPAA_-Mesh.gif)
 
-*MPAA\* navigating the `Moscow_0_512` map with the lattice approach.*
+*MPAA\* navigating the `Moscow_0_512` map with the Mesh approach.*
 
 ## Build
 
