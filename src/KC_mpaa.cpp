@@ -6,7 +6,6 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
-#include <limits>
 
 namespace {
 
@@ -30,15 +29,6 @@ EndpointAstar::EndpointAstar(Map &map, ControlSet &controls, Successors successo
                              Mode mode, TieBreak tie_break)
     : name(planner_name(successors, mode)), map(map), controls(controls),
       successors(successors), mode(mode), tie_break(tie_break) {
-    double scale = std::numeric_limits<double>::infinity();
-    for (const Primitive *primitive : controls.list_all_prims) {
-        if (!primitive) continue;
-        const double displacement = std::hypot(primitive->goal->i, primitive->goal->j);
-        if (displacement > 0) scale = std::min(scale, controls.cost(primitive->id) / displacement);
-    }
-    // Scale distance by the cheapest cost per cell of endpoint displacement
-    // so the initial heuristic is consistent with the actual primitive costs.
-    if (std::isfinite(scale)) distance_scale = scale;
     if (successors == Successors::Mesh) controls.compile_endpoint_mesh();
 }
 
@@ -55,7 +45,7 @@ double EndpointAstar::heuristic(int state) const {
     const auto known = learned.find(state);
     if (known != learned.end()) return known->second;
     const Vertex from = pose(state), to = pose(goal);
-    return distance_scale * std::hypot(from.i - to.i, from.j - to.j);
+    return std::hypot(from.i - to.i, from.j - to.j);
 }
 
 bool EndpointAstar::reusable_suffix(int state, StateLatticeParams &params, vector<int> &suffix) {

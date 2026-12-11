@@ -96,12 +96,14 @@ void ControlSet::load_primitives(string _file) {
     Primitive* prim = nullptr;
     int theta = 0;
     string temp; 
+    vector<pair<double, double>> trajectory;
 
     while (getline(file, line)) {
         stringstream stream(line);
 
         if (line.find("===== prim description: =====") == 0) {
             prim = new Primitive(); 
+            trajectory.clear();
             continue;
         }
 
@@ -134,10 +136,13 @@ void ControlSet::load_primitives(string _file) {
             rassert(0 <= prim->id && prim->id < MAX_PRIM_ID, "Primitive ID exceeds MAX_PRIM_ID!");
         }
 
-        // Parse trajectory points (skipped, used for vis only)
+        // The serialized samples are in (column, row) order.
         if (line.find("trajectory is:") == 0) {
             while (getline(file, line)) {
                 if (line.find("---") == 0) break;
+                stringstream sample(line);
+                double x, y;
+                if (sample >> x >> y) trajectory.emplace_back(x, y);
             }
         }
 
@@ -156,6 +161,27 @@ void ControlSet::load_primitives(string _file) {
                 
         if (line.find("prim end") == 0) {
             if (prim != nullptr) {
+                const double goal_x = prim->goal->j, goal_y = prim->goal->i;
+                const double displacement = hypot(goal_x, goal_y);
+                if (!trajectory.empty()) {
+                    // Snap the endpoints when loading older libraries too:
+                    // their final sample can be short of the declared goal.
+                    double length = 0.0, x = 0.0, y = 0.0;
+                    for (size_t t = 1; t + 1 < trajectory.size(); ++t) {
+                        const auto &point = trajectory[t];
+                        length += hypot(point.first - x, point.second - y);
+                        x = point.first;
+                        y = point.second;
+                    }
+                    length += hypot(goal_x - x, goal_y - y);
+                    prim->length = max(length, displacement); // Avoid roundoff below the chord.
+                }
+                if (!isfinite(prim->length) || prim->length < displacement) {
+                    const int id = prim->id;
+                    delete prim;
+                    throw std::runtime_error("Invalid trajectory length for primitive " + to_string(id) +
+                                             " in " + _file);
+                }
                 prim->start_theta = theta; 
                 prims_by_heading[theta].push_back(prim->id);
                 list_all_prims[prim->id] = prim;
@@ -222,11 +248,11 @@ int ControlSet::get_prim_between_states(int st, int di, int dj, int ft) {
     return prim_between_states[key];
 }
 
-float ControlSet::cost(int id) {
+double ControlSet::cost(int id) {
     rassert(0 <= id && id < MAX_PRIM_ID, "Invalid primitive ID!");
     if (list_all_prims[id])
-        return (float)list_all_prims[id]->length;
-    return 0.0f;
+        return list_all_prims[id]->length;
+    return 0.0;
 }
 
 ControlSet::~ControlSet() {

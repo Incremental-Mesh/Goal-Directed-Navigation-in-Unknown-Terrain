@@ -60,7 +60,7 @@ struct SearchNode {
 
 // FIFO and pose ordering also keep one best entry per state for eager endpoint
 // searches. Legacy lazy search must keep alternative unvalidated entries.
-enum class OpenTieBreak { Legacy, FIFO, Pose };
+enum class OpenTieBreak { Legacy, FIFO, Pose, LowCost };
 
 struct NodeCompare {
     /*
@@ -88,7 +88,8 @@ struct SearchTree {
     // Keeps track of expanded nodes to facilitate memory cleanup and path reconstruction.
     vector<ptrSearchNode> expanded_nodes;
 
-    explicit SearchTree(OpenTieBreak tie_break = OpenTieBreak::Legacy);
+    // Incremental planners can reuse OPEN while tracking the tree themselves.
+    explicit SearchTree(OpenTieBreak tie_break = OpenTieBreak::Legacy, bool track_closed = true);
     
     bool open_is_empty();
     void add_to_open(ptrSearchNode item);
@@ -98,7 +99,10 @@ struct SearchTree {
     // layer_index: theta (Lattice) OR config_id (MeshA*).
     bool was_expanded(int i, int j, int layer_index);
     
+    ptrSearchNode peek_best_node_from_open();
     ptrSearchNode get_best_node_from_open();
+    // Invalidate an entry in an indexed OPEN without freeing a queued handle.
+    void remove_from_open(int i, int j, int heading);
     
     ~SearchTree();
 

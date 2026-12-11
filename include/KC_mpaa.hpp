@@ -40,7 +40,6 @@ private:
     const Successors successors;
     const Mode mode;
     const TieBreak tie_break;
-    double distance_scale = 0.0;
     int goal = -1;
     std::unordered_map<int, double> learned;
     std::unordered_map<int, int> next_primitive;

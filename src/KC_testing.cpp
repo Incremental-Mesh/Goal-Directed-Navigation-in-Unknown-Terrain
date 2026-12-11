@@ -24,6 +24,7 @@
 #include "KC_algorithms.hpp"
 #include "KC_incremental.hpp"
 #include "KC_mpaa.hpp"
+#include "KC_dstar_extra_lite.hpp"
 #include "common.hpp"
 #include "rassert.hpp"
 
@@ -212,6 +213,15 @@ static bool remaining_plan_is_clear(Map &map, const ControlSet &controls, Vertex
 }
 
 template <typename Planner>
+static void notify_obstacles(Planner &, const vector<CellObservation> &) {}
+
+static void notify_obstacles(DStarExtraLite &planner, const vector<CellObservation> &observations) {
+    // Unknown and observed-free cells have the same optimistic cost.
+    for (const auto &cell : observations)
+        if (cell.blocked) planner.notify_cell_changed(cell.row, cell.column);
+}
+
+template <typename Planner>
 static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
                                  Planner &planner, ControlSet &controls) {
     using Clock = chrono::steady_clock;
@@ -229,7 +239,7 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
     // decision. Following a cached suffix does not make a new decision.
     set<tuple<int, int, int>> poses_since_map_change;
     const auto episode_start = Clock::now();
-    scenario.observe();
+    notify_obstacles(planner, scenario.observe());
     while (true) {
         Vertex current = scenario.pose();
         if (current.i == goal.i && current.j == goal.j && current.theta == goal.theta) break;
@@ -271,6 +281,7 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
         executed_cost += controls.cost(id);
         ++next_primitive;
         const auto observations = scenario.observe();
+        notify_obstacles(planner, observations);
         // Unknown and observed-free cells both look free to the planner, so
         // only a newly observed obstacle can invalidate the saved suffix.
         if (any_of(observations.begin(), observations.end(),
@@ -303,7 +314,7 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
          << " moves, " << replans << " replans)\n";
 }
 
-enum class RepeatedSuite { Legacy, MPAA, EndpointComparison };
+enum class RepeatedSuite { Legacy, MPAA, EndpointComparison, DStarExtraLite };
 
 static void solve_repeated_instance(const string &map_file, const string &prim_file,
                                     const string &mesh_file, const string &start_str,
@@ -321,6 +332,7 @@ static void solve_repeated_instance(const string &map_file, const string &prim_f
     parse_state_string(goal_str, gi, gj, gt);
     const PlanningQuery query{Vertex(si, sj, st), Vertex(gi, gj, gt)};
     const string report_name = suite == RepeatedSuite::EndpointComparison ? "result_EndpointComparison.txt"
+                             : suite == RepeatedSuite::DStarExtraLite ? "result_DStarExtraLite.txt"
                              : suite == RepeatedSuite::MPAA ? "result_MPAA.txt"
                              : "result_RepeatedPlanning.txt";
     const string report_file = out_prefix + report_name;
@@ -341,7 +353,13 @@ static void solve_repeated_instance(const string &map_file, const string &prim_f
         {"MeshA*", false, ALGO_MESH_ASTAR},
         {"RevisedMeshAstar", false, ALGO_REVISED_MESH_ASTAR}
     };
-    if (suite != RepeatedSuite::Legacy) {
+    if (suite == RepeatedSuite::DStarExtraLite) {
+        IncrementalScenario scenario(world, controls, query, visibility_radius);
+        DStarExtraLite planner(scenario.planning_map(), controls);
+        run_repeated_episode(out, scenario, planner, controls);
+        out << "Tree nodes cut: " << planner.nodes_cut << '\n'
+            << "Frontier seeds reopened: " << planner.seeds_reopened << '\n';
+    } else if (suite != RepeatedSuite::Legacy) {
         using Mode = EndpointAstar::Mode;
         using Successors = EndpointAstar::Successors;
         using TieBreak = EndpointAstar::TieBreak;
@@ -515,6 +533,8 @@ void print_help() {
     cout << "   Use --mode repeated-mpaa with the same arguments; omit --mesh and use weight 1.\n";
     cout << "5. Endpoint Comparison (Repeated, Adaptive, and Multipath A*):\n";
     cout << "   Use --mode repeated-compare with the same arguments as repeated-mpaa.\n";
+    cout << "6. D* Extra Lite (Directed Motion-Primitive Lattice):\n";
+    cout << "   Use --mode repeated-dstar-extra-lite with the same arguments as repeated-mpaa.\n";
 }
 
 int main(int argc, char* argv[]) {
@@ -558,6 +578,7 @@ int main(int argc, char* argv[]) {
     }
 
     const RepeatedSuite suite = mode == "repeated-compare" ? RepeatedSuite::EndpointComparison
+                              : mode == "repeated-dstar-extra-lite" ? RepeatedSuite::DStarExtraLite
                               : mode == "repeated-mpaa" ? RepeatedSuite::MPAA
                               : RepeatedSuite::Legacy;
     const bool endpoint_suite = suite != RepeatedSuite::Legacy;

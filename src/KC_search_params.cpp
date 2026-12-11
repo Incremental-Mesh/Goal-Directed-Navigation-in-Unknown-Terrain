@@ -70,6 +70,11 @@ static inline bool check_primitive(Map *task_map, int i, int j, int start_idx, c
     return true;
 }
 
+bool endpoint_motion_is_free(Map &map, const Vertex &from, const Primitive &primitive, int &checked_cells) {
+    return check_primitive(&map, from.i, from.j, 0, &primitive, checked_cells) &&
+           check_cell(&map, from.i + primitive.goal->i, from.j + primitive.goal->j, &checked_cells);
+}
+
 // -----------------------------------------------------------------------------
 // StateLatticeParams Implementation
 // -----------------------------------------------------------------------------
@@ -171,16 +176,12 @@ void StateLatticeParams::get_successors(ptrSearchNode current, vector<ptrSearchN
 void StateLatticeParams::set_successor_cost(ptrSearchNode node, ptrSearchNode parent, int primitive_id) {
     node->parent = parent;
     if (endpoint_mesh || endpoint_heuristic) node->incoming_primitive = primitive_id;
-    const double g = parent->g + control_set->cost(primitive_id);
-    // Keep the legacy float rounding; learned endpoint heuristics use double.
-    node->g = endpoint_heuristic ? g : static_cast<float>(g);
-    const double f = node->g + heuristic(node);
-    node->f = endpoint_heuristic ? f : static_cast<float>(f);
+    node->g = parent->g + control_set->cost(primitive_id);
+    node->f = node->g + heuristic(node);
 }
 
 bool StateLatticeParams::motion_is_free(const Vertex &from, const Primitive &primitive) {
-    return check_primitive(task_map, from.i, from.j, 0, &primitive, checked_cells) &&
-           check_cell(task_map, from.i + primitive.goal->i, from.j + primitive.goal->j, &checked_cells);
+    return endpoint_motion_is_free(*task_map, from, primitive, checked_cells);
 }
 
 double StateLatticeParams::heuristic(ptrSearchNode node) {
@@ -189,7 +190,7 @@ double StateLatticeParams::heuristic(ptrSearchNode node) {
      Admissible and consistent for 2D geometric costs.
     */
     if (endpoint_heuristic) return endpoint_heuristic(node->vertex);
-    return w * sqrtf((float)euclid_dist_sq(node->vertex->i, node->vertex->j, finish->i, finish->j));
+    return w * hypot(node->vertex->i - finish->i, node->vertex->j - finish->j);
 }
 
 bool StateLatticeParams::lazy_check_collision(ptrSearchNode node) {
@@ -506,8 +507,8 @@ void MeshGraphParams::get_successors(ptrSearchNode current, vector<ptrSearchNode
                 
                 mesh_set_parent(current, new_node, mesh_info);
                 
-                new_node->g = static_cast<float>(current->g + control_set->cost(prim_id));
-                new_node->f = static_cast<float>(new_node->g + heuristic(new_node));
+                new_node->g = current->g + control_set->cost(prim_id);
+                new_node->f = new_node->g + heuristic(new_node);
                 
                 list.push_back(new_node);
             }
@@ -529,7 +530,7 @@ void MeshGraphParams::get_successors(ptrSearchNode current, vector<ptrSearchNode
         // Determine transition cost
         // If connecting_prim_id >= 0, it means we are transitioning into an Initial Cell,
         // so the transition corresponds to completing a specific primitive.
-        float cost = (connecting_prim_id >= 0) ? (float)control_set->cost(connecting_prim_id) : 0.0f;
+        const double cost = connecting_prim_id >= 0 ? control_set->cost(connecting_prim_id) : 0.0;
 
         if (check_cell(task_map, i, j, &checked_cells) &&
             !mesh_should_prune(task_map, i, j, next_config, this)) {
@@ -539,15 +540,15 @@ void MeshGraphParams::get_successors(ptrSearchNode current, vector<ptrSearchNode
             
             mesh_set_parent(current, new_node, mesh_info);
             
-            new_node->g = static_cast<float>(current->g + cost);
-            new_node->f = static_cast<float>(new_node->g + heuristic(new_node));
+            new_node->g = current->g + cost;
+            new_node->f = new_node->g + heuristic(new_node);
 
             list.push_back(new_node);
         }
     }
 }
 
-static inline float base_heuristic(ptrSearchNode node, MeshGraphParams *params) {
+static inline double base_heuristic(ptrSearchNode node, MeshGraphParams *params) {
     /*
      Heuristic Function for MeshA* (Definition from paper).
      
@@ -561,12 +562,12 @@ static inline float base_heuristic(ptrSearchNode node, MeshGraphParams *params) 
 
     // Case 1: Initial Extended Cell
     if (params->mesh_info->theta_by_initial_config[node->vertex->config_id] >= 0) {
-        return sqrtf((float)euclid_dist_sq(node->vertex->i, node->vertex->j, params->finish->i, params->finish->j));
+        return hypot(node->vertex->i - params->finish->i, node->vertex->j - params->finish->j);
     }
     
     // Case 2: Non-Initial Extended Cell
     // We iterate over Finals(u) (precomputed in primitives_in_config)
-    float min_h = 1e12; // Infinity
+    double min_h = 1e12; // Infinity
 
     for (auto p : params->mesh_info->primitives_in_config[node->vertex->config_id]) {
         int next_theta = get<0>(p);
@@ -584,16 +585,16 @@ static inline float base_heuristic(ptrSearchNode node, MeshGraphParams *params) 
         // transitions are 0. Thus, 'g(node)' equals 'g(start_of_prim)'.
         // To ensure f(node) >= f(start), the heuristic h(node) must include the 
         // full remaining cost (which equals the full primitive cost in this cost model).
-        float cost_to_endpoint = (float)params->control_set->cost(prim_id);
+        const double cost_to_endpoint = params->control_set->cost(prim_id);
         
-        float endpoint_h = 1e9; // Infinity
+        double endpoint_h = 1e9; // Infinity
 
         // Filter valid endpoints (blocked or closed endpoints are not candidates for the optimal path)
         if (check_cell(params->task_map, i, j, nullptr) && 
             (!params->ast->was_expanded(i, j, next_config))) {
             
             // h(u_k) = Euclidean distance from endpoint to goal
-            endpoint_h = sqrtf((float)euclid_dist_sq(i, j, params->finish->i, params->finish->j));
+            endpoint_h = hypot(i - params->finish->i, j - params->finish->j);
         }
 
         // Update min: h(u) = min( h(u_k) + cost_k )
@@ -605,7 +606,7 @@ static inline float base_heuristic(ptrSearchNode node, MeshGraphParams *params) 
     return min_h;
 }
 
-float MeshGraphParams::heuristic(ptrSearchNode node) {
+double MeshGraphParams::heuristic(ptrSearchNode node) {
     return w * base_heuristic(node, this); 
 }
 

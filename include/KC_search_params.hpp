@@ -6,6 +6,8 @@
 
 #include <functional>
 
+bool endpoint_motion_is_free(Map &map, const Vertex &from, const Primitive &primitive, int &checked_cells);
+
 struct StateLatticeParams {
     /*
      Encapsulates the context and parameters for Lattice-based A* search.
@@ -30,8 +32,8 @@ struct StateLatticeParams {
     int checked_cells = 0;     // Counter for collision checks (performance metric).
     bool endpoint_mesh = false;
 
-    // Opt in to the exact-endpoint policy: an explicit heuristic, double
-    // costs in the search, and occupancy checks at motion endpoints.
+    // Opt in to the exact-endpoint policy: an explicit heuristic and
+    // occupancy checks at motion endpoints.
     using EndpointHeuristic = std::function<double(ptrVertex)>;
     StateLatticeParams(const Vertex *start, const Vertex *finish, Map *map, ControlSet *control_set,
                        float w = 1.0, float R = 3.0, int A = 1,
@@ -84,7 +86,7 @@ struct MeshGraphParams {
     // Successor generation uses the precomputed transition table in MeshInfo.
     void get_successors(ptrSearchNode v, vector<ptrSearchNode> &list, bool lazy);
     
-    float heuristic(ptrSearchNode v);
+    double heuristic(ptrSearchNode v);
     
     // Checks if the transition to this node is valid (collision-free).
     bool lazy_check_collision(ptrSearchNode v);

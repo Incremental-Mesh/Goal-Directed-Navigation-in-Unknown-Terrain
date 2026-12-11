@@ -8,6 +8,7 @@ It also handles the generation of symmetrical primitives (rotations by 90 degree
 
 from typing import List, Tuple, Optional
 import copy  # copy.deepcopy allows deep copying of class instances including internal structures
+import math
 import matplotlib
 import sys
 import numpy as np
@@ -16,6 +17,18 @@ import numpy as np
 sys.path.append("../common/")
 from KC_structs import *
 from KC_graphics import *
+
+def _sample_primitive(traj: ShortTrajectory, ds: float) -> List[Tuple[float, float]]:
+    # The optimizer stops within a tolerance. The lattice transition itself
+    # starts at the origin and ends at the exact serialized grid pose.
+    start = (0.0, 0.0)
+    goal = (int(traj.goal.x), int(traj.goal.y))
+    points = list(zip(traj.sample_x(ds=ds), traj.sample_y(ds=ds)))
+    if len(points) < 2:
+        return [start, goal]
+    points[0], points[-1] = start, goal
+    return points
+
 
 def get_prim_collision(traj: ShortTrajectory) -> List[Tuple[int, int]]:
     """
@@ -31,7 +44,7 @@ def get_prim_collision(traj: ShortTrajectory) -> List[Tuple[int, int]]:
     ij_coord = {}  
     
     # Sample points along the trajectory with a very fine step to ensure no cell is missed
-    for x, y in zip(traj.sample_x(ds=0.01), traj.sample_y(ds=0.01)):
+    for x, y in _sample_primitive(traj, ds=0.01):
         i = int(round(y, 0))  # Round to nearest integer to get grid row index
         j = int(round(x, 0))  # Round to nearest integer to get grid column index
         ij_coord[(i, j)] = (i, j)  # Add to footprint (duplicates are automatically handled)
@@ -42,6 +55,9 @@ def save_primitive(file: str, prim: ShortTrajectory, theta_discrete: Theta) -> N
     """
     Appends a single primitive to a text file in the specific format required by the planner.
     """
+    points = _sample_primitive(prim, ds=0.1)
+    length = max(math.fsum(math.dist(a, b) for a, b in zip(points, points[1:])),
+                 math.dist(points[0], points[-1]))  # Guard against roundoff on straight paths.
     
     # Initialize static counter if it doesn't exist
     if not hasattr(save_primitive, "prim_id"):
@@ -63,7 +79,7 @@ def save_primitive(file: str, prim: ShortTrajectory, theta_discrete: Theta) -> N
         f.write(f"goal state (i, j, heading num): {int(prim.goal.y)} {int(prim.goal.x)} {theta_discrete.num_angle(prim.goal.theta)}\n")
 
         # 3. Metrics
-        f.write(f"length is: {prim.length}\n")
+        f.write(f"length is: {length}\n")
         f.write(f"turning on: {theta_discrete.dist(prim.start.theta, prim.goal.theta)}\n") # Discrete heading difference
         f.write(f"total heading change: {prim.total_heading_change()}\n")
         f.write(f"prim ID is: {save_primitive.prim_id}\n")
@@ -71,7 +87,7 @@ def save_primitive(file: str, prim: ShortTrajectory, theta_discrete: Theta) -> N
         # 4. Trajectory geometry (x, y)
         # Used for visualization or drawing. Sampled at a coarser step (e.g., 0.1).
         f.write(f"trajectory is:\n")  
-        for x, y in zip(prim.sample_x(ds=0.1), prim.sample_y(ds=0.1)):
+        for x, y in points:
             f.write(f"{x} {y}\n")  
         f.write(f"---\n")
 

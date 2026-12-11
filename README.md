@@ -122,10 +122,23 @@ The movement loop replans only when the current route is invalidated.
 the same arguments as `repeated-mpaa`. It runs Repeated A* (no learning),
 Adaptive A* (heuristic learning only), and MPAA* (learning plus suffix reuse),
 each with lattice and endpoint-mesh successors. All six use the existing
-A* loop, OPEN/CLOSED structures and node pool, with the same initial scaled
-distance heuristic and `(row, column, heading)` tie-break. Basic MPAA* still
+A* loop, OPEN/CLOSED structures and node pool, with the same initial Euclidean
+heuristic and `(row, column, heading)` tie-break. Basic MPAA* still
 uses FIFO for equal priorities. The report is
 `result_EndpointComparison.txt` with the chosen prefix.
+
+Primitive costs are the lengths of the sampled paths from the origin to the
+exact grid endpoints. The exporter snaps the final sample to the declared
+goal; the C++ loader applies the same interpretation to older files with
+trajectory samples. This keeps Euclidean distance a lower bound on motion cost.
+
+**D* Extra Lite:** Use `--mode repeated-dstar-extra-lite` with the same
+arguments as `repeated-mpaa`. The planner searches backward from the exact
+goal over directed motion primitives, preserves its tree between replans,
+cuts branches invalidated by newly observed obstacles, and reopens surviving
+frontier seeds. The mode uses lattice predecessors and does not require
+`--mesh`. The report, `result_DStarExtraLite.txt`, includes counts for
+cut nodes and reopened seeds.
 
 Single mode also writes `result_RevisedMeshAstar.txt` (with the same output
 prefix and result format). In C++, select `ALGO_REVISED_MESH_ASTAR` in the

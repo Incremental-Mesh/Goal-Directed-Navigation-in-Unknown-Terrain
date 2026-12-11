@@ -1,7 +1,7 @@
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 0 8 0
-length is: 7.990301943557096
+length is: 8.0
 turning on: 0
 total heading change: 0.0
 prim ID is: 384
@@ -84,7 +84,7 @@ trajectory is:
 7.68298263803567 0.0
 7.7854224065428115 0.0
 7.887862175049954 0.0
-7.990301943557096 0.0
+8 0
 ---
 collision is:
 0 0
@@ -101,7 +101,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 8 0 4
-length is: 7.990301943557096
+length is: 8.0
 turning on: 0
 total heading change: 0.0
 prim ID is: 385
@@ -184,7 +184,7 @@ trajectory is:
 4.704470047787535e-16 7.68298263803567
 4.767196315091369e-16 7.7854224065428115
 4.829922582395203e-16 7.887862175049954
-4.892648849699037e-16 7.990301943557096
+0 8
 ---
 collision is:
 0 0
@@ -201,7 +201,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 0 -8 8
-length is: 7.990301943557096
+length is: 8.0
 turning on: 0
 total heading change: 0.0
 prim ID is: 386
@@ -284,7 +284,7 @@ trajectory is:
 -7.68298263803567 9.40894009557507e-16
 -7.7854224065428115 9.534392630182738e-16
 -7.887862175049954 9.659845164790406e-16
--7.990301943557096 9.785297699398073e-16
+-8 0
 ---
 collision is:
 0 0
@@ -301,7 +301,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -8 0 12
-length is: 7.990301943557096
+length is: 8.0
 turning on: 0
 total heading change: 0.0
 prim ID is: 387
@@ -384,7 +384,7 @@ trajectory is:
 -1.4113410143362605e-15 -7.68298263803567
 -1.4301588945274105e-15 -7.7854224065428115
 -1.4489767747185608e-15 -7.887862175049954
--1.4677946549097108e-15 -7.990301943557096
+0 -8
 ---
 collision is:
 0 0
@@ -415,7 +415,7 @@ trajectory is:
 0.6666666666666666 0.0
 0.7777777777777777 0.0
 0.8888888888888888 0.0
-1.0 0.0
+1 0
 ---
 collision is:
 0 0
@@ -439,7 +439,7 @@ trajectory is:
 4.082155997157844e-17 0.6666666666666666
 4.762515330017484e-17 0.7777777777777777
 5.442874662877125e-17 0.8888888888888888
-6.123233995736766e-17 1.0
+0 1
 ---
 collision is:
 0 0
@@ -463,7 +463,7 @@ trajectory is:
 -0.6666666666666666 8.164311994315688e-17
 -0.7777777777777777 9.525030660034968e-17
 -0.8888888888888888 1.088574932575425e-16
--1.0 1.2246467991473532e-16
+-1 0
 ---
 collision is:
 0 0
@@ -487,7 +487,7 @@ trajectory is:
 -1.224646799147353e-16 -0.6666666666666666
 -1.428754599005245e-16 -0.7777777777777777
 -1.6328623988631375e-16 -0.8888888888888888
--1.8369701987210297e-16 -1.0
+0 -1
 ---
 collision is:
 0 0
@@ -497,7 +497,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 5 5 4
-length is: 8.248046575530804
+length is: 8.255154052649926
 turning on: 4
 total heading change: 1.568577727343991
 prim ID is: 392
@@ -583,7 +583,7 @@ trajectory is:
 4.99284505055719 4.687427624710377
 4.993521217961211 4.789253064413443
 4.99391433802889 4.891080022234527
-4.994164308116807 4.992907448650893
+5 5
 ---
 collision is:
 0 0
@@ -602,7 +602,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 5 -5 8
-length is: 8.248046575530804
+length is: 8.255154052649926
 turning on: 4
 total heading change: 1.568577727343991
 prim ID is: 393
@@ -688,7 +688,7 @@ trajectory is:
 -4.687427624710377 4.992845050557191
 -4.789253064413443 4.993521217961211
 -4.891080022234527 4.9939143380288895
--4.992907448650894 4.994164308116808
+-5 5
 ---
 collision is:
 0 0
@@ -707,7 +707,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -5 -5 12
-length is: 8.248046575530804
+length is: 8.255154052649926
 turning on: 4
 total heading change: 1.568577727343991
 prim ID is: 394
@@ -793,7 +793,7 @@ trajectory is:
 -4.992845050557192 -4.687427624710377
 -4.993521217961211 -4.789253064413445
 -4.99391433802889 -4.891080022234526
--4.994164308116808 -4.992907448650894
+-5 -5
 ---
 collision is:
 0 0
@@ -812,7 +812,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -5 5 0
-length is: 8.248046575530804
+length is: 8.255154052649926
 turning on: 4
 total heading change: 1.568577727343991
 prim ID is: 395
@@ -898,7 +898,7 @@ trajectory is:
 4.687427624710375 -4.992845050557192
 4.789253064413443 -4.993521217961213
 4.891080022234527 -4.9939143380288895
-4.992907448650893 -4.994164308116807
+5 -5
 ---
 collision is:
 0 0
@@ -917,7 +917,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 1 8 1
-length is: 8.178448701296197
+length is: 8.187477717761299
 turning on: 1
 total heading change: 0.5456226970611252
 prim ID is: 396
@@ -1002,7 +1002,7 @@ trajectory is:
 7.715906828168756 0.862260682623889
 7.807568517555426 0.9075290210823317
 7.899108157488559 0.9530437220009313
-7.9905847747326675 0.9986849906862348
+8 1
 ---
 collision is:
 0 0
@@ -1020,7 +1020,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 8 -1 5
-length is: 8.178448701296197
+length is: 8.187477717761299
 turning on: 1
 total heading change: 0.5456226970611252
 prim ID is: 397
@@ -1105,7 +1105,7 @@ trajectory is:
 -0.8622606826238886 7.715906828168756
 -0.9075290210823314 7.807568517555425
 -0.9530437220009311 7.899108157488561
--0.9986849906862345 7.9905847747326675
+-1 8
 ---
 collision is:
 0 0
@@ -1123,7 +1123,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -1 -8 9
-length is: 8.178448701296197
+length is: 8.1874777177613
 turning on: 1
 total heading change: 0.5456226970611252
 prim ID is: 398
@@ -1208,7 +1208,7 @@ trajectory is:
 -7.715906828168756 -0.8622606826238881
 -7.807568517555425 -0.9075290210823316
 -7.899108157488561 -0.9530437220009303
--7.9905847747326675 -0.9986849906862338
+-8 -1
 ---
 collision is:
 0 0
@@ -1226,7 +1226,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -8 1 13
-length is: 8.178448701296197
+length is: 8.1874777177613
 turning on: 1
 total heading change: 0.5456226970611252
 prim ID is: 399
@@ -1311,7 +1311,7 @@ trajectory is:
 0.8622606826238877 -7.715906828168756
 0.9075290210823294 -7.807568517555426
 0.9530437220009312 -7.899108157488559
-0.9986849906862327 -7.9905847747326675
+1 -8
 ---
 collision is:
 0 0
@@ -1329,7 +1329,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 2 8 2
-length is: 8.591510112990553
+length is: 8.599834541266295
 turning on: 2
 total heading change: 0.8457171076819959
 prim ID is: 400
@@ -1418,7 +1418,7 @@ trajectory is:
 7.773075168166181 1.7812880275023701
 7.8458834814852 1.8531219106046617
 7.918434184260945 1.9252160388205424
-7.990852376716734 1.9974433114828405
+8 2
 ---
 collision is:
 0 0
@@ -1437,7 +1437,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 8 -2 6
-length is: 8.591510112990553
+length is: 8.599834541266295
 turning on: 2
 total heading change: 0.8457171076819959
 prim ID is: 401
@@ -1526,7 +1526,7 @@ trajectory is:
 -1.78128802750237 7.773075168166181
 -1.853121910604661 7.8458834814852
 -1.9252160388205415 7.918434184260946
--1.99744331148284 7.990852376716734
+-2 8
 ---
 collision is:
 0 0
@@ -1545,7 +1545,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -2 -8 10
-length is: 8.591510112990553
+length is: 8.599834541266295
 turning on: 2
 total heading change: 0.8457171076819959
 prim ID is: 402
@@ -1634,7 +1634,7 @@ trajectory is:
 -7.773075168166181 -1.7812880275023686
 -7.8458834814852 -1.8531219106046615
 -7.918434184260946 -1.9252160388205415
--7.990852376716734 -1.9974433114828398
+-8 -2
 ---
 collision is:
 0 0
@@ -1653,7 +1653,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -8 2 14
-length is: 8.591510112990553
+length is: 8.599834541266295
 turning on: 2
 total heading change: 0.8457171076819959
 prim ID is: 403
@@ -1742,7 +1742,7 @@ trajectory is:
 1.7812880275023693 -7.773075168166182
 1.8531219106046597 -7.845883481485202
 1.925216038820542 -7.918434184260946
-1.9974433114828383 -7.9908523767167345
+2 -8
 ---
 collision is:
 0 0
@@ -1761,7 +1761,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 5 6 3
-length is: 8.447085406618351
+length is: 8.456011180666609
 turning on: 3
 total heading change: 1.1102360734229424
 prim ID is: 404
@@ -1849,7 +1849,7 @@ trajectory is:
 5.856323881101584 4.72045680426342
 5.901920876302324 4.811442940340207
 5.94754768161364 4.9024141315263945
-5.993191917191509 4.993376578727096
+6 5
 ---
 collision is:
 0 0
@@ -1869,7 +1869,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 6 -5 7
-length is: 8.447085406618351
+length is: 8.456011180666609
 turning on: 3
 total heading change: 1.1102360734229424
 prim ID is: 405
@@ -1957,7 +1957,7 @@ trajectory is:
 -4.72045680426342 5.856323881101584
 -4.811442940340207 5.9019208763023245
 -4.902414131526394 5.94754768161364
--4.993376578727095 5.993191917191509
+-5 6
 ---
 collision is:
 0 0
@@ -1977,7 +1977,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -5 -6 11
-length is: 8.447085406618351
+length is: 8.456011180666609
 turning on: 3
 total heading change: 1.1102360734229424
 prim ID is: 406
@@ -2065,7 +2065,7 @@ trajectory is:
 -5.856323881101586 -4.720456804263418
 -5.9019208763023245 -4.811442940340207
 -5.94754768161364 -4.9024141315263945
--5.993191917191509 -4.993376578727095
+-6 -5
 ---
 collision is:
 0 0
@@ -2085,7 +2085,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -6 5 15
-length is: 8.447085406618351
+length is: 8.456011180666609
 turning on: 3
 total heading change: 1.1102360734229424
 prim ID is: 407
@@ -2173,7 +2173,7 @@ trajectory is:
 4.720456804263421 -5.856323881101583
 4.811442940340206 -5.901920876302325
 4.902414131526393 -5.947547681613641
-4.993376578727096 -5.993191917191509
+5 -6
 ---
 collision is:
 0 0
@@ -2193,7 +2193,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 4 7 3
-length is: 8.6874956501905
+length is: 8.695648642491609
 turning on: 3
 total heading change: 1.105726306649998
 prim ID is: 408
@@ -2283,7 +2283,7 @@ trajectory is:
 6.854125889322446 3.7210544228000506
 6.900297282832232 3.8122368075314896
 6.946259440072304 3.9035248647178973
-6.9921152051416104 3.9948664238010494
+7 4
 ---
 collision is:
 0 0
@@ -2303,7 +2303,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 7 -4 7
-length is: 8.6874956501905
+length is: 8.695648642491609
 turning on: 3
 total heading change: 1.105726306649998
 prim ID is: 409
@@ -2393,7 +2393,7 @@ trajectory is:
 -3.72105442280005 6.854125889322446
 -3.81223680753149 6.900297282832232
 -3.9035248647178973 6.946259440072303
--3.9948664238010494 6.9921152051416104
+-4 7
 ---
 collision is:
 0 0
@@ -2413,7 +2413,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -4 -7 11
-length is: 8.6874956501905
+length is: 8.695648642491609
 turning on: 3
 total heading change: 1.105726306649998
 prim ID is: 410
@@ -2503,7 +2503,7 @@ trajectory is:
 -6.854125889322446 -3.72105442280005
 -6.9002972828322315 -3.812236807531489
 -6.946259440072304 -3.9035248647178964
--6.99211520514161 -3.9948664238010494
+-7 -4
 ---
 collision is:
 0 0
@@ -2523,7 +2523,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -7 4 15
-length is: 8.6874956501905
+length is: 8.69564864249161
 turning on: 3
 total heading change: 1.105726306649998
 prim ID is: 411
@@ -2613,7 +2613,7 @@ trajectory is:
 3.721054422800051 -6.854125889322445
 3.8122368075314896 -6.9002972828322315
 3.903524864717896 -6.946259440072304
-3.9948664238010485 -6.9921152051416104
+4 -7
 ---
 collision is:
 0 0
@@ -2633,7 +2633,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 1 6 1
-length is: 6.158601270934279
+length is: 6.1678857427594105
 turning on: 1
 total heading change: 0.470811263764019
 prim ID is: 412
@@ -2698,7 +2698,7 @@ trajectory is:
 5.714648430972195 0.8614156770008428
 5.806748253842334 0.9067286433069353
 5.89869070952759 0.9523601769364283
-5.990551310507183 0.9981563277816794
+6 1
 ---
 collision is:
 0 0
@@ -2714,7 +2714,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 6 -1 5
-length is: 6.158601270934279
+length is: 6.1678857427594105
 turning on: 1
 total heading change: 0.470811263764019
 prim ID is: 413
@@ -2779,7 +2779,7 @@ trajectory is:
 -0.8614156770008421 5.714648430972195
 -0.9067286433069353 5.806748253842334
 -0.9523601769364279 5.89869070952759
--0.9981563277816793 5.990551310507183
+-1 6
 ---
 collision is:
 0 0
@@ -2795,7 +2795,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -1 -6 9
-length is: 6.158601270934279
+length is: 6.1678857427594105
 turning on: 1
 total heading change: 0.470811263764019
 prim ID is: 414
@@ -2860,7 +2860,7 @@ trajectory is:
 -5.714648430972195 -0.8614156770008415
 -5.806748253842334 -0.9067286433069344
 -5.89869070952759 -0.9523601769364273
--5.990551310507183 -0.9981563277816793
+-6 -1
 ---
 collision is:
 0 0
@@ -2876,7 +2876,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -6 1 13
-length is: 6.158601270934279
+length is: 6.1678857427594105
 turning on: 1
 total heading change: 0.470811263764019
 prim ID is: 415
@@ -2941,7 +2941,7 @@ trajectory is:
 0.8614156770008419 -5.714648430972195
 0.9067286433069337 -5.806748253842334
 0.9523601769364264 -5.89869070952759
-0.9981563277816777 -5.990551310507183
+1 -6
 ---
 collision is:
 0 0
@@ -2957,7 +2957,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 3 7 2
-length is: 7.898642051372925
+length is: 7.907716118579497
 turning on: 2
 total heading change: 0.7842915075997933
 prim ID is: 416
@@ -3039,7 +3039,7 @@ trajectory is:
 6.773321559343937 2.778646225185045
 6.846087495169297 2.850949232125735
 6.9187584859808675 2.9233476769175573
-6.991381589831444 2.995794162418201
+7 3
 ---
 collision is:
 0 0
@@ -3058,7 +3058,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 7 -3 6
-length is: 7.898642051372925
+length is: 7.907716118579498
 turning on: 2
 total heading change: 0.7842915075997933
 prim ID is: 417
@@ -3140,7 +3140,7 @@ trajectory is:
 -2.7786462251850446 6.773321559343937
 -2.850949232125735 6.846087495169297
 -2.9233476769175573 6.918758485980867
--2.9957941624182016 6.991381589831444
+-3 7
 ---
 collision is:
 0 0
@@ -3159,7 +3159,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -3 -7 10
-length is: 7.898642051372925
+length is: 7.907716118579498
 turning on: 2
 total heading change: 0.7842915075997933
 prim ID is: 418
@@ -3241,7 +3241,7 @@ trajectory is:
 -6.773321559343937 -2.7786462251850446
 -6.846087495169297 -2.850949232125734
 -6.9187584859808675 -2.9233476769175564
--6.991381589831444 -2.9957941624182003
+-7 -3
 ---
 collision is:
 0 0
@@ -3260,7 +3260,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -7 3 14
-length is: 7.898642051372925
+length is: 7.907716118579498
 turning on: 2
 total heading change: 0.7842915075997933
 prim ID is: 419
@@ -3342,7 +3342,7 @@ trajectory is:
 2.778646225185045 -6.773321559343937
 2.8509492321257333 -6.846087495169299
 2.9233476769175564 -6.9187584859808675
-2.9957941624182 -6.991381589831444
+3 -7
 ---
 collision is:
 0 0
@@ -3361,7 +3361,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -5 5 12
-length is: 8.248046575530804
+length is: 8.255154052649926
 turning on: 4
 total heading change: 1.568577727343991
 prim ID is: 420
@@ -3447,7 +3447,7 @@ trajectory is:
 4.99284505055719 -4.687427624710377
 4.993521217961211 -4.789253064413443
 4.99391433802889 -4.891080022234527
-4.994164308116807 -4.992907448650893
+5 -5
 ---
 collision is:
 0 0
@@ -3466,7 +3466,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 5 5 0
-length is: 8.248046575530804
+length is: 8.255154052649926
 turning on: 4
 total heading change: 1.568577727343991
 prim ID is: 421
@@ -3552,7 +3552,7 @@ trajectory is:
 4.687427624710377 4.99284505055719
 4.789253064413445 4.993521217961211
 4.891080022234527 4.99391433802889
-4.992907448650894 4.994164308116807
+5 5
 ---
 collision is:
 0 0
@@ -3571,7 +3571,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 5 -5 4
-length is: 8.248046575530804
+length is: 8.255154052649926
 turning on: 4
 total heading change: 1.568577727343991
 prim ID is: 422
@@ -3657,7 +3657,7 @@ trajectory is:
 -4.9928450505571895 4.687427624710378
 -4.99352121796121 4.789253064413446
 -4.993914338028888 4.891080022234528
--4.994164308116807 4.992907448650895
+-5 5
 ---
 collision is:
 0 0
@@ -3676,7 +3676,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -5 -5 8
-length is: 8.248046575530804
+length is: 8.255154052649925
 turning on: 4
 total heading change: 1.568577727343991
 prim ID is: 423
@@ -3762,7 +3762,7 @@ trajectory is:
 -4.687427624710378 -4.99284505055719
 -4.789253064413444 -4.993521217961211
 -4.891080022234529 -4.993914338028887
--4.992907448650895 -4.994164308116806
+-5 -5
 ---
 collision is:
 0 0
@@ -3781,7 +3781,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -1 8 15
-length is: 8.178448701296201
+length is: 8.1874777177613
 turning on: 1
 total heading change: 0.5456226970611248
 prim ID is: 424
@@ -3866,7 +3866,7 @@ trajectory is:
 7.71590682816876 -0.8622606826238891
 7.8075685175554295 -0.9075290210823319
 7.899108157488563 -0.9530437220009312
-7.990584774732671 -0.9986849906862345
+8 -1
 ---
 collision is:
 0 0
@@ -3884,7 +3884,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 8 1 3
-length is: 8.178448701296201
+length is: 8.1874777177613
 turning on: 1
 total heading change: 0.5456226970611248
 prim ID is: 425
@@ -3969,7 +3969,7 @@ trajectory is:
 0.86226068262389 7.71590682816876
 0.907529021082333 7.8075685175554295
 0.9530437220009317 7.899108157488563
-0.9986849906862347 7.990584774732671
+1 8
 ---
 collision is:
 0 0
@@ -3987,7 +3987,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 1 -8 7
-length is: 8.178448701296201
+length is: 8.187477717761299
 turning on: 1
 total heading change: 0.5456226970611248
 prim ID is: 426
@@ -4072,7 +4072,7 @@ trajectory is:
 -7.71590682816876 0.8622606826238898
 -7.8075685175554295 0.9075290210823326
 -7.899108157488563 0.9530437220009322
--7.990584774732671 0.9986849906862354
+-8 1
 ---
 collision is:
 0 0
@@ -4090,7 +4090,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -8 -1 11
-length is: 8.178448701296201
+length is: 8.187477717761299
 turning on: 1
 total heading change: 0.5456226970611248
 prim ID is: 427
@@ -4175,7 +4175,7 @@ trajectory is:
 -0.8622606826238911 -7.71590682816876
 -0.9075290210823329 -7.8075685175554295
 -0.9530437220009327 -7.899108157488564
--0.9986849906862361 -7.990584774732671
+-1 -8
 ---
 collision is:
 0 0
@@ -4193,7 +4193,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -2 8 14
-length is: 8.591510112990553
+length is: 8.599834541266295
 turning on: 2
 total heading change: 0.8457171076819959
 prim ID is: 428
@@ -4282,7 +4282,7 @@ trajectory is:
 7.773075168166181 -1.7812880275023701
 7.8458834814852 -1.8531219106046617
 7.918434184260945 -1.9252160388205424
-7.990852376716734 -1.9974433114828405
+8 -2
 ---
 collision is:
 0 0
@@ -4301,7 +4301,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 8 2 2
-length is: 8.591510112990553
+length is: 8.599834541266295
 turning on: 2
 total heading change: 0.8457171076819959
 prim ID is: 429
@@ -4390,7 +4390,7 @@ trajectory is:
 1.7812880275023713 7.773075168166181
 1.853121910604662 7.8458834814852
 1.9252160388205426 7.918434184260945
-1.9974433114828412 7.990852376716734
+2 8
 ---
 collision is:
 0 0
@@ -4409,7 +4409,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 2 -8 6
-length is: 8.591510112990553
+length is: 8.599834541266295
 turning on: 2
 total heading change: 0.8457171076819959
 prim ID is: 430
@@ -4498,7 +4498,7 @@ trajectory is:
 -7.77307516816618 1.781288027502371
 -7.8458834814852 1.8531219106046632
 -7.918434184260946 1.9252160388205435
--7.990852376716734 1.9974433114828425
+-8 2
 ---
 collision is:
 0 0
@@ -4517,7 +4517,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -8 -2 10
-length is: 8.591510112990553
+length is: 8.599834541266294
 turning on: 2
 total heading change: 0.8457171076819959
 prim ID is: 431
@@ -4606,7 +4606,7 @@ trajectory is:
 -1.7812880275023724 -7.773075168166179
 -1.8531219106046628 -7.845883481485198
 -1.925216038820545 -7.918434184260946
--1.9974433114828416 -7.990852376716734
+-2 -8
 ---
 collision is:
 0 0
@@ -4625,7 +4625,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -5 6 13
-length is: 8.447085406618351
+length is: 8.456011180666609
 turning on: 3
 total heading change: 1.1102360734229424
 prim ID is: 432
@@ -4713,7 +4713,7 @@ trajectory is:
 5.856323881101584 -4.72045680426342
 5.901920876302324 -4.811442940340207
 5.94754768161364 -4.9024141315263945
-5.993191917191509 -4.993376578727096
+6 -5
 ---
 collision is:
 0 0
@@ -4733,7 +4733,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 6 5 1
-length is: 8.447085406618351
+length is: 8.456011180666609
 turning on: 3
 total heading change: 1.1102360734229424
 prim ID is: 433
@@ -4821,7 +4821,7 @@ trajectory is:
 4.72045680426342 5.856323881101584
 4.811442940340208 5.901920876302324
 4.902414131526395 5.94754768161364
-4.993376578727097 5.993191917191508
+5 6
 ---
 collision is:
 0 0
@@ -4841,7 +4841,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 5 -6 5
-length is: 8.447085406618351
+length is: 8.456011180666607
 turning on: 3
 total heading change: 1.1102360734229424
 prim ID is: 434
@@ -4929,7 +4929,7 @@ trajectory is:
 -5.856323881101584 4.720456804263421
 -5.901920876302323 4.811442940340209
 -5.9475476816136394 4.902414131526395
--5.993191917191507 4.993376578727098
+-6 5
 ---
 collision is:
 0 0
@@ -4949,7 +4949,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -6 -5 9
-length is: 8.447085406618351
+length is: 8.456011180666607
 turning on: 3
 total heading change: 1.1102360734229424
 prim ID is: 435
@@ -5037,7 +5037,7 @@ trajectory is:
 -4.720456804263422 -5.856323881101583
 -4.811442940340208 -5.901920876302323
 -4.902414131526395 -5.94754768161364
--4.993376578727099 -5.993191917191507
+-5 -6
 ---
 collision is:
 0 0
@@ -5057,7 +5057,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -4 7 13
-length is: 8.6874956501905
+length is: 8.695648642491609
 turning on: 3
 total heading change: 1.105726306649998
 prim ID is: 436
@@ -5147,7 +5147,7 @@ trajectory is:
 6.854125889322446 -3.7210544228000506
 6.900297282832232 -3.8122368075314896
 6.946259440072304 -3.9035248647178973
-6.9921152051416104 -3.9948664238010494
+7 -4
 ---
 collision is:
 0 0
@@ -5167,7 +5167,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 7 4 1
-length is: 8.6874956501905
+length is: 8.695648642491609
 turning on: 3
 total heading change: 1.105726306649998
 prim ID is: 437
@@ -5257,7 +5257,7 @@ trajectory is:
 3.721054422800051 6.854125889322446
 3.812236807531491 6.9002972828322315
 3.9035248647178973 6.946259440072303
-3.99486642380105 6.9921152051416104
+4 7
 ---
 collision is:
 0 0
@@ -5277,7 +5277,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 4 -7 5
-length is: 8.6874956501905
+length is: 8.695648642491609
 turning on: 3
 total heading change: 1.105726306649998
 prim ID is: 438
@@ -5367,7 +5367,7 @@ trajectory is:
 -6.854125889322444 3.721054422800051
 -6.9002972828322315 3.812236807531491
 -6.946259440072303 3.903524864717898
--6.99211520514161 3.9948664238010503
+-7 4
 ---
 collision is:
 0 0
@@ -5387,7 +5387,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -7 -4 9
-length is: 8.6874956501905
+length is: 8.695648642491609
 turning on: 3
 total heading change: 1.105726306649998
 prim ID is: 439
@@ -5477,7 +5477,7 @@ trajectory is:
 -3.7210544228000533 -6.854125889322446
 -3.812236807531492 -6.9002972828322315
 -3.9035248647179 -6.946259440072303
--3.9948664238010503 -6.9921152051416104
+-4 -7
 ---
 collision is:
 0 0
@@ -5497,7 +5497,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -1 6 15
-length is: 6.158601270934281
+length is: 6.1678857427594105
 turning on: 1
 total heading change: 0.47081126376402027
 prim ID is: 440
@@ -5562,7 +5562,7 @@ trajectory is:
 5.714648430972196 -0.8614156770008453
 5.806748253842335 -0.9067286433069383
 5.8986907095275924 -0.9523601769364314
-5.990551310507184 -0.9981563277816826
+6 -1
 ---
 collision is:
 0 0
@@ -5578,7 +5578,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 6 1 3
-length is: 6.158601270934281
+length is: 6.1678857427594105
 turning on: 1
 total heading change: 0.47081126376402027
 prim ID is: 441
@@ -5643,7 +5643,7 @@ trajectory is:
 0.8614156770008455 5.714648430972196
 0.9067286433069389 5.806748253842335
 0.9523601769364318 5.8986907095275924
-0.9981563277816827 5.9905513105071835
+1 6
 ---
 collision is:
 0 0
@@ -5659,7 +5659,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 1 -6 7
-length is: 6.158601270934281
+length is: 6.1678857427594105
 turning on: 1
 total heading change: 0.47081126376402027
 prim ID is: 442
@@ -5724,7 +5724,7 @@ trajectory is:
 -5.714648430972196 0.8614156770008461
 -5.806748253842335 0.9067286433069393
 -5.8986907095275924 0.9523601769364324
--5.990551310507184 0.9981563277816837
+-6 1
 ---
 collision is:
 0 0
@@ -5740,7 +5740,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -6 -1 11
-length is: 6.158601270934281
+length is: 6.1678857427594105
 turning on: 1
 total heading change: 0.47081126376402027
 prim ID is: 443
@@ -5805,7 +5805,7 @@ trajectory is:
 -0.8614156770008461 -5.714648430972196
 -0.9067286433069388 -5.806748253842335
 -0.9523601769364315 -5.8986907095275924
--0.9981563277816833 -5.9905513105071835
+-1 -6
 ---
 collision is:
 0 0
@@ -5821,7 +5821,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -3 7 14
-length is: 7.898642051372925
+length is: 7.907716118579497
 turning on: 2
 total heading change: 0.7842915075997933
 prim ID is: 444
@@ -5903,7 +5903,7 @@ trajectory is:
 6.773321559343937 -2.778646225185045
 6.846087495169297 -2.850949232125735
 6.9187584859808675 -2.9233476769175573
-6.991381589831444 -2.995794162418201
+7 -3
 ---
 collision is:
 0 0
@@ -5922,7 +5922,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 7 3 2
-length is: 7.898642051372925
+length is: 7.907716118579497
 turning on: 2
 total heading change: 0.7842915075997933
 prim ID is: 445
@@ -6004,7 +6004,7 @@ trajectory is:
 2.7786462251850454 6.773321559343936
 2.850949232125735 6.846087495169297
 2.923347676917558 6.918758485980867
-2.995794162418202 6.991381589831444
+3 7
 ---
 collision is:
 0 0
@@ -6023,7 +6023,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 3 -7 6
-length is: 7.898642051372925
+length is: 7.907716118579497
 turning on: 2
 total heading change: 0.7842915075997933
 prim ID is: 446
@@ -6105,7 +6105,7 @@ trajectory is:
 -6.773321559343936 2.778646225185046
 -6.846087495169297 2.8509492321257355
 -6.918758485980867 2.9233476769175586
--6.991381589831444 2.995794162418202
+-7 3
 ---
 collision is:
 0 0
@@ -6124,7 +6124,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -7 -3 10
-length is: 7.898642051372925
+length is: 7.907716118579497
 turning on: 2
 total heading change: 0.7842915075997933
 prim ID is: 447
@@ -6206,7 +6206,7 @@ trajectory is:
 -2.7786462251850472 -6.773321559343935
 -2.850949232125735 -6.846087495169298
 -2.9233476769175586 -6.9187584859808675
--2.9957941624182025 -6.991381589831443
+-3 -7
 ---
 collision is:
 0 0
@@ -6225,7 +6225,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 1 3 2
-length is: 3.2769756636445475
+length is: 3.2855457320238144
 turning on: 2
 total heading change: 0.7822257961878695
 prim ID is: 448
@@ -6261,7 +6261,7 @@ trajectory is:
 2.7640709046941794 0.7753154657788732
 2.8409661543584246 0.8478491669153968
 2.9166902626802944 0.9216060915447426
-2.9917845857144703 0.9960049713245537
+3 1
 ---
 collision is:
 0 0
@@ -6274,7 +6274,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 3 -1 6
-length is: 3.2769756636445475
+length is: 3.2855457320238144
 turning on: 2
 total heading change: 0.7822257961878695
 prim ID is: 449
@@ -6310,7 +6310,7 @@ trajectory is:
 -0.7753154657788729 2.7640709046941794
 -0.8478491669153968 2.8409661543584246
 -0.9216060915447426 2.9166902626802944
--0.9960049713245536 2.9917845857144703
+-1 3
 ---
 collision is:
 0 0
@@ -6323,7 +6323,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -1 -3 10
-length is: 3.2769756636445475
+length is: 3.2855457320238144
 turning on: 2
 total heading change: 0.7822257961878695
 prim ID is: 450
@@ -6359,7 +6359,7 @@ trajectory is:
 -2.7640709046941794 -0.7753154657788729
 -2.840966154358425 -0.8478491669153968
 -2.9166902626802944 -0.9216060915447423
--2.9917845857144703 -0.996004971324553
+-3 -1
 ---
 collision is:
 0 0
@@ -6372,7 +6372,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -3 1 14
-length is: 3.2769756636445475
+length is: 3.2855457320238144
 turning on: 2
 total heading change: 0.7822257961878695
 prim ID is: 451
@@ -6408,7 +6408,7 @@ trajectory is:
 0.7753154657788731 -2.76407090469418
 0.8478491669153962 -2.840966154358425
 0.9216060915447416 -2.9166902626802944
-0.9960049713245531 -2.99178458571447
+1 -3
 ---
 collision is:
 0 0
@@ -6421,7 +6421,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 2 3 3
-length is: 3.879099756690223
+length is: 3.887489620655029
 turning on: 3
 total heading change: 1.1036527529366764
 prim ID is: 452
@@ -6463,7 +6463,7 @@ trajectory is:
 2.85047541812372 1.7136137085519323
 2.898666124243562 1.8067218779459837
 2.946241409387639 1.9001462167225178
-2.993506874866513 1.9937277888480176
+3 2
 ---
 collision is:
 0 0
@@ -6477,7 +6477,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 3 -2 7
-length is: 3.879099756690223
+length is: 3.887489620655029
 turning on: 3
 total heading change: 1.1036527529366764
 prim ID is: 453
@@ -6519,7 +6519,7 @@ trajectory is:
 -1.7136137085519316 2.8504754181237204
 -1.8067218779459835 2.898666124243562
 -1.9001462167225183 2.946241409387639
--1.9937277888480176 2.9935068748665135
+-2 3
 ---
 collision is:
 0 0
@@ -6533,7 +6533,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -2 -3 11
-length is: 3.879099756690223
+length is: 3.887489620655029
 turning on: 3
 total heading change: 1.1036527529366764
 prim ID is: 454
@@ -6575,7 +6575,7 @@ trajectory is:
 -2.8504754181237204 -1.7136137085519314
 -2.8986661242435625 -1.806721877945983
 -2.9462414093876395 -1.9001462167225174
--2.9935068748665135 -1.9937277888480176
+-3 -2
 ---
 collision is:
 0 0
@@ -6589,7 +6589,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -3 2 15
-length is: 3.879099756690223
+length is: 3.887489620655029
 turning on: 3
 total heading change: 1.1036527529366764
 prim ID is: 455
@@ -6631,7 +6631,7 @@ trajectory is:
 1.7136137085519316 -2.8504754181237204
 1.806721877945983 -2.8986661242435625
 1.9001462167225174 -2.94624140938764
-1.9937277888480172 -2.993506874866514
+2 -3
 ---
 collision is:
 0 0
@@ -6645,7 +6645,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -1 3 14
-length is: 3.2769756636445475
+length is: 3.2855457320238144
 turning on: 2
 total heading change: 0.7822257961878695
 prim ID is: 456
@@ -6681,7 +6681,7 @@ trajectory is:
 2.7640709046941794 -0.7753154657788732
 2.8409661543584246 -0.8478491669153968
 2.9166902626802944 -0.9216060915447426
-2.9917845857144703 -0.9960049713245537
+3 -1
 ---
 collision is:
 0 0
@@ -6694,7 +6694,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 3 1 2
-length is: 3.2769756636445475
+length is: 3.2855457320238144
 turning on: 2
 total heading change: 0.7822257961878695
 prim ID is: 457
@@ -6730,7 +6730,7 @@ trajectory is:
 0.7753154657788731 2.764070904694179
 0.8478491669153971 2.8409661543584246
 0.9216060915447429 2.9166902626802944
-0.9960049713245539 2.99178458571447
+1 3
 ---
 collision is:
 0 0
@@ -6743,7 +6743,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 1 -3 6
-length is: 3.2769756636445475
+length is: 3.285545732023814
 turning on: 2
 total heading change: 0.7822257961878695
 prim ID is: 458
@@ -6779,7 +6779,7 @@ trajectory is:
 -2.764070904694179 0.7753154657788734
 -2.8409661543584246 0.8478491669153975
 -2.9166902626802944 0.9216060915447429
--2.9917845857144703 0.9960049713245539
+-3 1
 ---
 collision is:
 0 0
@@ -6792,7 +6792,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -3 -1 10
-length is: 3.2769756636445475
+length is: 3.285545732023814
 turning on: 2
 total heading change: 0.7822257961878695
 prim ID is: 459
@@ -6828,7 +6828,7 @@ trajectory is:
 -0.7753154657788739 -2.764070904694179
 -0.8478491669153974 -2.840966154358425
 -0.9216060915447426 -2.9166902626802944
--0.9960049713245545 -2.99178458571447
+-1 -3
 ---
 collision is:
 0 0
@@ -6841,7 +6841,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -2 3 13
-length is: 3.879099756690223
+length is: 3.887489620655029
 turning on: 3
 total heading change: 1.1036527529366764
 prim ID is: 460
@@ -6883,7 +6883,7 @@ trajectory is:
 2.85047541812372 -1.7136137085519323
 2.898666124243562 -1.8067218779459837
 2.946241409387639 -1.9001462167225178
-2.993506874866513 -1.9937277888480176
+3 -2
 ---
 collision is:
 0 0
@@ -6897,7 +6897,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 3 2 1
-length is: 3.879099756690223
+length is: 3.887489620655029
 turning on: 3
 total heading change: 1.1036527529366764
 prim ID is: 461
@@ -6939,7 +6939,7 @@ trajectory is:
 1.7136137085519325 2.85047541812372
 1.8067218779459837 2.898666124243562
 1.9001462167225183 2.946241409387639
-1.993727788848018 2.993506874866513
+2 3
 ---
 collision is:
 0 0
@@ -6953,7 +6953,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 2 -3 5
-length is: 3.879099756690223
+length is: 3.8874896206550287
 turning on: 3
 total heading change: 1.1036527529366764
 prim ID is: 462
@@ -6995,7 +6995,7 @@ trajectory is:
 -2.85047541812372 1.7136137085519323
 -2.8986661242435616 1.8067218779459844
 -2.946241409387639 1.9001462167225183
--2.9935068748665126 1.993727788848018
+-3 2
 ---
 collision is:
 0 0
@@ -7009,7 +7009,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -3 -2 9
-length is: 3.879099756690223
+length is: 3.8874896206550287
 turning on: 3
 total heading change: 1.1036527529366764
 prim ID is: 463
@@ -7051,7 +7051,7 @@ trajectory is:
 -1.7136137085519325 -2.8504754181237195
 -1.8067218779459842 -2.898666124243562
 -1.9001462167225183 -2.9462414093876386
--1.9937277888480185 -2.9935068748665126
+-2 -3
 ---
 collision is:
 0 0
@@ -7065,7 +7065,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 2 7 1
-length is: 7.369445710715672
+length is: 7.378945042545361
 turning on: 1
 total heading change: 0.46295272468259613
 prim ID is: 464
@@ -7142,7 +7142,7 @@ trajectory is:
 6.716115839386431 1.8599032278703758
 6.80769858923149 1.9056068492282547
 6.899278773623459 1.951315611044371
-6.990858274212044 1.9970257428839866
+7 2
 ---
 collision is:
 0 0
@@ -7160,7 +7160,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 7 -2 5
-length is: 7.369445710715672
+length is: 7.378945042545361
 turning on: 1
 total heading change: 0.46295272468259613
 prim ID is: 465
@@ -7237,7 +7237,7 @@ trajectory is:
 -1.8599032278703755 6.716115839386431
 -1.9056068492282543 6.80769858923149
 -1.951315611044371 6.899278773623459
--1.9970257428839864 6.990858274212044
+-2 7
 ---
 collision is:
 0 0
@@ -7255,7 +7255,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -2 -7 9
-length is: 7.369445710715672
+length is: 7.378945042545361
 turning on: 1
 total heading change: 0.46295272468259613
 prim ID is: 466
@@ -7332,7 +7332,7 @@ trajectory is:
 -6.716115839386431 -1.8599032278703747
 -6.8076985892314905 -1.9056068492282534
 -6.899278773623461 -1.9513156110443697
--6.990858274212044 -1.997025742883985
+-7 -2
 ---
 collision is:
 0 0
@@ -7350,7 +7350,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -7 2 13
-length is: 7.369445710715672
+length is: 7.378945042545362
 turning on: 1
 total heading change: 0.46295272468259613
 prim ID is: 467
@@ -7427,7 +7427,7 @@ trajectory is:
 1.8599032278703747 -6.716115839386432
 1.9056068492282534 -6.80769858923149
 1.951315611044371 -6.899278773623459
-1.9970257428839855 -6.990858274212044
+2 -7
 ---
 collision is:
 0 0
@@ -7445,7 +7445,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -2 7 15
-length is: 7.36944571071567
+length is: 7.378945042545361
 turning on: 1
 total heading change: 0.46295272468259663
 prim ID is: 468
@@ -7522,7 +7522,7 @@ trajectory is:
 6.716115839386428 -1.8599032278703782
 6.807698589231488 -1.905606849228257
 6.8992787736234575 -1.9513156110443728
-6.990858274212041 -1.9970257428839886
+7 -2
 ---
 collision is:
 0 0
@@ -7540,7 +7540,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 7 2 3
-length is: 7.36944571071567
+length is: 7.378945042545361
 turning on: 1
 total heading change: 0.46295272468259663
 prim ID is: 469
@@ -7617,7 +7617,7 @@ trajectory is:
 1.8599032278703784 6.716115839386428
 1.9056068492282574 6.807698589231488
 1.9513156110443732 6.8992787736234575
-1.9970257428839895 6.990858274212041
+2 7
 ---
 collision is:
 0 0
@@ -7635,7 +7635,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 2 -7 7
-length is: 7.36944571071567
+length is: 7.378945042545361
 turning on: 1
 total heading change: 0.46295272468259663
 prim ID is: 470
@@ -7712,7 +7712,7 @@ trajectory is:
 -6.716115839386428 1.8599032278703782
 -6.807698589231488 1.9056068492282574
 -6.8992787736234575 1.9513156110443737
--6.990858274212041 1.9970257428839904
+-7 2
 ---
 collision is:
 0 0
@@ -7730,7 +7730,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -7 -2 11
-length is: 7.36944571071567
+length is: 7.378945042545361
 turning on: 1
 total heading change: 0.46295272468259663
 prim ID is: 471
@@ -7807,7 +7807,7 @@ trajectory is:
 -1.8599032278703793 -6.716115839386428
 -1.9056068492282583 -6.807698589231486
 -1.9513156110443748 -6.8992787736234575
--1.997025742883992 -6.99085827421204
+-2 -7
 ---
 collision is:
 0 0
@@ -7825,7 +7825,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): 2 5 2
-length is: 5.581991198355752
+length is: 5.591011967774825
 turning on: 2
 total heading change: 0.7837425629644403
 prim ID is: 472
@@ -7884,7 +7884,7 @@ trajectory is:
 4.77118205741049 1.777489013311856
 4.844805075024216 1.8500495686911969
 4.918172763997514 1.922868354715884
-4.991409625036042 1.9958187568623913
+5 2
 ---
 collision is:
 0 0
@@ -7900,7 +7900,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 5 -2 6
-length is: 5.581991198355752
+length is: 5.591011967774825
 turning on: 2
 total heading change: 0.7837425629644403
 prim ID is: 473
@@ -7959,7 +7959,7 @@ trajectory is:
 -1.777489013311856 4.77118205741049
 -1.850049568691197 4.844805075024216
 -1.9228683547158834 4.918172763997515
--1.9958187568623906 4.991409625036042
+-2 5
 ---
 collision is:
 0 0
@@ -7975,7 +7975,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): -2 -5 10
-length is: 5.581991198355752
+length is: 5.591011967774825
 turning on: 2
 total heading change: 0.7837425629644403
 prim ID is: 474
@@ -8034,7 +8034,7 @@ trajectory is:
 -4.77118205741049 -1.777489013311856
 -4.844805075024216 -1.850049568691197
 -4.918172763997515 -1.9228683547158825
--4.991409625036042 -1.9958187568623906
+-5 -2
 ---
 collision is:
 0 0
@@ -8050,7 +8050,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -5 2 14
-length is: 5.581991198355752
+length is: 5.591011967774826
 turning on: 2
 total heading change: 0.7837425629644403
 prim ID is: 475
@@ -8109,7 +8109,7 @@ trajectory is:
 1.7774890133118555 -4.77118205741049
 1.8500495686911969 -4.844805075024216
 1.9228683547158836 -4.918172763997514
-1.9958187568623897 -4.991409625036042
+2 -5
 ---
 collision is:
 0 0
@@ -8125,7 +8125,7 @@ prim end
 ===== prim description: =====
 start heading (number): 0
 goal state (i, j, heading num): -2 5 14
-length is: 5.581991198355752
+length is: 5.591011967774825
 turning on: 2
 total heading change: 0.7837425629644403
 prim ID is: 476
@@ -8184,7 +8184,7 @@ trajectory is:
 4.77118205741049 -1.777489013311856
 4.844805075024216 -1.8500495686911969
 4.918172763997514 -1.922868354715884
-4.991409625036042 -1.9958187568623913
+5 -2
 ---
 collision is:
 0 0
@@ -8200,7 +8200,7 @@ prim end
 ===== prim description: =====
 start heading (number): 4
 goal state (i, j, heading num): 5 2 2
-length is: 5.581991198355752
+length is: 5.591011967774825
 turning on: 2
 total heading change: 0.7837425629644403
 prim ID is: 477
@@ -8259,7 +8259,7 @@ trajectory is:
 1.7774890133118562 4.77118205741049
 1.8500495686911973 4.844805075024216
 1.922868354715884 4.918172763997514
-1.9958187568623913 4.991409625036042
+2 5
 ---
 collision is:
 0 0
@@ -8275,7 +8275,7 @@ prim end
 ===== prim description: =====
 start heading (number): 8
 goal state (i, j, heading num): 2 -5 6
-length is: 5.581991198355752
+length is: 5.591011967774825
 turning on: 2
 total heading change: 0.7837425629644403
 prim ID is: 478
@@ -8334,7 +8334,7 @@ trajectory is:
 -4.77118205741049 1.7774890133118568
 -4.844805075024216 1.8500495686911977
 -4.918172763997514 1.922868354715884
--4.991409625036041 1.9958187568623915
+-5 2
 ---
 collision is:
 0 0
@@ -8350,7 +8350,7 @@ prim end
 ===== prim description: =====
 start heading (number): 12
 goal state (i, j, heading num): -5 -2 10
-length is: 5.581991198355752
+length is: 5.591011967774825
 turning on: 2
 total heading change: 0.7837425629644403
 prim ID is: 479
@@ -8409,7 +8409,7 @@ trajectory is:
 -1.7774890133118575 -4.77118205741049
 -1.8500495686911982 -4.844805075024216
 -1.9228683547158851 -4.918172763997514
--1.9958187568623915 -4.991409625036041
+-2 -5
 ---
 collision is:
 0 0
@@ -8425,7 +8425,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 6 6 2
-length is: 8.475826016417718
+length is: 8.48528137423857
 turning on: 0
 total heading change: 8.353323128961224e-17
 prim ID is: 480
@@ -8513,7 +8513,7 @@ trajectory is:
 5.776688243244656 5.776688243244656
 5.8488968462852124 5.848896846285213
 5.921105449325771 5.921105449325772
-5.99331405236633 5.99331405236633
+6 6
 ---
 collision is:
 0 0
@@ -8528,7 +8528,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 6 -6 6
-length is: 8.475826016417718
+length is: 8.48528137423857
 turning on: 0
 total heading change: 8.353323128961224e-17
 prim ID is: 481
@@ -8616,7 +8616,7 @@ trajectory is:
 -5.776688243244655 5.776688243244657
 -5.8488968462852124 5.848896846285215
 -5.921105449325772 5.921105449325774
--5.99331405236633 5.9933140523663315
+-6 6
 ---
 collision is:
 0 0
@@ -8631,7 +8631,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -6 -6 10
-length is: 8.475826016417718
+length is: 8.48528137423857
 turning on: 0
 total heading change: 8.353323128961224e-17
 prim ID is: 482
@@ -8719,7 +8719,7 @@ trajectory is:
 -5.776688243244658 -5.776688243244655
 -5.848896846285216 -5.8488968462852124
 -5.921105449325774 -5.921105449325772
--5.9933140523663315 -5.99331405236633
+-6 -6
 ---
 collision is:
 0 0
@@ -8734,7 +8734,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -6 6 14
-length is: 8.475826016417718
+length is: 8.48528137423857
 turning on: 0
 total heading change: 8.353323128961224e-17
 prim ID is: 483
@@ -8822,7 +8822,7 @@ trajectory is:
 5.776688243244654 -5.776688243244658
 5.848896846285212 -5.848896846285216
 5.92110544932577 -5.921105449325775
-5.993314052366328 -5.9933140523663315
+6 -6
 ---
 collision is:
 0 0
@@ -8837,7 +8837,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 1 1 2
-length is: 1.4047809434899852
+length is: 1.4142135623730951
 turning on: 0
 total heading change: 1.6377282236717797e-16
 prim ID is: 484
@@ -8855,7 +8855,7 @@ trajectory is:
 0.7641001009410804 0.7641001009410806
 0.8405101110351886 0.8405101110351885
 0.9169201211292964 0.9169201211292964
-0.9933301312234046 0.9933301312234046
+1 1
 ---
 collision is:
 0 0
@@ -8865,7 +8865,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 1 -1 6
-length is: 1.4047809434899852
+length is: 1.4142135623730951
 turning on: 0
 total heading change: 1.6377282236717797e-16
 prim ID is: 485
@@ -8883,7 +8883,7 @@ trajectory is:
 -0.7641001009410804 0.7641001009410807
 -0.8405101110351886 0.8405101110351888
 -0.9169201211292966 0.9169201211292968
--0.9933301312234045 0.993330131223405
+-1 1
 ---
 collision is:
 0 0
@@ -8893,7 +8893,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -1 -1 10
-length is: 1.4047809434899852
+length is: 1.4142135623730951
 turning on: 0
 total heading change: 1.6377282236717797e-16
 prim ID is: 486
@@ -8911,7 +8911,7 @@ trajectory is:
 -0.7641001009410807 -0.7641001009410804
 -0.8405101110351888 -0.8405101110351885
 -0.9169201211292968 -0.9169201211292964
--0.993330131223405 -0.9933301312234045
+-1 -1
 ---
 collision is:
 0 0
@@ -8921,7 +8921,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -1 1 14
-length is: 1.4047809434899852
+length is: 1.4142135623730951
 turning on: 0
 total heading change: 1.6377282236717797e-16
 prim ID is: 487
@@ -8939,7 +8939,7 @@ trajectory is:
 0.7641001009410803 -0.7641001009410809
 0.8405101110351882 -0.8405101110351889
 0.9169201211292963 -0.916920121129297
-0.9933301312234045 -0.993330131223405
+1 -1
 ---
 collision is:
 0 0
@@ -8949,7 +8949,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 7 0 6
-length is: 8.164716845303902
+length is: 8.171974497032434
 turning on: 4
 total heading change: 1.568508671851972
 prim ID is: 488
@@ -9034,7 +9034,7 @@ trajectory is:
 0.21645289239188673 6.773220753217776
 0.1447800874351916 6.845877683749257
 0.07290061467850593 6.918330211541022
-0.0009168283417528378 6.99067912618094
+0 7
 ---
 collision is:
 0 0
@@ -9054,7 +9054,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 0 -7 10
-length is: 8.164716845303902
+length is: 8.171974497032435
 turning on: 4
 total heading change: 1.568508671851972
 prim ID is: 489
@@ -9139,7 +9139,7 @@ trajectory is:
 -6.7732207532177755 0.2164528923918868
 -6.845877683749258 0.14478008743519208
 -6.918330211541022 0.07290061467850684
--6.99067912618094 0.0009168283417521997
+-7 0
 ---
 collision is:
 0 0
@@ -9159,7 +9159,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -7 0 14
-length is: 8.164716845303902
+length is: 8.171974497032435
 turning on: 4
 total heading change: 1.568508671851972
 prim ID is: 490
@@ -9244,7 +9244,7 @@ trajectory is:
 -0.21645289239188653 -6.7732207532177755
 -0.1447800874351924 -6.845877683749259
 -0.0729006146785066 -6.918330211541022
--0.0009168283417540498 -6.99067912618094
+0 -7
 ---
 collision is:
 0 0
@@ -9264,7 +9264,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): 0 7 2
-length is: 8.164716845303902
+length is: 8.171974497032435
 turning on: 4
 total heading change: 1.568508671851972
 prim ID is: 491
@@ -9349,7 +9349,7 @@ trajectory is:
 6.7732207532177755 -0.216452892391887
 6.845877683749259 -0.14478008743519286
 6.918330211541022 -0.07290061467850753
-6.99067912618094 -0.0009168283417543222
+7 0
 ---
 collision is:
 0 0
@@ -9369,7 +9369,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 6 5 3
-length is: 7.8581260213030575
+length is: 7.867354690391034
 turning on: 1
 total heading change: 0.3687604917575359
 prim ID is: 492
@@ -9451,7 +9451,7 @@ trajectory is:
 4.856587757736699 5.719100811784414
 4.902550013358831 5.810218319809204
 4.948336070236489 5.901424510623758
-4.994031373908875 5.992676212711463
+5 6
 ---
 collision is:
 0 0
@@ -9470,7 +9470,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 5 -6 7
-length is: 7.8581260213030575
+length is: 7.867354690391034
 turning on: 1
 total heading change: 0.3687604917575359
 prim ID is: 493
@@ -9552,7 +9552,7 @@ trajectory is:
 -5.719100811784414 4.856587757736699
 -5.810218319809203 4.902550013358831
 -5.901424510623758 4.948336070236488
--5.992676212711463 4.994031373908876
+-6 5
 ---
 collision is:
 0 0
@@ -9571,7 +9571,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -6 -5 11
-length is: 7.8581260213030575
+length is: 7.867354690391034
 turning on: 1
 total heading change: 0.3687604917575359
 prim ID is: 494
@@ -9653,7 +9653,7 @@ trajectory is:
 -4.856587757736699 -5.719100811784414
 -4.902550013358832 -5.810218319809202
 -4.94833607023649 -5.901424510623758
--4.994031373908876 -5.992676212711464
+-5 -6
 ---
 collision is:
 0 0
@@ -9672,7 +9672,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -5 6 15
-length is: 7.8581260213030575
+length is: 7.867354690391034
 turning on: 1
 total heading change: 0.3687604917575359
 prim ID is: 495
@@ -9754,7 +9754,7 @@ trajectory is:
 5.719100811784413 -4.8565877577367
 5.810218319809202 -4.902550013358832
 5.901424510623756 -4.948336070236491
-5.992676212711461 -4.994031373908879
+6 -5
 ---
 collision is:
 0 0
@@ -9773,7 +9773,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 7 4 4
-length is: 8.389482897344484
+length is: 8.397964958343465
 turning on: 2
 total heading change: 0.8118924512448259
 prim ID is: 496
@@ -9860,7 +9860,7 @@ trajectory is:
 3.9944002837064265 6.684632706670946
 3.995064286158841 6.786941243380179
 3.9953797632125085 6.889251495144104
-3.995516488716744 6.991562167251866
+4 7
 ---
 collision is:
 0 0
@@ -9879,7 +9879,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 4 -7 8
-length is: 8.389482897344484
+length is: 8.397964958343467
 turning on: 2
 total heading change: 0.8118924512448259
 prim ID is: 497
@@ -9966,7 +9966,7 @@ trajectory is:
 -6.684632706670946 3.994400283706427
 -6.786941243380178 3.9950642861588417
 -6.889251495144104 3.9953797632125094
--6.991562167251866 3.9955164887167447
+-7 4
 ---
 collision is:
 0 0
@@ -9985,7 +9985,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -7 -4 12
-length is: 8.389482897344484
+length is: 8.397964958343467
 turning on: 2
 total heading change: 0.8118924512448259
 prim ID is: 498
@@ -10072,7 +10072,7 @@ trajectory is:
 -3.9944002837064265 -6.6846327066709454
 -3.9950642861588417 -6.786941243380178
 -3.995379763212509 -6.889251495144104
--3.995516488716745 -6.991562167251866
+-4 -7
 ---
 collision is:
 0 0
@@ -10091,7 +10091,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -4 7 0
-length is: 8.389482897344484
+length is: 8.397964958343467
 turning on: 2
 total heading change: 0.8118924512448259
 prim ID is: 499
@@ -10178,7 +10178,7 @@ trajectory is:
 6.6846327066709454 -3.994400283706426
 6.786941243380177 -3.995064286158842
 6.889251495144103 -3.9953797632125085
-6.991562167251865 -3.995516488716746
+7 -4
 ---
 collision is:
 0 0
@@ -10197,7 +10197,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 7 1 5
-length is: 7.779629859959631
+length is: 7.787687088856936
 turning on: 3
 total heading change: 1.2472279200439764
 prim ID is: 500
@@ -10278,7 +10278,7 @@ trajectory is:
 1.1358305782193434 6.715573217760494
 1.0905333812516251 6.807368937415423
 1.0450380387196698 6.899066636449681
-0.9994429022546387 6.990714766721652
+1 7
 ---
 collision is:
 0 0
@@ -10297,7 +10297,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 1 -7 9
-length is: 7.779629859959631
+length is: 7.787687088856936
 turning on: 3
 total heading change: 1.2472279200439764
 prim ID is: 501
@@ -10378,7 +10378,7 @@ trajectory is:
 -6.715573217760494 1.1358305782193439
 -6.807368937415423 1.0905333812516254
 -6.899066636449681 1.04503803871967
--6.990714766721652 0.999442902254639
+-7 1
 ---
 collision is:
 0 0
@@ -10397,7 +10397,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -7 -1 13
-length is: 7.779629859959631
+length is: 7.787687088856937
 turning on: 3
 total heading change: 1.2472279200439764
 prim ID is: 502
@@ -10478,7 +10478,7 @@ trajectory is:
 -1.135830578219344 -6.715573217760494
 -1.0905333812516256 -6.807368937415423
 -1.04503803871967 -6.899066636449682
--0.9994429022546404 -6.990714766721652
+-1 -7
 ---
 collision is:
 0 0
@@ -10497,7 +10497,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -1 7 1
-length is: 7.779629859959631
+length is: 7.787687088856937
 turning on: 3
 total heading change: 1.2472279200439764
 prim ID is: 503
@@ -10578,7 +10578,7 @@ trajectory is:
 6.715573217760494 -1.135830578219344
 6.807368937415422 -1.0905333812516258
 6.899066636449681 -1.0450380387196705
-6.990714766721651 -0.9994429022546406
+7 -1
 ---
 collision is:
 0 0
@@ -10597,7 +10597,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 7 2 5
-length is: 8.030109539657653
+length is: 8.0375733255935
 turning on: 3
 total heading change: 1.2472295863729006
 prim ID is: 504
@@ -10681,7 +10681,7 @@ trajectory is:
 2.1329692879532427 6.717281796122063
 2.0883043134162214 6.8085896231322875
 2.0432463474277136 6.899704243806753
-1.9979876353988528 6.99071936092395
+2 7
 ---
 collision is:
 0 0
@@ -10700,7 +10700,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 2 -7 9
-length is: 8.030109539657653
+length is: 8.0375733255935
 turning on: 3
 total heading change: 1.2472295863729006
 prim ID is: 505
@@ -10784,7 +10784,7 @@ trajectory is:
 -6.717281796122061 2.1329692879532436
 -6.808589623132288 2.0883043134162214
 -6.899704243806753 2.0432463474277127
--6.99071936092395 1.9979876353988526
+-7 2
 ---
 collision is:
 0 0
@@ -10803,7 +10803,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -7 -2 13
-length is: 8.030109539657653
+length is: 8.0375733255935
 turning on: 3
 total heading change: 1.2472295863729006
 prim ID is: 506
@@ -10887,7 +10887,7 @@ trajectory is:
 -2.1329692879532436 -6.717281796122061
 -2.0883043134162205 -6.8085896231322875
 -2.0432463474277154 -6.899704243806753
--1.9979876353988528 -6.99071936092395
+-2 -7
 ---
 collision is:
 0 0
@@ -10906,7 +10906,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -2 7 1
-length is: 8.030109539657653
+length is: 8.0375733255935
 turning on: 3
 total heading change: 1.2472295863729006
 prim ID is: 507
@@ -10990,7 +10990,7 @@ trajectory is:
 6.717281796122061 -2.1329692879532445
 6.8085896231322875 -2.0883043134162205
 6.899704243806753 -2.0432463474277154
-6.990719360923949 -1.997987635398854
+7 -2
 ---
 collision is:
 0 0
@@ -11009,7 +11009,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 5 4 3
-length is: 6.437177852169886
+length is: 6.4466047647497335
 turning on: 1
 total heading change: 0.33135952648899614
 prim ID is: 508
@@ -11077,7 +11077,7 @@ trajectory is:
 3.8564105581290726 4.7185489528160796
 3.9024939569824815 4.8097440174108295
 3.948367581825414 4.901044807461244
-3.994132684885215 4.992400055976813
+4 5
 ---
 collision is:
 0 0
@@ -11093,7 +11093,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 4 -5 7
-length is: 6.437177852169886
+length is: 6.4466047647497335
 turning on: 1
 total heading change: 0.33135952648899614
 prim ID is: 509
@@ -11161,7 +11161,7 @@ trajectory is:
 -4.71854895281608 3.8564105581290735
 -4.809744017410828 3.902493956982482
 -4.901044807461243 3.948367581825414
--4.992400055976814 3.9941326848852157
+-5 4
 ---
 collision is:
 0 0
@@ -11177,7 +11177,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -5 -4 11
-length is: 6.437177852169886
+length is: 6.4466047647497335
 turning on: 1
 total heading change: 0.33135952648899614
 prim ID is: 510
@@ -11245,7 +11245,7 @@ trajectory is:
 -3.856410558129075 -4.7185489528160796
 -3.902493956982483 -4.809744017410828
 -3.9483675818254134 -4.901044807461244
--3.9941326848852157 -4.9924000559768125
+-4 -5
 ---
 collision is:
 0 0
@@ -11261,7 +11261,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -4 5 15
-length is: 6.437177852169886
+length is: 6.446604764749734
 turning on: 1
 total heading change: 0.33135952648899614
 prim ID is: 511
@@ -11329,7 +11329,7 @@ trajectory is:
 4.718548952816079 -3.856410558129074
 4.809744017410828 -3.902493956982483
 4.901044807461244 -3.948367581825414
-4.992400055976812 -3.994132684885217
+5 -4
 ---
 collision is:
 0 0
@@ -11345,7 +11345,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 7 3 4
-length is: 7.898615283384413
+length is: 7.907596468919792
 turning on: 2
 total heading change: 0.784291555048451
 prim ID is: 512
@@ -11427,7 +11427,7 @@ trajectory is:
 2.9958891531389495 6.683295075257452
 2.996290049227513 6.785873690737259
 2.996510567280651 6.888452865349938
-2.9966395128944647 6.991032202645615
+3 7
 ---
 collision is:
 0 0
@@ -11445,7 +11445,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 3 -7 8
-length is: 7.898615283384413
+length is: 7.907596468919793
 turning on: 2
 total heading change: 0.784291555048451
 prim ID is: 513
@@ -11527,7 +11527,7 @@ trajectory is:
 -6.683295075257452 2.99588915313895
 -6.785873690737257 2.9962900492275124
 -6.888452865349938 2.9965105672806516
--6.991032202645613 2.996639512894466
+-7 3
 ---
 collision is:
 0 0
@@ -11545,7 +11545,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -7 -3 12
-length is: 7.898615283384413
+length is: 7.907596468919793
 turning on: 2
 total heading change: 0.784291555048451
 prim ID is: 514
@@ -11627,7 +11627,7 @@ trajectory is:
 -2.9958891531389513 -6.683295075257452
 -2.9962900492275115 -6.785873690737258
 -2.9965105672806525 -6.888452865349938
--2.996639512894465 -6.991032202645614
+-3 -7
 ---
 collision is:
 0 0
@@ -11645,7 +11645,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -3 7 0
-length is: 7.898615283384413
+length is: 7.907596468919793
 turning on: 2
 total heading change: 0.784291555048451
 prim ID is: 515
@@ -11727,7 +11727,7 @@ trajectory is:
 6.683295075257452 -2.9958891531389513
 6.785873690737259 -2.996290049227513
 6.888452865349938 -2.996510567280653
-6.991032202645612 -2.996639512894465
+7 -3
 ---
 collision is:
 0 0
@@ -11745,7 +11745,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 0 7 14
-length is: 8.164716845303898
+length is: 8.171974497032426
 turning on: 4
 total heading change: 1.568508671851972
 prim ID is: 516
@@ -11830,7 +11830,7 @@ trajectory is:
 6.773220753217774 0.21645289239187782
 6.845877683749255 0.14478008743518214
 6.918330211541021 0.07290061467849705
-6.990679126180938 0.000916828341743613
+7 0
 ---
 collision is:
 0 0
@@ -11850,7 +11850,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 7 0 2
-length is: 8.164716845303898
+length is: 8.171974497032426
 turning on: 4
 total heading change: 1.568508671851972
 prim ID is: 517
@@ -11935,7 +11935,7 @@ trajectory is:
 -0.2164528923918777 6.773220753217774
 -0.14478008743518203 6.845877683749255
 -0.07290061467849653 6.918330211541021
--0.0009168283417428411 6.990679126180938
+0 7
 ---
 collision is:
 0 0
@@ -11955,7 +11955,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): 0 -7 6
-length is: 8.164716845303898
+length is: 8.171974497032426
 turning on: 4
 total heading change: 1.568508671851972
 prim ID is: 518
@@ -12040,7 +12040,7 @@ trajectory is:
 -6.773220753217774 -0.21645289239187732
 -6.845877683749255 -0.14478008743518203
 -6.918330211541021 -0.07290061467849603
--6.990679126180938 -0.0009168283417427695
+-7 0
 ---
 collision is:
 0 0
@@ -12060,7 +12060,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -7 0 10
-length is: 8.164716845303898
+length is: 8.171974497032425
 turning on: 4
 total heading change: 1.568508671851972
 prim ID is: 519
@@ -12145,7 +12145,7 @@ trajectory is:
 0.21645289239187662 -6.773220753217774
 0.14478008743517956 -6.845877683749255
 0.07290061467849604 -6.918330211541022
-0.0009168283417423267 -6.990679126180938
+0 -7
 ---
 collision is:
 0 0
@@ -12165,7 +12165,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 5 6 1
-length is: 7.858126021303054
+length is: 7.867354690391034
 turning on: 1
 total heading change: 0.36876049175753667
 prim ID is: 520
@@ -12247,7 +12247,7 @@ trajectory is:
 5.71910081178441 4.856587757736699
 5.8102183198091994 4.90255001335883
 5.9014245106237535 4.948336070236489
-5.992676212711458 4.994031373908874
+6 5
 ---
 collision is:
 0 0
@@ -12266,7 +12266,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 6 -5 5
-length is: 7.858126021303054
+length is: 7.867354690391034
 turning on: 1
 total heading change: 0.36876049175753667
 prim ID is: 521
@@ -12348,7 +12348,7 @@ trajectory is:
 -4.8565877577366985 5.719100811784411
 -4.902550013358831 5.8102183198091994
 -4.948336070236488 5.9014245106237535
--4.994031373908873 5.992676212711458
+-5 6
 ---
 collision is:
 0 0
@@ -12367,7 +12367,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -5 -6 9
-length is: 7.858126021303054
+length is: 7.867354690391034
 turning on: 1
 total heading change: 0.36876049175753667
 prim ID is: 522
@@ -12449,7 +12449,7 @@ trajectory is:
 -5.719100811784411 -4.8565877577366985
 -5.8102183198091994 -4.90255001335883
 -5.901424510623755 -4.948336070236487
--5.9926762127114594 -4.994031373908874
+-6 -5
 ---
 collision is:
 0 0
@@ -12468,7 +12468,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -6 5 13
-length is: 7.858126021303054
+length is: 7.867354690391034
 turning on: 1
 total heading change: 0.36876049175753667
 prim ID is: 523
@@ -12550,7 +12550,7 @@ trajectory is:
 4.856587757736697 -5.719100811784412
 4.902550013358831 -5.810218319809199
 4.948336070236486 -5.901424510623755
-4.994031373908874 -5.992676212711459
+5 -6
 ---
 collision is:
 0 0
@@ -12569,7 +12569,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 4 7 0
-length is: 8.389482897344484
+length is: 8.397964958343467
 turning on: 2
 total heading change: 0.8118924512448272
 prim ID is: 524
@@ -12656,7 +12656,7 @@ trajectory is:
 6.684632706670946 3.994400283706426
 6.786941243380177 3.995064286158841
 6.889251495144104 3.9953797632125085
-6.991562167251865 3.995516488716744
+7 4
 ---
 collision is:
 0 0
@@ -12675,7 +12675,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 7 -4 4
-length is: 8.389482897344484
+length is: 8.397964958343467
 turning on: 2
 total heading change: 0.8118924512448272
 prim ID is: 525
@@ -12762,7 +12762,7 @@ trajectory is:
 -3.9944002837064256 6.684632706670947
 -3.99506428615884 6.786941243380178
 -3.995379763212508 6.889251495144104
--3.995516488716744 6.991562167251866
+-4 7
 ---
 collision is:
 0 0
@@ -12781,7 +12781,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -4 -7 8
-length is: 8.389482897344484
+length is: 8.397964958343465
 turning on: 2
 total heading change: 0.8118924512448272
 prim ID is: 526
@@ -12868,7 +12868,7 @@ trajectory is:
 -6.684632706670947 -3.994400283706425
 -6.786941243380178 -3.99506428615884
 -6.889251495144104 -3.9953797632125085
--6.991562167251866 -3.995516488716742
+-7 -4
 ---
 collision is:
 0 0
@@ -12887,7 +12887,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -7 4 12
-length is: 8.389482897344484
+length is: 8.397964958343465
 turning on: 2
 total heading change: 0.8118924512448272
 prim ID is: 527
@@ -12974,7 +12974,7 @@ trajectory is:
 3.9944002837064247 -6.684632706670946
 3.9950642861588395 -6.786941243380178
 3.995379763212507 -6.889251495144103
-3.995516488716742 -6.991562167251866
+4 -7
 ---
 collision is:
 0 0
@@ -12993,7 +12993,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 1 7 15
-length is: 7.779629859959631
+length is: 7.787687088856936
 turning on: 3
 total heading change: 1.2472279200439715
 prim ID is: 528
@@ -13074,7 +13074,7 @@ trajectory is:
 6.715573217760498 1.1358305782193499
 6.8073689374154265 1.0905333812516314
 6.899066636449686 1.0450380387196776
-6.9907147667216565 0.9994429022546465
+7 1
 ---
 collision is:
 0 0
@@ -13093,7 +13093,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 7 -1 3
-length is: 7.779629859959631
+length is: 7.787687088856935
 turning on: 3
 total heading change: 1.2472279200439715
 prim ID is: 529
@@ -13174,7 +13174,7 @@ trajectory is:
 -1.1358305782193494 6.715573217760498
 -1.0905333812516311 6.8073689374154265
 -1.0450380387196772 6.899066636449686
--0.9994429022546458 6.9907147667216565
+-1 7
 ---
 collision is:
 0 0
@@ -13193,7 +13193,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -1 -7 7
-length is: 7.779629859959631
+length is: 7.787687088856935
 turning on: 3
 total heading change: 1.2472279200439715
 prim ID is: 530
@@ -13274,7 +13274,7 @@ trajectory is:
 -6.715573217760498 -1.1358305782193483
 -6.8073689374154265 -1.0905333812516307
 -6.899066636449686 -1.0450380387196765
--6.9907147667216565 -0.9994429022546456
+-7 -1
 ---
 collision is:
 0 0
@@ -13293,7 +13293,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -7 1 11
-length is: 7.779629859959631
+length is: 7.787687088856935
 turning on: 3
 total heading change: 1.2472279200439715
 prim ID is: 531
@@ -13374,7 +13374,7 @@ trajectory is:
 1.1358305782193483 -6.715573217760498
 1.0905333812516311 -6.8073689374154265
 1.0450380387196752 -6.899066636449686
-0.9994429022546463 -6.990714766721657
+1 -7
 ---
 collision is:
 0 0
@@ -13393,7 +13393,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 2 7 15
-length is: 8.030109539657653
+length is: 8.037573325593497
 turning on: 3
 total heading change: 1.2472295863729044
 prim ID is: 532
@@ -13477,7 +13477,7 @@ trajectory is:
 6.717281796122063 2.132969287953233
 6.8085896231322875 2.088304313416211
 6.899704243806752 2.0432463474277025
-6.990719360923949 1.9979876353988417
+7 2
 ---
 collision is:
 0 0
@@ -13496,7 +13496,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 7 -2 3
-length is: 8.030109539657653
+length is: 8.037573325593497
 turning on: 3
 total heading change: 1.2472295863729044
 prim ID is: 533
@@ -13580,7 +13580,7 @@ trajectory is:
 -2.132969287953233 6.717281796122062
 -2.0883043134162107 6.8085896231322875
 -2.043246347427702 6.899704243806753
--1.9979876353988417 6.990719360923949
+-2 7
 ---
 collision is:
 0 0
@@ -13599,7 +13599,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -2 -7 7
-length is: 8.030109539657653
+length is: 8.037573325593497
 turning on: 3
 total heading change: 1.2472295863729044
 prim ID is: 534
@@ -13683,7 +13683,7 @@ trajectory is:
 -6.717281796122063 -2.1329692879532334
 -6.8085896231322875 -2.0883043134162103
 -6.899704243806754 -2.0432463474277007
--6.990719360923948 -1.9979876353988413
+-7 -2
 ---
 collision is:
 0 0
@@ -13702,7 +13702,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -7 2 11
-length is: 8.030109539657653
+length is: 8.037573325593495
 turning on: 3
 total heading change: 1.2472295863729044
 prim ID is: 535
@@ -13786,7 +13786,7 @@ trajectory is:
 2.132969287953233 -6.717281796122062
 2.08830431341621 -6.8085896231322875
 2.0432463474277007 -6.899704243806754
-1.9979876353988408 -6.990719360923948
+2 -7
 ---
 collision is:
 0 0
@@ -13805,7 +13805,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 4 5 1
-length is: 6.437177852169887
+length is: 6.4466047647497335
 turning on: 1
 total heading change: 0.3313595264889963
 prim ID is: 536
@@ -13873,7 +13873,7 @@ trajectory is:
 4.7185489528160796 3.8564105581290744
 4.8097440174108295 3.9024939569824824
 4.901044807461243 3.948367581825415
-4.992400055976813 3.994132684885217
+5 4
 ---
 collision is:
 0 0
@@ -13889,7 +13889,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 5 -4 5
-length is: 6.437177852169887
+length is: 6.4466047647497335
 turning on: 1
 total heading change: 0.3313595264889963
 prim ID is: 537
@@ -13957,7 +13957,7 @@ trajectory is:
 -3.8564105581290753 4.71854895281608
 -3.9024939569824824 4.809744017410829
 -3.948367581825415 4.901044807461244
--3.994132684885216 4.992400055976815
+-4 5
 ---
 collision is:
 0 0
@@ -13973,7 +13973,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -4 -5 9
-length is: 6.437177852169887
+length is: 6.4466047647497335
 turning on: 1
 total heading change: 0.3313595264889963
 prim ID is: 538
@@ -14041,7 +14041,7 @@ trajectory is:
 -4.71854895281608 -3.8564105581290744
 -4.80974401741083 -3.902493956982482
 -4.901044807461245 -3.948367581825414
--4.992400055976813 -3.994132684885217
+-5 -4
 ---
 collision is:
 0 0
@@ -14057,7 +14057,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -5 4 13
-length is: 6.437177852169887
+length is: 6.4466047647497335
 turning on: 1
 total heading change: 0.3313595264889963
 prim ID is: 539
@@ -14125,7 +14125,7 @@ trajectory is:
 3.856410558129074 -4.71854895281608
 3.902493956982481 -4.80974401741083
 3.9483675818254147 -4.901044807461245
-3.994132684885216 -4.992400055976815
+4 -5
 ---
 collision is:
 0 0
@@ -14141,7 +14141,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 3 7 0
-length is: 7.898615283384413
+length is: 7.907596468919792
 turning on: 2
 total heading change: 0.784291555048451
 prim ID is: 540
@@ -14223,7 +14223,7 @@ trajectory is:
 6.683295075257452 2.9958891531389495
 6.785873690737259 2.9962900492275115
 6.888452865349939 2.996510567280651
-6.991032202645615 2.996639512894465
+7 3
 ---
 collision is:
 0 0
@@ -14241,7 +14241,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 7 -3 4
-length is: 7.898615283384413
+length is: 7.907596468919792
 turning on: 2
 total heading change: 0.784291555048451
 prim ID is: 541
@@ -14323,7 +14323,7 @@ trajectory is:
 -2.9958891531389487 6.683295075257454
 -2.996290049227512 6.785873690737258
 -2.9965105672806507 6.88845286534994
--2.9966395128944643 6.991032202645615
+-3 7
 ---
 collision is:
 0 0
@@ -14341,7 +14341,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -3 -7 8
-length is: 7.898615283384413
+length is: 7.907596468919792
 turning on: 2
 total heading change: 0.784291555048451
 prim ID is: 542
@@ -14423,7 +14423,7 @@ trajectory is:
 -6.683295075257454 -2.9958891531389478
 -6.785873690737258 -2.9962900492275106
 -6.888452865349941 -2.9965105672806507
--6.991032202645615 -2.9966395128944643
+-7 -3
 ---
 collision is:
 0 0
@@ -14441,7 +14441,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -7 3 12
-length is: 7.898615283384413
+length is: 7.907596468919792
 turning on: 2
 total heading change: 0.784291555048451
 prim ID is: 543
@@ -14523,7 +14523,7 @@ trajectory is:
 2.9958891531389478 -6.683295075257454
 2.996290049227511 -6.785873690737259
 2.9965105672806516 -6.8884528653499375
-2.996639512894463 -6.991032202645615
+3 -7
 ---
 collision is:
 0 0
@@ -14541,7 +14541,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 3 1 4
-length is: 3.27728230231527
+length is: 3.286228241471548
 turning on: 2
 total heading change: 0.7823203786449885
 prim ID is: 544
@@ -14577,7 +14577,7 @@ trajectory is:
 0.9973243537314346 2.673795546867892
 0.9979514893936432 2.7795124376853275
 0.998369064263833 2.885230389469512
-0.99870506675301 2.9909486389858793
+1 3
 ---
 collision is:
 0 0
@@ -14590,7 +14590,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 1 -3 8
-length is: 3.27728230231527
+length is: 3.286228241471548
 turning on: 2
 total heading change: 0.7823203786449885
 prim ID is: 545
@@ -14626,7 +14626,7 @@ trajectory is:
 -2.6737955468678924 0.9973243537314345
 -2.7795124376853275 0.9979514893936435
 -2.885230389469512 0.998369064263833
--2.9909486389858793 0.9987050667530102
+-3 1
 ---
 collision is:
 0 0
@@ -14639,7 +14639,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -3 -1 12
-length is: 3.27728230231527
+length is: 3.286228241471548
 turning on: 2
 total heading change: 0.7823203786449885
 prim ID is: 546
@@ -14675,7 +14675,7 @@ trajectory is:
 -0.9973243537314341 -2.6737955468678924
 -0.9979514893936444 -2.779512437685327
 -0.9983690642638327 -2.8852303894695117
--0.9987050667530111 -2.9909486389858784
+-1 -3
 ---
 collision is:
 0 0
@@ -14688,7 +14688,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -1 3 0
-length is: 3.27728230231527
+length is: 3.2862282414715485
 turning on: 2
 total heading change: 0.7823203786449885
 prim ID is: 547
@@ -14724,7 +14724,7 @@ trajectory is:
 2.6737955468678924 -0.9973243537314345
 2.779512437685327 -0.9979514893936443
 2.8852303894695117 -0.9983690642638327
-2.990948638985878 -0.9987050667530113
+3 -1
 ---
 collision is:
 0 0
@@ -14737,7 +14737,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 4 1 5
-length is: 4.536854118747702
+length is: 4.544429127244702
 turning on: 3
 total heading change: 1.2456686454872876
 prim ID is: 548
@@ -14786,7 +14786,7 @@ trajectory is:
 1.1339854752040426 3.712644862699851
 1.0899133431161534 3.805860774839391
 1.0447647788636905 3.898560694041559
-0.9990593696053021 3.990987664681758
+1 4
 ---
 collision is:
 0 0
@@ -14800,7 +14800,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 1 -4 9
-length is: 4.536854118747702
+length is: 4.544429127244703
 turning on: 3
 total heading change: 1.2456686454872876
 prim ID is: 549
@@ -14849,7 +14849,7 @@ trajectory is:
 -3.712644862699851 1.1339854752040426
 -3.805860774839391 1.089913343116154
 -3.898560694041559 1.0447647788636913
--3.990987664681758 0.9990593696053016
+-4 1
 ---
 collision is:
 0 0
@@ -14863,7 +14863,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -4 -1 13
-length is: 4.536854118747702
+length is: 4.544429127244703
 turning on: 3
 total heading change: 1.2456686454872876
 prim ID is: 550
@@ -14912,7 +14912,7 @@ trajectory is:
 -1.133985475204043 -3.7126448626998507
 -1.0899133431161532 -3.805860774839391
 -1.044764778863692 -3.898560694041559
--0.9990593696053031 -3.990987664681758
+-1 -4
 ---
 collision is:
 0 0
@@ -14926,7 +14926,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -1 4 1
-length is: 4.536854118747702
+length is: 4.544429127244703
 turning on: 3
 total heading change: 1.2456686454872876
 prim ID is: 551
@@ -14975,7 +14975,7 @@ trajectory is:
 3.7126448626998507 -1.1339854752040435
 3.805860774839391 -1.0899133431161534
 3.8985606940415582 -1.0447647788636918
-3.990987664681758 -0.9990593696053033
+4 -1
 ---
 collision is:
 0 0
@@ -14989,7 +14989,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 1 3 0
-length is: 3.277282302315271
+length is: 3.286228241471548
 turning on: 2
 total heading change: 0.7823203786449902
 prim ID is: 552
@@ -15025,7 +15025,7 @@ trajectory is:
 2.6737955468678933 0.9973243537314335
 2.7795124376853293 0.9979514893936423
 2.885230389469513 0.9983690642638318
-2.99094863898588 0.9987050667530086
+3 1
 ---
 collision is:
 0 0
@@ -15038,7 +15038,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 3 -1 4
-length is: 3.277282302315271
+length is: 3.286228241471548
 turning on: 2
 total heading change: 0.7823203786449902
 prim ID is: 553
@@ -15074,7 +15074,7 @@ trajectory is:
 -0.9973243537314335 2.6737955468678933
 -0.997951489393642 2.7795124376853293
 -0.9983690642638318 2.885230389469513
--0.9987050667530084 2.9909486389858797
+-1 3
 ---
 collision is:
 0 0
@@ -15087,7 +15087,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -1 -3 8
-length is: 3.277282302315271
+length is: 3.286228241471548
 turning on: 2
 total heading change: 0.7823203786449902
 prim ID is: 554
@@ -15123,7 +15123,7 @@ trajectory is:
 -2.6737955468678933 -0.9973243537314335
 -2.7795124376853293 -0.997951489393642
 -2.885230389469513 -0.9983690642638318
--2.9909486389858797 -0.9987050667530081
+-3 -1
 ---
 collision is:
 0 0
@@ -15136,7 +15136,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -3 1 12
-length is: 3.277282302315271
+length is: 3.286228241471548
 turning on: 2
 total heading change: 0.7823203786449902
 prim ID is: 555
@@ -15172,7 +15172,7 @@ trajectory is:
 0.9973243537314329 -2.673795546867894
 0.9979514893936419 -2.7795124376853293
 0.998369064263831 -2.885230389469513
-0.9987050667530084 -2.99094863898588
+1 -3
 ---
 collision is:
 0 0
@@ -15185,7 +15185,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 1 4 15
-length is: 4.536854118747706
+length is: 4.544429127244703
 turning on: 3
 total heading change: 1.245668645487291
 prim ID is: 556
@@ -15234,7 +15234,7 @@ trajectory is:
 3.712644862699854 1.1339854752040406
 3.805860774839394 1.0899133431161503
 3.89856069404156 1.0447647788636878
-3.9909876646817595 0.9990593696052986
+4 1
 ---
 collision is:
 0 0
@@ -15248,7 +15248,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 4 -1 3
-length is: 4.536854118747706
+length is: 4.544429127244703
 turning on: 3
 total heading change: 1.245668645487291
 prim ID is: 557
@@ -15297,7 +15297,7 @@ trajectory is:
 -1.1339854752040401 3.7126448626998543
 -1.0899133431161503 3.805860774839394
 -1.0447647788636873 3.8985606940415614
--0.9990593696052983 3.9909876646817595
+-1 4
 ---
 collision is:
 0 0
@@ -15311,7 +15311,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -1 -4 7
-length is: 4.536854118747706
+length is: 4.544429127244702
 turning on: 3
 total heading change: 1.245668645487291
 prim ID is: 558
@@ -15360,7 +15360,7 @@ trajectory is:
 -3.7126448626998543 -1.13398547520404
 -3.805860774839394 -1.08991334311615
 -3.8985606940415614 -1.0447647788636873
--3.9909876646817595 -0.9990593696052977
+-4 -1
 ---
 collision is:
 0 0
@@ -15374,7 +15374,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -4 1 11
-length is: 4.536854118747706
+length is: 4.544429127244702
 turning on: 3
 total heading change: 1.245668645487291
 prim ID is: 559
@@ -15423,7 +15423,7 @@ trajectory is:
 1.13398547520404 -3.712644862699854
 1.08991334311615 -3.8058607748393944
 1.0447647788636876 -3.898560694041561
-0.9990593696052981 -3.99098766468176
+1 -4
 ---
 collision is:
 0 0
@@ -15437,7 +15437,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 6 4 3
-length is: 7.249050760772042
+length is: 7.258478255597492
 turning on: 1
 total heading change: 0.321595577498178
 prim ID is: 560
@@ -15513,7 +15513,7 @@ trajectory is:
 3.857852754042093 5.718076846222728
 3.9035478136015884 5.809379802992918
 3.9492478181706403 5.900680284732219
-3.994951338310893 5.991979006694793
+4 6
 ---
 collision is:
 0 0
@@ -15531,7 +15531,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 4 -6 7
-length is: 7.249050760772042
+length is: 7.258478255597492
 turning on: 1
 total heading change: 0.321595577498178
 prim ID is: 561
@@ -15607,7 +15607,7 @@ trajectory is:
 -5.718076846222727 3.857852754042094
 -5.809379802992918 3.9035478136015893
 -5.900680284732218 3.9492478181706407
--5.991979006694792 3.994951338310894
+-6 4
 ---
 collision is:
 0 0
@@ -15625,7 +15625,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -6 -4 11
-length is: 7.249050760772042
+length is: 7.258478255597492
 turning on: 1
 total heading change: 0.321595577498178
 prim ID is: 562
@@ -15701,7 +15701,7 @@ trajectory is:
 -3.857852754042095 -5.7180768462227265
 -3.9035478136015884 -5.809379802992918
 -3.9492478181706403 -5.900680284732218
--3.994951338310893 -5.991979006694792
+-4 -6
 ---
 collision is:
 0 0
@@ -15719,7 +15719,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -4 6 15
-length is: 7.249050760772042
+length is: 7.258478255597492
 turning on: 1
 total heading change: 0.321595577498178
 prim ID is: 563
@@ -15795,7 +15795,7 @@ trajectory is:
 5.7180768462227265 -3.857852754042095
 5.809379802992917 -3.9035478136015893
 5.900680284732218 -3.9492478181706407
-5.991979006694792 -3.994951338310893
+6 -4
 ---
 collision is:
 0 0
@@ -15813,7 +15813,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 4 6 1
-length is: 7.249050760772044
+length is: 7.258478255597492
 turning on: 1
 total heading change: 0.321595577498178
 prim ID is: 564
@@ -15889,7 +15889,7 @@ trajectory is:
 5.718076846222731 3.8578527540420935
 5.809379802992921 3.903547813601589
 5.900680284732221 3.9492478181706416
-5.991979006694795 3.9949513383108926
+6 4
 ---
 collision is:
 0 0
@@ -15907,7 +15907,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 6 -4 5
-length is: 7.249050760772044
+length is: 7.258478255597492
 turning on: 1
 total heading change: 0.321595577498178
 prim ID is: 565
@@ -15983,7 +15983,7 @@ trajectory is:
 -3.8578527540420935 5.718076846222731
 -3.903547813601589 5.809379802992921
 -3.9492478181706407 5.90068028473222
--3.9949513383108926 5.991979006694795
+-4 6
 ---
 collision is:
 0 0
@@ -16001,7 +16001,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -4 -6 9
-length is: 7.249050760772044
+length is: 7.258478255597492
 turning on: 1
 total heading change: 0.321595577498178
 prim ID is: 566
@@ -16077,7 +16077,7 @@ trajectory is:
 -5.718076846222731 -3.8578527540420926
 -5.809379802992921 -3.903547813601588
 -5.900680284732221 -3.9492478181706407
--5.9919790066947956 -3.9949513383108926
+-6 -4
 ---
 collision is:
 0 0
@@ -16095,7 +16095,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -6 4 13
-length is: 7.249050760772044
+length is: 7.258478255597492
 turning on: 1
 total heading change: 0.321595577498178
 prim ID is: 567
@@ -16171,7 +16171,7 @@ trajectory is:
 3.8578527540420926 -5.718076846222731
 3.903547813601589 -5.809379802992919
 3.94924781817064 -5.900680284732221
-3.9949513383108926 -5.991979006694795
+4 -6
 ---
 collision is:
 0 0
@@ -16189,7 +16189,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 5 2 4
-length is: 5.58233446507996
+length is: 5.591177512307939
 turning on: 2
 total heading change: 0.7837921725823535
 prim ID is: 568
@@ -16248,7 +16248,7 @@ trajectory is:
 1.9961049613198125 4.681009802299326
 1.9967049927384266 4.784384578551766
 1.9970321454409858 4.887760607821154
-1.9972213409351525 4.991136996788371
+2 5
 ---
 collision is:
 0 0
@@ -16264,7 +16264,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 2 -5 8
-length is: 5.58233446507996
+length is: 5.591177512307939
 turning on: 2
 total heading change: 0.7837921725823535
 prim ID is: 569
@@ -16323,7 +16323,7 @@ trajectory is:
 -4.681009802299326 1.9961049613198134
 -4.784384578551764 1.9967049927384262
 -4.8877606078211535 1.9970321454409858
--4.991136996788371 1.9972213409351527
+-5 2
 ---
 collision is:
 0 0
@@ -16339,7 +16339,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -5 -2 12
-length is: 5.58233446507996
+length is: 5.591177512307939
 turning on: 2
 total heading change: 0.7837921725823535
 prim ID is: 570
@@ -16398,7 +16398,7 @@ trajectory is:
 -1.9961049613198123 -4.681009802299326
 -1.9967049927384268 -4.784384578551764
 -1.9970321454409863 -4.8877606078211535
--1.997221340935153 -4.991136996788371
+-2 -5
 ---
 collision is:
 0 0
@@ -16414,7 +16414,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -2 5 0
-length is: 5.58233446507996
+length is: 5.591177512307939
 turning on: 2
 total heading change: 0.7837921725823535
 prim ID is: 571
@@ -16473,7 +16473,7 @@ trajectory is:
 4.681009802299326 -1.9961049613198125
 4.784384578551764 -1.9967049927384268
 4.887760607821154 -1.9970321454409867
-4.991136996788369 -1.997221340935153
+5 -2
 ---
 collision is:
 0 0
@@ -16489,7 +16489,7 @@ prim end
 ===== prim description: =====
 start heading (number): 2
 goal state (i, j, heading num): 2 5 0
-length is: 5.582334465079963
+length is: 5.59117751230794
 turning on: 2
 total heading change: 0.7837921725823546
 prim ID is: 572
@@ -16548,7 +16548,7 @@ trajectory is:
 4.681009802299328 1.9961049613198136
 4.784384578551767 1.9967049927384275
 4.887760607821156 1.9970321454409874
-4.991136996788373 1.9972213409351536
+5 2
 ---
 collision is:
 0 0
@@ -16564,7 +16564,7 @@ prim end
 ===== prim description: =====
 start heading (number): 6
 goal state (i, j, heading num): 5 -2 4
-length is: 5.582334465079963
+length is: 5.59117751230794
 turning on: 2
 total heading change: 0.7837921725823546
 prim ID is: 573
@@ -16623,7 +16623,7 @@ trajectory is:
 -1.9961049613198132 4.681009802299327
 -1.996704992738427 4.784384578551768
 -1.9970321454409878 4.887760607821155
--1.9972213409351534 4.991136996788373
+-2 5
 ---
 collision is:
 0 0
@@ -16639,7 +16639,7 @@ prim end
 ===== prim description: =====
 start heading (number): 10
 goal state (i, j, heading num): -2 -5 8
-length is: 5.582334465079963
+length is: 5.59117751230794
 turning on: 2
 total heading change: 0.7837921725823546
 prim ID is: 574
@@ -16698,7 +16698,7 @@ trajectory is:
 -4.681009802299328 -1.9961049613198127
 -4.784384578551768 -1.996704992738427
 -4.887760607821156 -1.997032145440987
--4.991136996788373 -1.9972213409351527
+-5 -2
 ---
 collision is:
 0 0
@@ -16714,7 +16714,7 @@ prim end
 ===== prim description: =====
 start heading (number): 14
 goal state (i, j, heading num): -5 2 12
-length is: 5.582334465079963
+length is: 5.59117751230794
 turning on: 2
 total heading change: 0.7837921725823546
 prim ID is: 575
@@ -16773,7 +16773,7 @@ trajectory is:
 1.9961049613198136 -4.681009802299327
 1.9967049927384264 -4.7843845785517685
 1.9970321454409865 -4.887760607821156
-1.9972213409351534 -4.991136996788373
+2 -5
 ---
 collision is:
 0 0
@@ -16789,7 +16789,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 4 8 1
-length is: 8.934838285931418
+length is: 8.94427190999916
 turning on: 0
 total heading change: 4.9638927109644365e-17
 prim ID is: 576
@@ -16882,7 +16882,7 @@ trajectory is:
 7.719122685915363 3.8595613429576816
 7.809935893984957 3.9049679469924787
 7.900749102054548 3.9503745510272745
-7.9915623101241415 3.9957811550620708
+8 4
 ---
 collision is:
 0 0
@@ -16903,7 +16903,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 8 -4 5
-length is: 8.934838285931418
+length is: 8.94427190999916
 turning on: 0
 total heading change: 4.9638927109644365e-17
 prim ID is: 577
@@ -16996,7 +16996,7 @@ trajectory is:
 -3.8595613429576825 7.719122685915363
 -3.9049679469924787 7.809935893984957
 -3.9503745510272745 7.900749102054548
--3.995781155062071 7.9915623101241415
+-4 8
 ---
 collision is:
 0 0
@@ -17017,7 +17017,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -4 -8 9
-length is: 8.934838285931418
+length is: 8.94427190999916
 turning on: 0
 total heading change: 4.9638927109644365e-17
 prim ID is: 578
@@ -17110,7 +17110,7 @@ trajectory is:
 -7.719122685915365 -3.8595613429576816
 -7.8099358939849575 -3.9049679469924783
 -7.900749102054549 -3.9503745510272736
--7.991562310124142 -3.9957811550620703
+-8 -4
 ---
 collision is:
 0 0
@@ -17131,7 +17131,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -8 4 13
-length is: 8.934838285931418
+length is: 8.94427190999916
 turning on: 0
 total heading change: 4.9638927109644365e-17
 prim ID is: 579
@@ -17224,7 +17224,7 @@ trajectory is:
 3.859561342957681 -7.719122685915365
 3.904967946992478 -7.8099358939849575
 3.9503745510272736 -7.900749102054549
-3.9957811550620708 -7.991562310124142
+4 -8
 ---
 collision is:
 0 0
@@ -17245,7 +17245,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 4 -8 7
-length is: 8.934838285931418
+length is: 8.94427190999916
 turning on: 0
 total heading change: 4.9638927109644365e-17
 prim ID is: 580
@@ -17338,7 +17338,7 @@ trajectory is:
 -7.719122685915363 3.8595613429576843
 -7.809935893984957 3.904967946992481
 -7.900749102054548 3.950374551027276
--7.9915623101241415 3.9957811550620725
+-8 4
 ---
 collision is:
 0 0
@@ -17359,7 +17359,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -8 -4 11
-length is: 8.934838285931418
+length is: 8.94427190999916
 turning on: 0
 total heading change: 4.9638927109644365e-17
 prim ID is: 581
@@ -17452,7 +17452,7 @@ trajectory is:
 -3.8595613429576843 -7.719122685915361
 -3.904967946992481 -7.809935893984955
 -3.9503745510272767 -7.900749102054546
--3.995781155062073 -7.99156231012414
+-4 -8
 ---
 collision is:
 0 0
@@ -17473,7 +17473,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -4 8 15
-length is: 8.934838285931418
+length is: 8.94427190999916
 turning on: 0
 total heading change: 4.9638927109644365e-17
 prim ID is: 582
@@ -17566,7 +17566,7 @@ trajectory is:
 7.719122685915361 -3.8595613429576843
 7.809935893984955 -3.904967946992481
 7.900749102054546 -3.9503745510272767
-7.99156231012414 -3.9957811550620734
+8 -4
 ---
 collision is:
 0 0
@@ -17587,7 +17587,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 8 4 3
-length is: 8.934838285931418
+length is: 8.94427190999916
 turning on: 0
 total heading change: 4.9638927109644365e-17
 prim ID is: 583
@@ -17680,7 +17680,7 @@ trajectory is:
 3.8595613429576847 7.719122685915361
 3.9049679469924814 7.809935893984955
 3.950374551027277 7.900749102054546
-3.9957811550620734 7.99156231012414
+4 8
 ---
 collision is:
 0 0
@@ -17701,7 +17701,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 1 2 1
-length is: 2.226444270836312
+length is: 2.23606797749979
 turning on: 0
 total heading change: 8.273219886498201e-17
 prim ID is: 584
@@ -17727,7 +17727,7 @@ trajectory is:
 1.7069076814988384 0.8534538407494191
 1.8017358860265515 0.9008679430132758
 1.896564090554265 0.9482820452771324
-1.9913922950819782 0.9956961475409891
+2 1
 ---
 collision is:
 0 0
@@ -17739,7 +17739,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 2 -1 5
-length is: 2.226444270836312
+length is: 2.23606797749979
 turning on: 0
 total heading change: 8.273219886498201e-17
 prim ID is: 585
@@ -17765,7 +17765,7 @@ trajectory is:
 -0.8534538407494192 1.7069076814988384
 -0.9008679430132757 1.8017358860265515
 -0.9482820452771323 1.8965640905542653
--0.9956961475409891 1.9913922950819787
+-1 2
 ---
 collision is:
 0 0
@@ -17777,7 +17777,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -1 -2 9
-length is: 2.226444270836312
+length is: 2.23606797749979
 turning on: 0
 total heading change: 8.273219886498201e-17
 prim ID is: 586
@@ -17803,7 +17803,7 @@ trajectory is:
 -1.7069076814988386 -0.8534538407494191
 -1.8017358860265518 -0.9008679430132756
 -1.8965640905542653 -0.9482820452771321
--1.9913922950819787 -0.9956961475409888
+-2 -1
 ---
 collision is:
 0 0
@@ -17815,7 +17815,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -2 1 13
-length is: 2.226444270836312
+length is: 2.23606797749979
 turning on: 0
 total heading change: 8.273219886498201e-17
 prim ID is: 587
@@ -17841,7 +17841,7 @@ trajectory is:
 0.8534538407494188 -1.706907681498839
 0.9008679430132752 -1.8017358860265522
 0.948282045277132 -1.8965640905542658
-0.9956961475409886 -1.9913922950819787
+1 -2
 ---
 collision is:
 0 0
@@ -17853,7 +17853,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 1 -2 7
-length is: 2.226444270836312
+length is: 2.23606797749979
 turning on: 0
 total heading change: 8.273219886498201e-17
 prim ID is: 588
@@ -17879,7 +17879,7 @@ trajectory is:
 -1.7069076814988384 0.8534538407494194
 -1.8017358860265515 0.900867943013276
 -1.8965640905542653 0.9482820452771328
--1.9913922950819787 0.9956961475409896
+-2 1
 ---
 collision is:
 0 0
@@ -17891,7 +17891,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -2 -1 11
-length is: 2.226444270836312
+length is: 2.23606797749979
 turning on: 0
 total heading change: 8.273219886498201e-17
 prim ID is: 589
@@ -17917,7 +17917,7 @@ trajectory is:
 -0.8534538407494194 -1.7069076814988382
 -0.900867943013276 -1.8017358860265513
 -0.9482820452771328 -1.8965640905542647
--0.9956961475409896 -1.9913922950819778
+-1 -2
 ---
 collision is:
 0 0
@@ -17929,7 +17929,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -1 2 15
-length is: 2.226444270836312
+length is: 2.23606797749979
 turning on: 0
 total heading change: 8.273219886498201e-17
 prim ID is: 590
@@ -17955,7 +17955,7 @@ trajectory is:
 1.7069076814988382 -0.8534538407494194
 1.8017358860265513 -0.900867943013276
 1.8965640905542647 -0.9482820452771328
-1.9913922950819778 -0.9956961475409896
+2 -1
 ---
 collision is:
 0 0
@@ -17967,7 +17967,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 2 1 3
-length is: 2.226444270836312
+length is: 2.23606797749979
 turning on: 0
 total heading change: 8.273219886498201e-17
 prim ID is: 591
@@ -17993,7 +17993,7 @@ trajectory is:
 0.8534538407494197 1.7069076814988382
 0.9008679430132761 1.8017358860265513
 0.9482820452771329 1.8965640905542647
-0.9956961475409897 1.9913922950819778
+1 2
 ---
 collision is:
 0 0
@@ -18005,7 +18005,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 7 2 5
-length is: 8.495258544000418
+length is: 8.50264110156519
 turning on: 4
 total heading change: 1.5686451517668702
 prim ID is: 592
@@ -18093,7 +18093,7 @@ trajectory is:
 2.134652748412218 6.715773224444165
 2.089367189048269 6.807562382265569
 2.0438981518245942 6.89926080917837
-1.998337121007537 6.9909135727299585
+2 7
 ---
 collision is:
 0 0
@@ -18113,7 +18113,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 2 -7 9
-length is: 8.495258544000418
+length is: 8.50264110156519
 turning on: 4
 total heading change: 1.5686451517668702
 prim ID is: 593
@@ -18201,7 +18201,7 @@ trajectory is:
 -6.715773224444165 2.134652748412218
 -6.807562382265568 2.089367189048269
 -6.8992608091783705 2.043898151824594
--6.9909135727299585 1.9983371210075378
+-7 2
 ---
 collision is:
 0 0
@@ -18221,7 +18221,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -7 -2 13
-length is: 8.495258544000418
+length is: 8.50264110156519
 turning on: 4
 total heading change: 1.5686451517668702
 prim ID is: 594
@@ -18309,7 +18309,7 @@ trajectory is:
 -2.134652748412219 -6.715773224444165
 -2.089367189048268 -6.807562382265568
 -2.0438981518245947 -6.89926080917837
--1.9983371210075378 -6.9909135727299585
+-2 -7
 ---
 collision is:
 0 0
@@ -18329,7 +18329,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -2 7 1
-length is: 8.495258544000418
+length is: 8.50264110156519
 turning on: 4
 total heading change: 1.5686451517668702
 prim ID is: 595
@@ -18417,7 +18417,7 @@ trajectory is:
 6.715773224444164 -2.1346527484122184
 6.807562382265568 -2.0893671890482692
 6.89926080917837 -2.0438981518245947
-6.9909135727299585 -1.9983371210075382
+7 -2
 ---
 collision is:
 0 0
@@ -18437,7 +18437,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 7 -2 3
-length is: 8.495258544000418
+length is: 8.502641101565189
 turning on: 4
 total heading change: 1.5686451517668702
 prim ID is: 596
@@ -18525,7 +18525,7 @@ trajectory is:
 -2.134652748412216 6.715773224444165
 -2.0893671890482683 6.807562382265569
 -2.0438981518245924 6.8992608091783705
--1.998337121007536 6.9909135727299585
+-2 7
 ---
 collision is:
 0 0
@@ -18545,7 +18545,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -2 -7 7
-length is: 8.495258544000418
+length is: 8.502641101565189
 turning on: 4
 total heading change: 1.5686451517668702
 prim ID is: 597
@@ -18633,7 +18633,7 @@ trajectory is:
 -6.715773224444165 -2.1346527484122166
 -6.807562382265569 -2.089367189048268
 -6.8992608091783705 -2.043898151824592
--6.990913572729959 -1.9983371210075354
+-7 -2
 ---
 collision is:
 0 0
@@ -18653,7 +18653,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -7 2 11
-length is: 8.495258544000418
+length is: 8.502641101565189
 turning on: 4
 total heading change: 1.5686451517668702
 prim ID is: 598
@@ -18741,7 +18741,7 @@ trajectory is:
 2.134652748412217 -6.715773224444166
 2.0893671890482666 -6.807562382265569
 2.043898151824592 -6.8992608091783705
-1.9983371210075347 -6.990913572729959
+2 -7
 ---
 collision is:
 0 0
@@ -18761,7 +18761,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 2 7 15
-length is: 8.495258544000418
+length is: 8.502641101565189
 turning on: 4
 total heading change: 1.5686451517668702
 prim ID is: 599
@@ -18849,7 +18849,7 @@ trajectory is:
 6.715773224444166 2.1346527484122158
 6.807562382265569 2.0893671890482666
 6.89926080917837 2.043898151824591
-6.990913572729959 1.998337121007535
+7 2
 ---
 collision is:
 0 0
@@ -18869,7 +18869,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 5 7 2
-length is: 8.646865526226918
+length is: 8.656381915153734
 turning on: 1
 total heading change: 0.3213502866346007
 prim ID is: 600
@@ -18959,7 +18959,7 @@ trajectory is:
 6.77628800084723 4.778664296861771
 6.8483159896078805 4.85050105430994
 6.920302049591085 4.922379829610141
-6.992266852301888 4.994279888650264
+7 5
 ---
 collision is:
 0 0
@@ -18979,7 +18979,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 7 -5 6
-length is: 8.646865526226918
+length is: 8.656381915153734
 turning on: 1
 total heading change: 0.3213502866346007
 prim ID is: 601
@@ -19069,7 +19069,7 @@ trajectory is:
 -4.778664296861771 6.776288000847232
 -4.85050105430994 6.8483159896078805
 -4.922379829610141 6.920302049591085
--4.994279888650265 6.992266852301888
+-5 7
 ---
 collision is:
 0 0
@@ -19089,7 +19089,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -5 -7 10
-length is: 8.646865526226918
+length is: 8.656381915153734
 turning on: 1
 total heading change: 0.3213502866346007
 prim ID is: 602
@@ -19179,7 +19179,7 @@ trajectory is:
 -6.776288000847232 -4.778664296861771
 -6.8483159896078805 -4.85050105430994
 -6.920302049591085 -4.92237982961014
--6.992266852301887 -4.994279888650264
+-7 -5
 ---
 collision is:
 0 0
@@ -19199,7 +19199,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -7 5 14
-length is: 8.646865526226918
+length is: 8.656381915153734
 turning on: 1
 total heading change: 0.3213502866346007
 prim ID is: 603
@@ -19289,7 +19289,7 @@ trajectory is:
 4.778664296861769 -6.776288000847232
 4.850501054309939 -6.8483159896078805
 4.92237982961014 -6.920302049591087
-4.994279888650265 -6.992266852301887
+5 -7
 ---
 collision is:
 0 0
@@ -19309,7 +19309,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 5 -7 6
-length is: 8.646865526226918
+length is: 8.656381915153734
 turning on: 1
 total heading change: 0.3213502866346007
 prim ID is: 604
@@ -19399,7 +19399,7 @@ trajectory is:
 -6.776288000847228 4.7786642968617725
 -6.84831598960788 4.850501054309942
 -6.9203020495910845 4.922379829610143
--6.992266852301887 4.994279888650265
+-7 5
 ---
 collision is:
 0 0
@@ -19419,7 +19419,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -7 -5 10
-length is: 8.646865526226918
+length is: 8.656381915153734
 turning on: 1
 total heading change: 0.3213502866346007
 prim ID is: 605
@@ -19509,7 +19509,7 @@ trajectory is:
 -4.7786642968617725 -6.776288000847229
 -4.850501054309942 -6.84831598960788
 -4.922379829610142 -6.920302049591085
--4.994279888650267 -6.992266852301887
+-5 -7
 ---
 collision is:
 0 0
@@ -19529,7 +19529,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -5 7 14
-length is: 8.646865526226918
+length is: 8.656381915153734
 turning on: 1
 total heading change: 0.3213502866346007
 prim ID is: 606
@@ -19619,7 +19619,7 @@ trajectory is:
 6.776288000847229 -4.778664296861773
 6.84831598960788 -4.850501054309942
 6.920302049591083 -4.922379829610143
-6.992266852301886 -4.994279888650267
+7 -5
 ---
 collision is:
 0 0
@@ -19639,7 +19639,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 7 5 2
-length is: 8.646865526226918
+length is: 8.656381915153734
 turning on: 1
 total heading change: 0.3213502866346007
 prim ID is: 607
@@ -19729,7 +19729,7 @@ trajectory is:
 4.778664296861773 6.776288000847227
 4.850501054309942 6.84831598960788
 4.922379829610143 6.920302049591083
-4.994279888650269 6.992266852301886
+5 7
 ---
 collision is:
 0 0
@@ -19749,7 +19749,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 5 6 3
-length is: 8.013691195236753
+length is: 8.022513201329486
 turning on: 2
 total heading change: 0.651661626638114
 prim ID is: 608
@@ -19833,7 +19833,7 @@ trajectory is:
 5.855971450634936 4.721946492999511
 5.901819706249081 4.812433089814005
 5.947415846719681 4.903047023590404
-5.992882516148289 4.9937260089920965
+6 5
 ---
 collision is:
 0 0
@@ -19853,7 +19853,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 6 -5 7
-length is: 8.013691195236753
+length is: 8.022513201329486
 turning on: 2
 total heading change: 0.651661626638114
 prim ID is: 609
@@ -19937,7 +19937,7 @@ trajectory is:
 -4.721946492999511 5.855971450634938
 -4.812433089814005 5.901819706249082
 -4.903047023590404 5.947415846719681
--4.993726008992096 5.992882516148288
+-5 6
 ---
 collision is:
 0 0
@@ -19957,7 +19957,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -5 -6 11
-length is: 8.013691195236753
+length is: 8.022513201329486
 turning on: 2
 total heading change: 0.651661626638114
 prim ID is: 610
@@ -20041,7 +20041,7 @@ trajectory is:
 -5.855971450634936 -4.7219464929995105
 -5.90181970624908 -4.812433089814004
 -5.947415846719682 -4.903047023590403
--5.992882516148289 -4.993726008992096
+-6 -5
 ---
 collision is:
 0 0
@@ -20061,7 +20061,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -6 5 15
-length is: 8.013691195236753
+length is: 8.022513201329486
 turning on: 2
 total heading change: 0.651661626638114
 prim ID is: 611
@@ -20145,7 +20145,7 @@ trajectory is:
 4.7219464929995105 -5.855971450634937
 4.812433089814005 -5.901819706249082
 4.903047023590403 -5.947415846719682
-4.993726008992095 -5.99288251614829
+5 -6
 ---
 collision is:
 0 0
@@ -20165,7 +20165,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 5 -6 5
-length is: 8.013691195236753
+length is: 8.022513201329485
 turning on: 2
 total heading change: 0.651661626638114
 prim ID is: 612
@@ -20249,7 +20249,7 @@ trajectory is:
 -5.855971450634934 4.721946492999512
 -5.901819706249081 4.812433089814005
 -5.947415846719681 4.903047023590405
--5.9928825161482875 4.993726008992097
+-6 5
 ---
 collision is:
 0 0
@@ -20269,7 +20269,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -6 -5 9
-length is: 8.013691195236753
+length is: 8.022513201329485
 turning on: 2
 total heading change: 0.651661626638114
 prim ID is: 613
@@ -20353,7 +20353,7 @@ trajectory is:
 -4.721946492999512 -5.855971450634934
 -4.8124330898140055 -5.90181970624908
 -4.903047023590405 -5.9474158467196805
--4.993726008992097 -5.992882516148287
+-5 -6
 ---
 collision is:
 0 0
@@ -20373,7 +20373,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -5 6 13
-length is: 8.013691195236753
+length is: 8.022513201329485
 turning on: 2
 total heading change: 0.651661626638114
 prim ID is: 614
@@ -20457,7 +20457,7 @@ trajectory is:
 5.855971450634934 -4.721946492999513
 5.901819706249079 -4.812433089814006
 5.9474158467196805 -4.903047023590405
-5.992882516148288 -4.993726008992097
+6 -5
 ---
 collision is:
 0 0
@@ -20477,7 +20477,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 6 5 1
-length is: 8.013691195236753
+length is: 8.022513201329485
 turning on: 2
 total heading change: 0.651661626638114
 prim ID is: 615
@@ -20561,7 +20561,7 @@ trajectory is:
 4.721946492999513 5.855971450634933
 4.812433089814006 5.901819706249079
 4.903047023590406 5.9474158467196805
-4.993726008992098 5.9928825161482875
+5 6
 ---
 collision is:
 0 0
@@ -20581,7 +20581,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 7 3 4
-length is: 8.23997984733943
+length is: 8.24896586596478
 turning on: 3
 total heading change: 1.11411392039374
 prim ID is: 616
@@ -20667,7 +20667,7 @@ trajectory is:
 2.996609251492046 6.68578031595645
 2.9966843984330636 6.787508433218469
 2.9968067120139876 6.8892365053462035
-2.996955869955577 6.990964542168269
+3 7
 ---
 collision is:
 0 0
@@ -20686,7 +20686,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 3 -7 8
-length is: 8.23997984733943
+length is: 8.24896586596478
 turning on: 3
 total heading change: 1.11411392039374
 prim ID is: 617
@@ -20772,7 +20772,7 @@ trajectory is:
 -6.685780315956451 2.996609251492046
 -6.787508433218468 2.996684398433064
 -6.889236505346205 2.9968067120139876
--6.990964542168269 2.9969558699555776
+-7 3
 ---
 collision is:
 0 0
@@ -20791,7 +20791,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -7 -3 12
-length is: 8.23997984733943
+length is: 8.248965865964783
 turning on: 3
 total heading change: 1.11411392039374
 prim ID is: 618
@@ -20877,7 +20877,7 @@ trajectory is:
 -2.996609251492048 -6.68578031595645
 -2.9966843984330636 -6.787508433218468
 -2.996806712013987 -6.889236505346205
--2.9969558699555776 -6.990964542168269
+-3 -7
 ---
 collision is:
 0 0
@@ -20896,7 +20896,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -3 7 0
-length is: 8.23997984733943
+length is: 8.248965865964783
 turning on: 3
 total heading change: 1.11411392039374
 prim ID is: 619
@@ -20982,7 +20982,7 @@ trajectory is:
 6.685780315956449 -2.996609251492046
 6.787508433218467 -2.9966843984330658
 6.889236505346205 -2.996806712013989
-6.9909645421682685 -2.996955869955577
+7 -3
 ---
 collision is:
 0 0
@@ -21001,7 +21001,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 7 -3 4
-length is: 8.23997984733943
+length is: 8.24896586596478
 turning on: 3
 total heading change: 1.11411392039374
 prim ID is: 620
@@ -21087,7 +21087,7 @@ trajectory is:
 -2.9966092514920453 6.685780315956451
 -2.9966843984330627 6.787508433218469
 -2.9968067120139867 6.889236505346205
--2.996955869955576 6.990964542168269
+-3 7
 ---
 collision is:
 0 0
@@ -21106,7 +21106,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -3 -7 8
-length is: 8.23997984733943
+length is: 8.24896586596478
 turning on: 3
 total heading change: 1.11411392039374
 prim ID is: 621
@@ -21192,7 +21192,7 @@ trajectory is:
 -6.685780315956451 -2.9966092514920444
 -6.787508433218468 -2.9966843984330627
 -6.889236505346207 -2.9968067120139867
--6.99096454216827 -2.9969558699555754
+-7 -3
 ---
 collision is:
 0 0
@@ -21211,7 +21211,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -7 3 12
-length is: 8.23997984733943
+length is: 8.24896586596478
 turning on: 3
 total heading change: 1.11411392039374
 prim ID is: 622
@@ -21297,7 +21297,7 @@ trajectory is:
 2.996609251492045 -6.685780315956451
 2.996684398433063 -6.787508433218469
 2.9968067120139863 -6.889236505346205
-2.996955869955575 -6.99096454216827
+3 -7
 ---
 collision is:
 0 0
@@ -21316,7 +21316,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 3 7 0
-length is: 8.23997984733943
+length is: 8.24896586596478
 turning on: 3
 total heading change: 1.11411392039374
 prim ID is: 623
@@ -21402,7 +21402,7 @@ trajectory is:
 6.685780315956451 2.9966092514920444
 6.787508433218469 2.996684398433062
 6.889236505346205 2.9968067120139867
-6.99096454216827 2.9969558699555745
+7 3
 ---
 collision is:
 0 0
@@ -21421,7 +21421,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 7 4 4
-length is: 8.68760128331417
+length is: 8.696104771693555
 turning on: 3
 total heading change: 1.1057260604907047
 prim ID is: 624
@@ -21511,7 +21511,7 @@ trajectory is:
 3.9951200624988012 6.684885435990911
 3.9954712058248685 6.787091895964298
 3.995692496231783 6.889298726422203
-3.9958487525674657 6.9915056804388716
+4 7
 ---
 collision is:
 0 0
@@ -21531,7 +21531,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 4 -7 8
-length is: 8.68760128331417
+length is: 8.696104771693555
 turning on: 3
 total heading change: 1.1057260604907047
 prim ID is: 625
@@ -21621,7 +21621,7 @@ trajectory is:
 -6.6848854359909105 3.995120062498801
 -6.787091895964297 3.99547120582487
 -6.8892987264222025 3.9956924962317824
--6.9915056804388716 3.9958487525674653
+-7 4
 ---
 collision is:
 0 0
@@ -21641,7 +21641,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -7 -4 12
-length is: 8.68760128331417
+length is: 8.696104771693555
 turning on: 3
 total heading change: 1.1057260604907047
 prim ID is: 626
@@ -21731,7 +21731,7 @@ trajectory is:
 -3.9951200624988004 -6.6848854359909105
 -3.9954712058248694 -6.787091895964297
 -3.995692496231784 -6.8892987264222025
--3.9958487525674653 -6.9915056804388716
+-4 -7
 ---
 collision is:
 0 0
@@ -21751,7 +21751,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -4 7 0
-length is: 8.68760128331417
+length is: 8.696104771693555
 turning on: 3
 total heading change: 1.1057260604907047
 prim ID is: 627
@@ -21841,7 +21841,7 @@ trajectory is:
 6.6848854359909105 -3.9951200624988012
 6.787091895964297 -3.9954712058248694
 6.889298726422202 -3.9956924962317837
-6.991505680438872 -3.9958487525674653
+7 -4
 ---
 collision is:
 0 0
@@ -21861,7 +21861,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 7 -4 4
-length is: 8.68760128331417
+length is: 8.696104771693555
 turning on: 3
 total heading change: 1.1057260604907047
 prim ID is: 628
@@ -21951,7 +21951,7 @@ trajectory is:
 -3.9951200624988 6.684885435990911
 -3.995471205824868 6.787091895964297
 -3.99569249623178 6.889298726422203
--3.9958487525674653 6.991505680438872
+-4 7
 ---
 collision is:
 0 0
@@ -21971,7 +21971,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -4 -7 8
-length is: 8.68760128331417
+length is: 8.696104771693555
 turning on: 3
 total heading change: 1.1057260604907047
 prim ID is: 629
@@ -22061,7 +22061,7 @@ trajectory is:
 -6.6848854359909105 -3.9951200624988
 -6.7870918959642985 -3.9954712058248667
 -6.889298726422203 -3.9956924962317806
--6.991505680438872 -3.9958487525674635
+-7 -4
 ---
 collision is:
 0 0
@@ -22081,7 +22081,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -7 4 12
-length is: 8.68760128331417
+length is: 8.696104771693554
 turning on: 3
 total heading change: 1.1057260604907047
 prim ID is: 630
@@ -22171,7 +22171,7 @@ trajectory is:
 3.9951200624987977 -6.6848854359909105
 3.9954712058248654 -6.7870918959642985
 3.9956924962317806 -6.889298726422203
-3.995848752567462 -6.991505680438874
+4 -7
 ---
 collision is:
 0 0
@@ -22191,7 +22191,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 4 7 0
-length is: 8.68760128331417
+length is: 8.696104771693554
 turning on: 3
 total heading change: 1.1057260604907047
 prim ID is: 631
@@ -22281,7 +22281,7 @@ trajectory is:
 6.6848854359909105 3.9951200624987977
 6.7870918959642985 3.9954712058248654
 6.889298726422203 3.9956924962317797
-6.991505680438874 3.9958487525674613
+7 4
 ---
 collision is:
 0 0
@@ -22301,7 +22301,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 4 5 2
-length is: 6.437218851396803
+length is: 6.446812136684937
 turning on: 1
 total heading change: 0.3319905156222451
 prim ID is: 632
@@ -22369,7 +22369,7 @@ trajectory is:
 4.775881684798821 3.777034608784491
 4.848121150518761 3.8492967619724268
 4.920391998460324 3.9215275300187526
-4.992680336199254 3.993740794951857
+5 4
 ---
 collision is:
 0 0
@@ -22385,7 +22385,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 5 -4 6
-length is: 6.437218851396803
+length is: 6.446812136684937
 turning on: 1
 total heading change: 0.3319905156222451
 prim ID is: 633
@@ -22453,7 +22453,7 @@ trajectory is:
 -3.7770346087844904 4.775881684798821
 -3.849296761972427 4.848121150518761
 -3.9215275300187526 4.920391998460324
--3.993740794951857 4.992680336199254
+-4 5
 ---
 collision is:
 0 0
@@ -22469,7 +22469,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -4 -5 10
-length is: 6.437218851396803
+length is: 6.446812136684938
 turning on: 1
 total heading change: 0.3319905156222451
 prim ID is: 634
@@ -22537,7 +22537,7 @@ trajectory is:
 -4.775881684798821 -3.7770346087844904
 -4.848121150518761 -3.849296761972426
 -4.920391998460324 -3.9215275300187526
--4.992680336199254 -3.9937407949518566
+-5 -4
 ---
 collision is:
 0 0
@@ -22553,7 +22553,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -5 4 14
-length is: 6.437218851396803
+length is: 6.446812136684938
 turning on: 1
 total heading change: 0.3319905156222451
 prim ID is: 635
@@ -22621,7 +22621,7 @@ trajectory is:
 3.7770346087844904 -4.775881684798821
 3.8492967619724254 -4.848121150518762
 3.9215275300187513 -4.920391998460325
-3.9937407949518566 -4.992680336199255
+4 -5
 ---
 collision is:
 0 0
@@ -22637,7 +22637,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 4 -5 6
-length is: 6.437218851396803
+length is: 6.446812136684937
 turning on: 1
 total heading change: 0.3319905156222451
 prim ID is: 636
@@ -22705,7 +22705,7 @@ trajectory is:
 -4.77588168479882 3.7770346087844917
 -4.848121150518761 3.849296761972427
 -4.920391998460324 3.9215275300187535
--4.992680336199253 3.993740794951858
+-5 4
 ---
 collision is:
 0 0
@@ -22721,7 +22721,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -5 -4 10
-length is: 6.437218851396803
+length is: 6.446812136684937
 turning on: 1
 total heading change: 0.3319905156222451
 prim ID is: 637
@@ -22789,7 +22789,7 @@ trajectory is:
 -3.777034608784492 -4.77588168479882
 -3.849296761972427 -4.848121150518761
 -3.9215275300187535 -4.920391998460324
--3.993740794951859 -4.9926803361992524
+-4 -5
 ---
 collision is:
 0 0
@@ -22805,7 +22805,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -4 5 14
-length is: 6.437218851396803
+length is: 6.446812136684937
 turning on: 1
 total heading change: 0.3319905156222451
 prim ID is: 638
@@ -22873,7 +22873,7 @@ trajectory is:
 4.775881684798819 -3.777034608784492
 4.848121150518761 -3.8492967619724268
 4.920391998460323 -3.9215275300187526
-4.9926803361992524 -3.993740794951859
+5 -4
 ---
 collision is:
 0 0
@@ -22889,7 +22889,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 5 4 2
-length is: 6.437218851396803
+length is: 6.446812136684937
 turning on: 1
 total heading change: 0.3319905156222451
 prim ID is: 639
@@ -22957,7 +22957,7 @@ trajectory is:
 3.777034608784492 4.7758816847988195
 3.849296761972427 4.848121150518761
 3.921527530018754 4.920391998460323
-3.993740794951859 4.9926803361992524
+4 5
 ---
 collision is:
 0 0
@@ -22973,7 +22973,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 6 5 3
-length is: 8.013857568021674
+length is: 8.023244687986747
 turning on: 2
 total heading change: 0.6523468028198975
 prim ID is: 640
@@ -23057,7 +23057,7 @@ trajectory is:
 4.85798668047175 5.720246171053121
 4.903373422502702 5.810967544658916
 4.948795735126803 5.9016711145834755
-4.994237834980334 5.992364773208206
+5 6
 ---
 collision is:
 0 0
@@ -23077,7 +23077,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 5 -6 7
-length is: 8.013857568021674
+length is: 8.023244687986747
 turning on: 2
 total heading change: 0.6523468028198975
 prim ID is: 641
@@ -23161,7 +23161,7 @@ trajectory is:
 -5.720246171053121 4.8579866804717495
 -5.810967544658916 4.9033734225027015
 -5.9016711145834755 4.9487957351268035
--5.992364773208205 4.994237834980335
+-6 5
 ---
 collision is:
 0 0
@@ -23181,7 +23181,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -6 -5 11
-length is: 8.013857568021674
+length is: 8.023244687986747
 turning on: 2
 total heading change: 0.6523468028198975
 prim ID is: 642
@@ -23265,7 +23265,7 @@ trajectory is:
 -4.857986680471751 -5.720246171053121
 -4.903373422502702 -5.810967544658916
 -4.948795735126803 -5.9016711145834755
--4.994237834980335 -5.992364773208205
+-5 -6
 ---
 collision is:
 0 0
@@ -23285,7 +23285,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -5 6 15
-length is: 8.013857568021674
+length is: 8.023244687986747
 turning on: 2
 total heading change: 0.6523468028198975
 prim ID is: 643
@@ -23369,7 +23369,7 @@ trajectory is:
 5.720246171053121 -4.85798668047175
 5.810967544658917 -4.903373422502702
 5.901671114583474 -4.9487957351268035
-5.992364773208204 -4.994237834980336
+6 -5
 ---
 collision is:
 0 0
@@ -23389,7 +23389,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 6 -5 5
-length is: 8.013857568021674
+length is: 8.023244687986747
 turning on: 2
 total heading change: 0.6523468028198975
 prim ID is: 644
@@ -23473,7 +23473,7 @@ trajectory is:
 -4.8579866804717495 5.720246171053121
 -4.903373422502701 5.810967544658916
 -4.948795735126802 5.9016711145834755
--4.994237834980334 5.992364773208207
+-5 6
 ---
 collision is:
 0 0
@@ -23493,7 +23493,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -5 -6 9
-length is: 8.013857568021674
+length is: 8.023244687986747
 turning on: 2
 total heading change: 0.6523468028198975
 prim ID is: 645
@@ -23577,7 +23577,7 @@ trajectory is:
 -5.720246171053122 -4.8579866804717495
 -5.810967544658917 -4.9033734225027015
 -5.901671114583475 -4.948795735126803
--5.992364773208208 -4.994237834980333
+-6 -5
 ---
 collision is:
 0 0
@@ -23597,7 +23597,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -6 5 13
-length is: 8.013857568021674
+length is: 8.023244687986747
 turning on: 2
 total heading change: 0.6523468028198975
 prim ID is: 646
@@ -23681,7 +23681,7 @@ trajectory is:
 4.8579866804717495 -5.720246171053121
 4.9033734225027 -5.810967544658919
 4.948795735126802 -5.901671114583476
-4.994237834980331 -5.992364773208208
+5 -6
 ---
 collision is:
 0 0
@@ -23701,7 +23701,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 5 6 1
-length is: 8.013857568021674
+length is: 8.023244687986745
 turning on: 2
 total heading change: 0.6523468028198975
 prim ID is: 647
@@ -23785,7 +23785,7 @@ trajectory is:
 5.720246171053122 4.857986680471749
 5.810967544658918 4.9033734225027
 5.901671114583476 4.948795735126801
-5.992364773208207 4.994237834980333
+6 5
 ---
 collision is:
 0 0
@@ -23805,7 +23805,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): -1 7 13
-length is: 8.29524174716546
+length is: 8.301202932316738
 turning on: 4
 total heading change: 1.5686361342451565
 prim ID is: 648
@@ -23891,7 +23891,7 @@ trajectory is:
 6.851734393302521 -0.7240697713533925
 6.898559589282119 -0.8151480205852695
 6.9448743951237475 -0.9064870111171699
-6.990927397964528 -0.9979583582219639
+7 -1
 ---
 collision is:
 0 0
@@ -23910,7 +23910,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 7 1 1
-length is: 8.29524174716546
+length is: 8.301202932316738
 turning on: 4
 total heading change: 1.5686361342451565
 prim ID is: 649
@@ -23996,7 +23996,7 @@ trajectory is:
 0.7240697713533925 6.851734393302521
 0.8151480205852695 6.898559589282119
 0.9064870111171702 6.9448743951237475
-0.997958358221964 6.990927397964529
+1 7
 ---
 collision is:
 0 0
@@ -24015,7 +24015,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): 1 -7 5
-length is: 8.29524174716546
+length is: 8.301202932316736
 turning on: 4
 total heading change: 1.5686361342451565
 prim ID is: 650
@@ -24101,7 +24101,7 @@ trajectory is:
 -6.851734393302521 0.7240697713533933
 -6.89855958928212 0.8151480205852696
 -6.9448743951237475 0.906487011117171
--6.990927397964529 0.9979583582219642
+-7 1
 ---
 collision is:
 0 0
@@ -24120,7 +24120,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -7 -1 9
-length is: 8.29524174716546
+length is: 8.301202932316736
 turning on: 4
 total heading change: 1.5686361342451565
 prim ID is: 651
@@ -24206,7 +24206,7 @@ trajectory is:
 -0.7240697713533932 -6.851734393302521
 -0.8151480205852696 -6.898559589282119
 -0.9064870111171703 -6.9448743951237475
--0.9979583582219664 -6.990927397964528
+-1 -7
 ---
 collision is:
 0 0
@@ -24225,7 +24225,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): -1 -7 11
-length is: 8.29524174716546
+length is: 8.301202932316738
 turning on: 4
 total heading change: 1.5686361342451565
 prim ID is: 652
@@ -24311,7 +24311,7 @@ trajectory is:
 -6.851734393302522 -0.7240697713533916
 -6.898559589282119 -0.8151480205852679
 -6.9448743951237475 -0.9064870111171691
--6.99092739796453 -0.9979583582219614
+-7 -1
 ---
 collision is:
 0 0
@@ -24330,7 +24330,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -7 1 15
-length is: 8.29524174716546
+length is: 8.301202932316738
 turning on: 4
 total heading change: 1.5686361342451565
 prim ID is: 653
@@ -24416,7 +24416,7 @@ trajectory is:
 0.7240697713533905 -6.851734393302521
 0.8151480205852669 -6.89855958928212
 0.906487011117168 -6.9448743951237475
-0.9979583582219643 -6.990927397964528
+1 -7
 ---
 collision is:
 0 0
@@ -24435,7 +24435,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): 1 7 3
-length is: 8.29524174716546
+length is: 8.30120293231674
 turning on: 4
 total heading change: 1.5686361342451565
 prim ID is: 654
@@ -24521,7 +24521,7 @@ trajectory is:
 6.851734393302519 0.7240697713533906
 6.898559589282119 0.8151480205852674
 6.9448743951237475 0.9064870111171677
-6.990927397964529 0.9979583582219634
+7 1
 ---
 collision is:
 0 0
@@ -24540,7 +24540,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 7 -1 7
-length is: 8.29524174716546
+length is: 8.30120293231674
 turning on: 4
 total heading change: 1.5686361342451565
 prim ID is: 655
@@ -24626,7 +24626,7 @@ trajectory is:
 -0.7240697713533895 6.851734393302521
 -0.8151480205852649 6.8985595892821205
 -0.906487011117167 6.9448743951237475
--0.9979583582219622 6.990927397964528
+-1 7
 ---
 collision is:
 0 0
@@ -24645,7 +24645,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 3 8 0
-length is: 8.676061038448749
+length is: 8.685056503643331
 turning on: 1
 total heading change: 0.5969112343661094
 prim ID is: 656
@@ -24735,7 +24735,7 @@ trajectory is:
 7.684815667578926 2.9959454762293825
 7.786885709867736 2.9964439356122434
 7.888956752600598 2.996667848075556
-7.991028023073882 2.996750699636853
+8 3
 ---
 collision is:
 0 0
@@ -24755,7 +24755,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 8 -3 4
-length is: 8.676061038448749
+length is: 8.685056503643331
 turning on: 1
 total heading change: 0.5969112343661094
 prim ID is: 657
@@ -24845,7 +24845,7 @@ trajectory is:
 -2.995945476229382 7.684815667578926
 -2.9964439356122425 7.786885709867736
 -2.9966678480755564 7.888956752600598
--2.996750699636853 7.991028023073882
+-3 8
 ---
 collision is:
 0 0
@@ -24865,7 +24865,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -3 -8 8
-length is: 8.676061038448749
+length is: 8.68505650364333
 turning on: 1
 total heading change: 0.5969112343661094
 prim ID is: 658
@@ -24955,7 +24955,7 @@ trajectory is:
 -7.684815667578926 -2.995945476229382
 -7.786885709867736 -2.9964439356122425
 -7.888956752600598 -2.996667848075556
--7.991028023073882 -2.996750699636853
+-8 -3
 ---
 collision is:
 0 0
@@ -24975,7 +24975,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -8 3 12
-length is: 8.676061038448749
+length is: 8.68505650364333
 turning on: 1
 total heading change: 0.5969112343661094
 prim ID is: 659
@@ -25065,7 +25065,7 @@ trajectory is:
 2.9959454762293816 -7.684815667578928
 2.9964439356122416 -7.786885709867736
 2.9966678480755555 -7.888956752600599
-2.9967506996368516 -7.991028023073884
+3 -8
 ---
 collision is:
 0 0
@@ -25085,7 +25085,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 3 -8 8
-length is: 8.676061038448749
+length is: 8.685056503643331
 turning on: 1
 total heading change: 0.5969112343661094
 prim ID is: 660
@@ -25175,7 +25175,7 @@ trajectory is:
 -7.684815667578926 2.9959454762293833
 -7.786885709867734 2.9964439356122443
 -7.888956752600598 2.9966678480755573
--7.991028023073882 2.996750699636856
+-8 3
 ---
 collision is:
 0 0
@@ -25195,7 +25195,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -8 -3 12
-length is: 8.676061038448749
+length is: 8.685056503643331
 turning on: 1
 total heading change: 0.5969112343661094
 prim ID is: 661
@@ -25285,7 +25285,7 @@ trajectory is:
 -2.995945476229385 -7.684815667578925
 -2.996443935612244 -7.786885709867735
 -2.9966678480755586 -7.888956752600598
--2.9967506996368543 -7.991028023073882
+-3 -8
 ---
 collision is:
 0 0
@@ -25305,7 +25305,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -3 8 0
-length is: 8.676061038448749
+length is: 8.685056503643331
 turning on: 1
 total heading change: 0.5969112343661094
 prim ID is: 662
@@ -25395,7 +25395,7 @@ trajectory is:
 7.684815667578925 -2.9959454762293856
 7.786885709867735 -2.9964439356122443
 7.888956752600598 -2.996667848075558
-7.991028023073882 -2.996750699636855
+8 -3
 ---
 collision is:
 0 0
@@ -25415,7 +25415,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 8 3 4
-length is: 8.676061038448749
+length is: 8.685056503643331
 turning on: 1
 total heading change: 0.5969112343661094
 prim ID is: 663
@@ -25505,7 +25505,7 @@ trajectory is:
 2.995945476229386 7.684815667578925
 2.996443935612246 7.786885709867735
 2.996667848075559 7.888956752600598
-2.996750699636855 7.9910280230738815
+3 8
 ---
 collision is:
 0 0
@@ -25525,7 +25525,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 2 8 15
-length is: 8.788827290736629
+length is: 8.796265794305105
 turning on: 2
 total heading change: 1.1564944569211473
 prim ID is: 664
@@ -25616,7 +25616,7 @@ trajectory is:
 7.715822909543287 2.13364950500955
 7.807649598427475 2.0887966405575082
 7.899248483376929 2.043480137419267
-7.990729484133853 1.9979260039993916
+8 2
 ---
 collision is:
 0 0
@@ -25637,7 +25637,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 8 -2 3
-length is: 8.788827290736629
+length is: 8.796265794305105
 turning on: 2
 total heading change: 1.1564944569211473
 prim ID is: 665
@@ -25728,7 +25728,7 @@ trajectory is:
 -2.1336495050095494 7.715822909543287
 -2.0887966405575074 7.807649598427476
 -2.043480137419266 7.89924848337693
--1.9979260039993907 7.990729484133853
+-2 8
 ---
 collision is:
 0 0
@@ -25749,7 +25749,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -2 -8 7
-length is: 8.788827290736629
+length is: 8.796265794305105
 turning on: 2
 total heading change: 1.1564944569211473
 prim ID is: 666
@@ -25840,7 +25840,7 @@ trajectory is:
 -7.715822909543287 -2.1336495050095494
 -7.807649598427476 -2.0887966405575074
 -7.899248483376929 -2.0434801374192655
--7.990729484133853 -1.9979260039993907
+-8 -2
 ---
 collision is:
 0 0
@@ -25861,7 +25861,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -8 2 11
-length is: 8.788827290736629
+length is: 8.796265794305105
 turning on: 2
 total heading change: 1.1564944569211473
 prim ID is: 667
@@ -25952,7 +25952,7 @@ trajectory is:
 2.1336495050095485 -7.715822909543286
 2.088796640557508 -7.807649598427476
 2.043480137419266 -7.89924848337693
-1.9979260039993891 -7.990729484133854
+2 -8
 ---
 collision is:
 0 0
@@ -25973,7 +25973,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 2 -8 9
-length is: 8.788827290736629
+length is: 8.796265794305107
 turning on: 2
 total heading change: 1.1564944569211473
 prim ID is: 668
@@ -26064,7 +26064,7 @@ trajectory is:
 -7.715822909543286 2.1336495050095516
 -7.807649598427474 2.088796640557509
 -7.899248483376929 2.0434801374192686
--7.990729484133853 1.9979260039993927
+-8 2
 ---
 collision is:
 0 0
@@ -26085,7 +26085,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -8 -2 13
-length is: 8.788827290736629
+length is: 8.796265794305107
 turning on: 2
 total heading change: 1.1564944569211473
 prim ID is: 669
@@ -26176,7 +26176,7 @@ trajectory is:
 -2.133649505009552 -7.715822909543286
 -2.088796640557509 -7.807649598427474
 -2.043480137419268 -7.899248483376929
--1.9979260039993934 -7.990729484133853
+-2 -8
 ---
 collision is:
 0 0
@@ -26197,7 +26197,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -2 8 1
-length is: 8.788827290736629
+length is: 8.796265794305107
 turning on: 2
 total heading change: 1.1564944569211473
 prim ID is: 670
@@ -26288,7 +26288,7 @@ trajectory is:
 7.715822909543286 -2.133649505009554
 7.807649598427473 -2.0887966405575105
 7.899248483376929 -2.0434801374192695
-7.990729484133853 -1.9979260039993934
+8 -2
 ---
 collision is:
 0 0
@@ -26309,7 +26309,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 8 2 5
-length is: 8.788827290736629
+length is: 8.796265794305107
 turning on: 2
 total heading change: 1.1564944569211473
 prim ID is: 671
@@ -26400,7 +26400,7 @@ trajectory is:
 2.133649505009551 7.715822909543286
 2.088796640557511 7.807649598427472
 2.0434801374192686 7.899248483376929
-1.997926003999394 7.990729484133852
+2 8
 ---
 collision is:
 0 0
@@ -26421,7 +26421,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): -1 8 14
-length is: 8.873203921688651
+length is: 8.881082309326441
 turning on: 3
 total heading change: 1.2474407918033035
 prim ID is: 672
@@ -26513,7 +26513,7 @@ trajectory is:
 7.773604346321735 -0.7826104649649495
 7.846117044123968 -0.8543323873472743
 7.918454995348632 -0.9262305880733617
-7.990704062167911 -0.9982181245069445
+8 -1
 ---
 collision is:
 0 0
@@ -26533,7 +26533,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 8 1 2
-length is: 8.873203921688651
+length is: 8.881082309326441
 turning on: 3
 total heading change: 1.2474407918033035
 prim ID is: 673
@@ -26625,7 +26625,7 @@ trajectory is:
 0.7826104649649495 7.773604346321735
 0.854332387347274 7.846117044123968
 0.9262305880733621 7.918454995348632
-0.9982181245069445 7.990704062167911
+1 8
 ---
 collision is:
 0 0
@@ -26645,7 +26645,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): 1 -8 6
-length is: 8.873203921688651
+length is: 8.881082309326441
 turning on: 3
 total heading change: 1.2474407918033035
 prim ID is: 674
@@ -26737,7 +26737,7 @@ trajectory is:
 -7.773604346321735 0.7826104649649497
 -7.846117044123967 0.8543323873472746
 -7.918454995348632 0.9262305880733629
--7.990704062167911 0.9982181245069457
+-8 1
 ---
 collision is:
 0 0
@@ -26757,7 +26757,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -8 -1 10
-length is: 8.873203921688651
+length is: 8.88108230932644
 turning on: 3
 total heading change: 1.2474407918033035
 prim ID is: 675
@@ -26849,7 +26849,7 @@ trajectory is:
 -0.7826104649649516 -7.773604346321735
 -0.8543323873472743 -7.846117044123967
 -0.9262305880733646 -7.918454995348633
--0.9982181245069456 -7.99070406216791
+-1 -8
 ---
 collision is:
 0 0
@@ -26869,7 +26869,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): -1 -8 10
-length is: 8.873203921688651
+length is: 8.881082309326441
 turning on: 3
 total heading change: 1.2474407918033035
 prim ID is: 676
@@ -26961,7 +26961,7 @@ trajectory is:
 -7.773604346321735 -0.7826104649649478
 -7.846117044123966 -0.8543323873472731
 -7.918454995348633 -0.9262305880733609
--7.990704062167911 -0.9982181245069437
+-8 -1
 ---
 collision is:
 0 0
@@ -26981,7 +26981,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -8 1 14
-length is: 8.873203921688651
+length is: 8.881082309326441
 turning on: 3
 total heading change: 1.2474407918033035
 prim ID is: 677
@@ -27073,7 +27073,7 @@ trajectory is:
 0.7826104649649486 -7.7736043463217355
 0.8543323873472711 -7.846117044123967
 0.9262305880733617 -7.918454995348633
-0.9982181245069421 -7.990704062167911
+1 -8
 ---
 collision is:
 0 0
@@ -27093,7 +27093,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): 1 8 2
-length is: 8.873203921688651
+length is: 8.881082309326443
 turning on: 3
 total heading change: 1.2474407918033035
 prim ID is: 678
@@ -27185,7 +27185,7 @@ trajectory is:
 7.7736043463217355 0.7826104649649482
 7.846117044123967 0.8543323873472709
 7.918454995348633 0.9262305880733616
-7.990704062167911 0.9982181245069418
+8 1
 ---
 collision is:
 0 0
@@ -27205,7 +27205,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 8 -1 6
-length is: 8.873203921688651
+length is: 8.881082309326443
 turning on: 3
 total heading change: 1.2474407918033035
 prim ID is: 679
@@ -27297,7 +27297,7 @@ trajectory is:
 -0.7826104649649471 7.7736043463217355
 -0.8543323873472717 7.846117044123966
 -0.92623058807336 7.9184549953486325
--0.9982181245069415 7.990704062167911
+-1 8
 ---
 collision is:
 0 0
@@ -27317,7 +27317,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 1 8 14
-length is: 9.01085674613336
+length is: 9.016973687733385
 turning on: 3
 total heading change: 1.4323733934553478
 prim ID is: 680
@@ -27411,7 +27411,7 @@ trajectory is:
 7.774664166562498 1.2127078831987765
 7.847015698211891 1.141884994141959
 7.918964483202104 1.0706528099865311
-7.990705909399814 0.9992116905872287
+8 1
 ---
 collision is:
 0 0
@@ -27431,7 +27431,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 8 -1 2
-length is: 9.01085674613336
+length is: 9.016973687733385
 turning on: 3
 total heading change: 1.4323733934553478
 prim ID is: 681
@@ -27525,7 +27525,7 @@ trajectory is:
 -1.2127078831987759 7.774664166562498
 -1.1418849941419582 7.847015698211892
 -1.0706528099865313 7.918964483202104
--0.9992116905872284 7.990705909399814
+-1 8
 ---
 collision is:
 0 0
@@ -27545,7 +27545,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -1 -8 6
-length is: 9.01085674613336
+length is: 9.016973687733383
 turning on: 3
 total heading change: 1.4323733934553478
 prim ID is: 682
@@ -27639,7 +27639,7 @@ trajectory is:
 -7.774664166562498 -1.2127078831987759
 -7.847015698211892 -1.1418849941419582
 -7.918964483202105 -1.0706528099865305
--7.990705909399812 -0.9992116905872286
+-8 -1
 ---
 collision is:
 0 0
@@ -27659,7 +27659,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -8 1 10
-length is: 9.01085674613336
+length is: 9.016973687733383
 turning on: 3
 total heading change: 1.4323733934553478
 prim ID is: 683
@@ -27753,7 +27753,7 @@ trajectory is:
 1.2127078831987752 -7.774664166562498
 1.1418849941419587 -7.847015698211891
 1.070652809986531 -7.918964483202105
-0.999211690587228 -7.990705909399814
+1 -8
 ---
 collision is:
 0 0
@@ -27773,7 +27773,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 1 -8 10
-length is: 9.01085674613336
+length is: 9.016973687733385
 turning on: 3
 total heading change: 1.4323733934553478
 prim ID is: 684
@@ -27867,7 +27867,7 @@ trajectory is:
 -7.774664166562498 1.2127078831987774
 -7.847015698211891 1.1418849941419607
 -7.918964483202104 1.0706528099865324
--7.990705909399813 0.9992116905872291
+-8 1
 ---
 collision is:
 0 0
@@ -27887,7 +27887,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -8 -1 14
-length is: 9.01085674613336
+length is: 9.016973687733387
 turning on: 3
 total heading change: 1.4323733934553478
 prim ID is: 685
@@ -27981,7 +27981,7 @@ trajectory is:
 -1.2127078831987779 -7.774664166562498
 -1.1418849941419615 -7.84701569821189
 -1.070652809986534 -7.918964483202104
--0.9992116905872286 -7.990705909399812
+-1 -8
 ---
 collision is:
 0 0
@@ -28001,7 +28001,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -1 8 2
-length is: 9.01085674613336
+length is: 9.016973687733387
 turning on: 3
 total heading change: 1.4323733934553478
 prim ID is: 686
@@ -28095,7 +28095,7 @@ trajectory is:
 7.774664166562498 -1.212707883198778
 7.847015698211891 -1.141884994141963
 7.918964483202104 -1.0706528099865333
-7.990705909399812 -0.9992116905872306
+8 -1
 ---
 collision is:
 0 0
@@ -28115,7 +28115,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 8 1 6
-length is: 9.01085674613336
+length is: 9.016973687733387
 turning on: 3
 total heading change: 1.4323733934553478
 prim ID is: 687
@@ -28209,7 +28209,7 @@ trajectory is:
 1.2127078831987799 7.774664166562496
 1.1418849941419613 7.847015698211889
 1.0706528099865353 7.918964483202104
-0.9992116905872315 7.990705909399812
+1 8
 ---
 collision is:
 0 0
@@ -28229,7 +28229,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 2 6 0
-length is: 6.408881575264202
+length is: 6.417947079721413
 turning on: 1
 total heading change: 0.50612630388267
 prim ID is: 688
@@ -28297,7 +28297,7 @@ trajectory is:
 5.685764467981866 1.9960740676398316
 5.787490242348878 1.9967746997792806
 5.889217995328502 1.997090500836397
-5.990946202986538 1.997207081265099
+6 2
 ---
 collision is:
 0 0
@@ -28314,7 +28314,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 6 -2 4
-length is: 6.408881575264202
+length is: 6.417947079721413
 turning on: 1
 total heading change: 0.50612630388267
 prim ID is: 689
@@ -28382,7 +28382,7 @@ trajectory is:
 -1.996074067639831 5.685764467981866
 -1.9967746997792801 5.787490242348878
 -1.9970905008363975 5.889217995328501
--1.997207081265099 5.990946202986538
+-2 6
 ---
 collision is:
 0 0
@@ -28399,7 +28399,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -2 -6 8
-length is: 6.408881575264202
+length is: 6.417947079721413
 turning on: 1
 total heading change: 0.50612630388267
 prim ID is: 690
@@ -28467,7 +28467,7 @@ trajectory is:
 -5.685764467981866 -1.9960740676398308
 -5.787490242348878 -1.9967746997792801
 -5.889217995328501 -1.9970905008363975
--5.990946202986538 -1.9972070812650988
+-6 -2
 ---
 collision is:
 0 0
@@ -28484,7 +28484,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -6 2 12
-length is: 6.408881575264202
+length is: 6.417947079721413
 turning on: 1
 total heading change: 0.50612630388267
 prim ID is: 691
@@ -28552,7 +28552,7 @@ trajectory is:
 1.996074067639831 -5.6857644679818655
 1.99677469977928 -5.787490242348879
 1.9970905008363968 -5.889217995328502
-1.9972070812650988 -5.990946202986538
+2 -6
 ---
 collision is:
 0 0
@@ -28569,7 +28569,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 2 -6 8
-length is: 6.408881575264202
+length is: 6.417947079721414
 turning on: 1
 total heading change: 0.50612630388267
 prim ID is: 692
@@ -28637,7 +28637,7 @@ trajectory is:
 -5.685764467981866 1.996074067639832
 -5.787490242348878 1.9967746997792817
 -5.889217995328501 1.9970905008363986
--5.990946202986537 1.9972070812651002
+-6 2
 ---
 collision is:
 0 0
@@ -28654,7 +28654,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -6 -2 12
-length is: 6.408881575264202
+length is: 6.417947079721414
 turning on: 1
 total heading change: 0.50612630388267
 prim ID is: 693
@@ -28722,7 +28722,7 @@ trajectory is:
 -1.9960740676398332 -5.6857644679818655
 -1.9967746997792817 -5.787490242348878
 -1.997090500836398 -5.889217995328501
--1.9972070812651008 -5.990946202986535
+-2 -6
 ---
 collision is:
 0 0
@@ -28739,7 +28739,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -2 6 0
-length is: 6.408881575264202
+length is: 6.417947079721414
 turning on: 1
 total heading change: 0.50612630388267
 prim ID is: 694
@@ -28807,7 +28807,7 @@ trajectory is:
 5.6857644679818655 -1.996074067639834
 5.787490242348878 -1.996774699779282
 5.889217995328501 -1.9970905008363986
-5.990946202986535 -1.9972070812651013
+6 -2
 ---
 collision is:
 0 0
@@ -28824,7 +28824,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 6 2 4
-length is: 6.408881575264202
+length is: 6.417947079721414
 turning on: 1
 total heading change: 0.50612630388267
 prim ID is: 695
@@ -28892,7 +28892,7 @@ trajectory is:
 1.9960740676398345 5.6857644679818655
 1.9967746997792823 5.787490242348878
 1.9970905008363986 5.8892179953285
-1.9972070812651008 5.990946202986536
+2 6
 ---
 collision is:
 0 0
@@ -28909,7 +28909,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 0 8 15
-length is: 8.423258228860307
+length is: 8.432050717988167
 turning on: 2
 total heading change: 0.926066953842497
 prim ID is: 696
@@ -28997,7 +28997,7 @@ trajectory is:
 7.717801757357577 0.13600232225856076
 7.808740738357694 0.09095444104094805
 7.899609163993947 0.04576438529877539
-7.990441832399162 0.0005024882292739612
+8 0
 ---
 collision is:
 0 0
@@ -29016,7 +29016,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 8 0 3
-length is: 8.423258228860307
+length is: 8.432050717988167
 turning on: 2
 total heading change: 0.926066953842497
 prim ID is: 697
@@ -29104,7 +29104,7 @@ trajectory is:
 -0.13600232225856043 7.717801757357577
 -0.09095444104094791 7.8087407383576934
 -0.045764385298775793 7.899609163993947
--0.0005024882292739734 7.99044183239916
+0 8
 ---
 collision is:
 0 0
@@ -29123,7 +29123,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): 0 -8 7
-length is: 8.423258228860307
+length is: 8.432050717988167
 turning on: 2
 total heading change: 0.926066953842497
 prim ID is: 698
@@ -29211,7 +29211,7 @@ trajectory is:
 -7.717801757357578 -0.13600232225855993
 -7.808740738357694 -0.09095444104094712
 -7.899609163993947 -0.04576438529877476
--7.990441832399162 -0.0005024882292732745
+-8 0
 ---
 collision is:
 0 0
@@ -29230,7 +29230,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -8 0 11
-length is: 8.423258228860307
+length is: 8.432050717988167
 turning on: 2
 total heading change: 0.926066953842497
 prim ID is: 699
@@ -29318,7 +29318,7 @@ trajectory is:
 0.1360023222585604 -7.717801757357577
 0.09095444104094726 -7.808740738357694
 0.045764385298774926 -7.899609163993947
-0.0005024882292738305 -7.990441832399162
+0 -8
 ---
 collision is:
 0 0
@@ -29337,7 +29337,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 0 -8 9
-length is: 8.423258228860307
+length is: 8.432050717988169
 turning on: 2
 total heading change: 0.926066953842497
 prim ID is: 700
@@ -29425,7 +29425,7 @@ trajectory is:
 -7.717801757357578 0.13600232225856165
 -7.808740738357694 0.0909544410409487
 -7.899609163993947 0.04576438529877655
--7.990441832399162 0.0005024882292751204
+-8 0
 ---
 collision is:
 0 0
@@ -29444,7 +29444,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -8 0 13
-length is: 8.423258228860307
+length is: 8.432050717988169
 turning on: 2
 total heading change: 0.926066953842497
 prim ID is: 701
@@ -29532,7 +29532,7 @@ trajectory is:
 -0.13600232225856324 -7.717801757357577
 -0.09095444104094982 -7.808740738357694
 -0.04576438529877747 -7.899609163993945
--0.0005024882292766462 -7.990441832399162
+0 -8
 ---
 collision is:
 0 0
@@ -29551,7 +29551,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): 0 8 1
-length is: 8.423258228860307
+length is: 8.432050717988169
 turning on: 2
 total heading change: 0.926066953842497
 prim ID is: 702
@@ -29639,7 +29639,7 @@ trajectory is:
 7.717801757357579 -0.1360023222585638
 7.808740738357694 -0.0909544410409503
 7.899609163993947 -0.04576438529877797
-7.990441832399162 -0.0005024882292774606
+8 0
 ---
 collision is:
 0 0
@@ -29658,7 +29658,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 8 0 5
-length is: 8.423258228860307
+length is: 8.432050717988169
 turning on: 2
 total heading change: 0.926066953842497
 prim ID is: 703
@@ -29746,7 +29746,7 @@ trajectory is:
 0.1360023222585635 7.717801757357579
 0.09095444104094884 7.808740738357694
 0.04576438529877783 7.899609163993947
-0.0005024882292763594 7.990441832399161
+0 8
 ---
 collision is:
 0 0
@@ -29765,7 +29765,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 2 2 3
-length is: 2.8910069079724288
+length is: 2.8998912595420796
 turning on: 2
 total heading change: 0.6404667003326165
 prim ID is: 704
@@ -29797,7 +29797,7 @@ trajectory is:
 1.8480206710444993 1.7068713666729383
 1.8976646094322596 1.8017410577905129
 1.9463957234497586 1.8970832763760028
-1.9946523801432607 1.9926667511987026
+2 2
 ---
 collision is:
 0 0
@@ -29810,7 +29810,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 2 -2 7
-length is: 2.8910069079724288
+length is: 2.8998912595420796
 turning on: 2
 total heading change: 0.6404667003326165
 prim ID is: 705
@@ -29842,7 +29842,7 @@ trajectory is:
 -1.7068713666729383 1.8480206710444995
 -1.8017410577905126 1.8976646094322598
 -1.8970832763760033 1.9463957234497589
--1.992666751198703 1.9946523801432607
+-2 2
 ---
 collision is:
 0 0
@@ -29855,7 +29855,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -2 -2 11
-length is: 2.8910069079724288
+length is: 2.8998912595420796
 turning on: 2
 total heading change: 0.6404667003326165
 prim ID is: 706
@@ -29887,7 +29887,7 @@ trajectory is:
 -1.8480206710444997 -1.706871366672938
 -1.8976646094322596 -1.8017410577905126
 -1.9463957234497589 -1.8970832763760028
--1.9946523801432607 -1.9926667511987026
+-2 -2
 ---
 collision is:
 0 0
@@ -29900,7 +29900,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -2 2 15
-length is: 2.8910069079724288
+length is: 2.8998912595420796
 turning on: 2
 total heading change: 0.6404667003326165
 prim ID is: 707
@@ -29932,7 +29932,7 @@ trajectory is:
 1.7068713666729383 -1.8480206710444997
 1.8017410577905126 -1.8976646094322602
 1.8970832763760026 -1.9463957234497589
-1.992666751198703 -1.9946523801432607
+2 -2
 ---
 collision is:
 0 0
@@ -29945,7 +29945,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 2 -2 5
-length is: 2.8910069079724288
+length is: 2.8998912595420796
 turning on: 2
 total heading change: 0.6404667003326165
 prim ID is: 708
@@ -29977,7 +29977,7 @@ trajectory is:
 -1.8480206710444989 1.706871366672939
 -1.8976646094322596 1.801741057790513
 -1.9463957234497586 1.8970832763760033
--1.9946523801432603 1.992666751198703
+-2 2
 ---
 collision is:
 0 0
@@ -29990,7 +29990,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -2 -2 9
-length is: 2.8910069079724288
+length is: 2.8998912595420796
 turning on: 2
 total heading change: 0.6404667003326165
 prim ID is: 709
@@ -30022,7 +30022,7 @@ trajectory is:
 -1.706871366672939 -1.8480206710444989
 -1.801741057790513 -1.8976646094322593
 -1.8970832763760033 -1.9463957234497586
--1.992666751198703 -1.9946523801432599
+-2 -2
 ---
 collision is:
 0 0
@@ -30035,7 +30035,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -2 2 13
-length is: 2.8910069079724288
+length is: 2.899891259542079
 turning on: 2
 total heading change: 0.6404667003326165
 prim ID is: 710
@@ -30067,7 +30067,7 @@ trajectory is:
 1.8480206710444986 -1.7068713666729385
 1.8976646094322593 -1.801741057790513
 1.9463957234497582 -1.8970832763760035
-1.9946523801432596 -1.9926667511987037
+2 -2
 ---
 collision is:
 0 0
@@ -30080,7 +30080,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 2 2 1
-length is: 2.8910069079724288
+length is: 2.899891259542079
 turning on: 2
 total heading change: 0.6404667003326165
 prim ID is: 711
@@ -30112,7 +30112,7 @@ trajectory is:
 1.706871366672939 1.8480206710444986
 1.8017410577905135 1.897664609432259
 1.8970832763760035 1.946395723449758
-1.9926667511987037 1.9946523801432596
+2 2
 ---
 collision is:
 0 0
@@ -30125,7 +30125,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 3 2 4
-length is: 3.8790821418577286
+length is: 3.8870811512860186
 turning on: 3
 total heading change: 1.1036532547345406
 prim ID is: 712
@@ -30167,7 +30167,7 @@ trajectory is:
 1.9924691309389215 2.677414077620729
 1.994769147258673 2.782228034721823
 1.995866606295146 2.8870620079418323
-1.9963399009016949 2.991900954377401
+2 3
 ---
 collision is:
 0 0
@@ -30181,7 +30181,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 2 -3 8
-length is: 3.8790821418577286
+length is: 3.8870811512860186
 turning on: 3
 total heading change: 1.1036532547345406
 prim ID is: 713
@@ -30223,7 +30223,7 @@ trajectory is:
 -2.677414077620729 1.9924691309389215
 -2.782228034721823 1.9947691472586735
 -2.8870620079418328 1.995866606295146
--2.991900954377401 1.9963399009016949
+-3 2
 ---
 collision is:
 0 0
@@ -30237,7 +30237,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -3 -2 12
-length is: 3.8790821418577286
+length is: 3.887081151286019
 turning on: 3
 total heading change: 1.1036532547345406
 prim ID is: 714
@@ -30279,7 +30279,7 @@ trajectory is:
 -1.9924691309389218 -2.677414077620729
 -1.9947691472586735 -2.782228034721823
 -1.995866606295146 -2.8870620079418328
--1.9963399009016962 -2.9919009543774004
+-2 -3
 ---
 collision is:
 0 0
@@ -30293,7 +30293,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -2 3 0
-length is: 3.8790821418577286
+length is: 3.887081151286019
 turning on: 3
 total heading change: 1.1036532547345406
 prim ID is: 715
@@ -30335,7 +30335,7 @@ trajectory is:
 2.6774140776207287 -1.9924691309389218
 2.782228034721823 -1.994769147258674
 2.8870620079418323 -1.995866606295147
-2.9919009543774004 -1.9963399009016962
+3 -2
 ---
 collision is:
 0 0
@@ -30349,7 +30349,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 3 -2 4
-length is: 3.8790821418577286
+length is: 3.8870811512860186
 turning on: 3
 total heading change: 1.1036532547345406
 prim ID is: 716
@@ -30391,7 +30391,7 @@ trajectory is:
 -1.992469130938921 2.677414077620729
 -1.9947691472586728 2.782228034721823
 -1.995866606295146 2.8870620079418328
--1.9963399009016944 2.9919009543774018
+-2 3
 ---
 collision is:
 0 0
@@ -30405,7 +30405,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -2 -3 8
-length is: 3.8790821418577286
+length is: 3.887081151286018
 turning on: 3
 total heading change: 1.1036532547345406
 prim ID is: 717
@@ -30447,7 +30447,7 @@ trajectory is:
 -2.677414077620729 -1.992469130938921
 -2.782228034721823 -1.994769147258673
 -2.8870620079418323 -1.995866606295146
--2.9919009543774018 -1.996339900901694
+-3 -2
 ---
 collision is:
 0 0
@@ -30461,7 +30461,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -3 2 12
-length is: 3.8790821418577286
+length is: 3.887081151286018
 turning on: 3
 total heading change: 1.1036532547345406
 prim ID is: 718
@@ -30503,7 +30503,7 @@ trajectory is:
 1.992469130938921 -2.677414077620729
 1.9947691472586728 -2.7822280347218245
 1.9958666062951456 -2.887062007941833
-1.9963399009016949 -2.9919009543774018
+2 -3
 ---
 collision is:
 0 0
@@ -30517,7 +30517,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 2 3 0
-length is: 3.8790821418577286
+length is: 3.887081151286018
 turning on: 3
 total heading change: 1.1036532547345406
 prim ID is: 719
@@ -30559,7 +30559,7 @@ trajectory is:
 2.6774140776207296 1.9924691309389206
 2.7822280347218245 1.9947691472586728
 2.887062007941833 1.9958666062951456
-2.9919009543774013 1.9963399009016949
+3 2
 ---
 collision is:
 0 0
@@ -30573,7 +30573,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 0 3 15
-length is: 3.152491471970092
+length is: 3.160850355177099
 turning on: 2
 total heading change: 0.9235453917006884
 prim ID is: 720
@@ -30608,7 +30608,7 @@ trajectory is:
 2.7076859112183667 0.13916355629169552
 2.8026812848589198 0.09423976479675666
 2.897162403383596 0.048243068657995505
-2.991373452058853 0.0016950630693706352
+3 0
 ---
 collision is:
 0 0
@@ -30620,7 +30620,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 3 0 3
-length is: 3.152491471970092
+length is: 3.160850355177099
 turning on: 2
 total heading change: 0.9235453917006884
 prim ID is: 721
@@ -30655,7 +30655,7 @@ trajectory is:
 -0.13916355629169558 2.7076859112183667
 -0.09423976479675676 2.8026812848589193
 -0.04824306865799544 2.8971624033835957
--0.0016950630693705932 2.991373452058853
+0 3
 ---
 collision is:
 0 0
@@ -30667,7 +30667,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): 0 -3 7
-length is: 3.152491471970092
+length is: 3.160850355177099
 turning on: 2
 total heading change: 0.9235453917006884
 prim ID is: 722
@@ -30702,7 +30702,7 @@ trajectory is:
 -2.7076859112183667 -0.1391635562916951
 -2.8026812848589193 -0.09423976479675672
 -2.8971624033835957 -0.048243068657995165
--2.991373452058853 -0.0016950630693702848
+-3 0
 ---
 collision is:
 0 0
@@ -30714,7 +30714,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -3 0 11
-length is: 3.152491471970092
+length is: 3.1608503551770983
 turning on: 2
 total heading change: 0.9235453917006884
 prim ID is: 723
@@ -30749,7 +30749,7 @@ trajectory is:
 0.13916355629169502 -2.7076859112183667
 0.09423976479675658 -2.8026812848589198
 0.04824306865799466 -2.8971624033835957
-0.0016950630693702323 -2.991373452058853
+0 -3
 ---
 collision is:
 0 0
@@ -30761,7 +30761,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 0 -3 9
-length is: 3.152491471970092
+length is: 3.160850355177099
 turning on: 2
 total heading change: 0.9235453917006884
 prim ID is: 724
@@ -30796,7 +30796,7 @@ trajectory is:
 -2.7076859112183667 0.13916355629169586
 -2.8026812848589193 0.09423976479675744
 -2.897162403383596 0.04824306865799576
--2.991373452058853 0.0016950630693710618
+-3 0
 ---
 collision is:
 0 0
@@ -30808,7 +30808,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -3 0 13
-length is: 3.152491471970092
+length is: 3.1608503551770992
 turning on: 2
 total heading change: 0.9235453917006884
 prim ID is: 725
@@ -30843,7 +30843,7 @@ trajectory is:
 -0.13916355629169605 -2.7076859112183667
 -0.09423976479675755 -2.8026812848589193
 -0.04824306865799574 -2.8971624033835957
--0.0016950630693713146 -2.991373452058853
+0 -3
 ---
 collision is:
 0 0
@@ -30855,7 +30855,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): 0 3 1
-length is: 3.152491471970092
+length is: 3.1608503551770992
 turning on: 2
 total heading change: 0.9235453917006884
 prim ID is: 726
@@ -30890,7 +30890,7 @@ trajectory is:
 2.7076859112183667 -0.1391635562916962
 2.8026812848589193 -0.09423976479675776
 2.8971624033835957 -0.048243068657995894
-2.991373452058853 -0.0016950630693713352
+3 0
 ---
 collision is:
 0 0
@@ -30902,7 +30902,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 3 0 5
-length is: 3.152491471970092
+length is: 3.1608503551770992
 turning on: 2
 total heading change: 0.9235453917006884
 prim ID is: 727
@@ -30937,7 +30937,7 @@ trajectory is:
 0.13916355629169613 2.7076859112183667
 0.09423976479675723 2.8026812848589193
 0.04824306865799652 2.8971624033835957
-0.0016950630693712498 2.991373452058853
+0 3
 ---
 collision is:
 0 0
@@ -30949,7 +30949,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 0 4 14
-length is: 4.4170050115896995
+length is: 4.423975358372531
 turning on: 3
 total heading change: 1.249889819722545
 prim ID is: 728
@@ -30997,7 +30997,7 @@ trajectory is:
 3.7698481644974215 0.21552596655365866
 3.84459934417818 0.1450736407116095
 3.9182016855960513 0.07342051102318146
-3.991194530554548 0.0011457556799335442
+4 0
 ---
 collision is:
 0 0
@@ -31012,7 +31012,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 4 0 2
-length is: 4.4170050115896995
+length is: 4.423975358372531
 turning on: 3
 total heading change: 1.249889819722545
 prim ID is: 729
@@ -31060,7 +31060,7 @@ trajectory is:
 -0.21552596655365847 3.7698481644974215
 -0.14507364071160944 3.84459934417818
 -0.07342051102318144 3.9182016855960513
--0.0011457556799337205 3.991194530554548
+0 4
 ---
 collision is:
 0 0
@@ -31075,7 +31075,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): 0 -4 6
-length is: 4.4170050115896995
+length is: 4.42397535837253
 turning on: 3
 total heading change: 1.249889819722545
 prim ID is: 730
@@ -31123,7 +31123,7 @@ trajectory is:
 -3.7698481644974215 -0.215525966553658
 -3.84459934417818 -0.14507364071160928
 -3.9182016855960513 -0.07342051102318113
--3.991194530554548 -0.0011457556799333297
+-4 0
 ---
 collision is:
 0 0
@@ -31138,7 +31138,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -4 0 10
-length is: 4.4170050115896995
+length is: 4.42397535837253
 turning on: 3
 total heading change: 1.249889819722545
 prim ID is: 731
@@ -31186,7 +31186,7 @@ trajectory is:
 0.21552596655365783 -3.7698481644974215
 0.14507364071160886 -3.84459934417818
 0.07342051102318142 -3.918201685596051
-0.0011457556799331764 -3.9911945305545484
+0 -4
 ---
 collision is:
 0 0
@@ -31201,7 +31201,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 0 -4 10
-length is: 4.4170050115896995
+length is: 4.423975358372531
 turning on: 3
 total heading change: 1.249889819722545
 prim ID is: 732
@@ -31249,7 +31249,7 @@ trajectory is:
 -3.7698481644974215 0.21552596655365888
 -3.84459934417818 0.14507364071161036
 -3.918201685596051 0.07342051102318213
--3.991194530554548 0.0011457556799342567
+-4 0
 ---
 collision is:
 0 0
@@ -31264,7 +31264,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -4 0 14
-length is: 4.4170050115896995
+length is: 4.423975358372531
 turning on: 3
 total heading change: 1.249889819722545
 prim ID is: 733
@@ -31312,7 +31312,7 @@ trajectory is:
 -0.2155259665536592 -3.769848164497421
 -0.14507364071161025 -3.84459934417818
 -0.07342051102318267 -3.918201685596051
--0.0011457556799344024 -3.9911945305545484
+0 -4
 ---
 collision is:
 0 0
@@ -31327,7 +31327,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): 0 4 2
-length is: 4.4170050115896995
+length is: 4.423975358372531
 turning on: 3
 total heading change: 1.249889819722545
 prim ID is: 734
@@ -31375,7 +31375,7 @@ trajectory is:
 3.769848164497421 -0.2155259665536593
 3.8445993441781794 -0.14507364071161025
 3.918201685596051 -0.07342051102318353
-3.991194530554548 -0.0011457556799347854
+4 0
 ---
 collision is:
 0 0
@@ -31390,7 +31390,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 4 0 6
-length is: 4.4170050115896995
+length is: 4.423975358372532
 turning on: 3
 total heading change: 1.249889819722545
 prim ID is: 735
@@ -31438,7 +31438,7 @@ trajectory is:
 0.21552596655365958 3.769848164497421
 0.1450736407116113 3.8445993441781803
 0.07342051102318271 3.9182016855960504
-0.0011457556799347164 3.991194530554548
+0 4
 ---
 collision is:
 0 0
@@ -31453,7 +31453,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 5 5 2
-length is: 7.145320265078559
+length is: 7.154883568221573
 turning on: 1
 total heading change: 0.6499816400585078
 prim ID is: 736
@@ -31528,7 +31528,7 @@ trajectory is:
 4.77733763746615 4.776019772041092
 4.84922222526961 4.848491188721125
 4.921311269574275 4.920759273544214
-4.9935073565836054 4.992920447536487
+5 5
 ---
 collision is:
 0 0
@@ -31547,7 +31547,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 5 -5 6
-length is: 7.145320265078559
+length is: 7.154883568221573
 turning on: 1
 total heading change: 0.6499816400585078
 prim ID is: 737
@@ -31622,7 +31622,7 @@ trajectory is:
 -4.776019772041092 4.777337637466151
 -4.848491188721125 4.849222225269611
 -4.920759273544214 4.921311269574275
--4.992920447536488 4.9935073565836054
+-5 5
 ---
 collision is:
 0 0
@@ -31641,7 +31641,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -5 -5 10
-length is: 7.145320265078559
+length is: 7.154883568221573
 turning on: 1
 total heading change: 0.6499816400585078
 prim ID is: 738
@@ -31716,7 +31716,7 @@ trajectory is:
 -4.777337637466151 -4.776019772041092
 -4.849222225269611 -4.848491188721125
 -4.921311269574276 -4.920759273544213
--4.9935073565836054 -4.992920447536487
+-5 -5
 ---
 collision is:
 0 0
@@ -31735,7 +31735,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -5 5 14
-length is: 7.145320265078559
+length is: 7.154883568221573
 turning on: 1
 total heading change: 0.6499816400585078
 prim ID is: 739
@@ -31810,7 +31810,7 @@ trajectory is:
 4.776019772041092 -4.77733763746615
 4.848491188721123 -4.849222225269612
 4.9207592735442125 -4.921311269574276
-4.992920447536486 -4.993507356583607
+5 -5
 ---
 collision is:
 0 0
@@ -31829,7 +31829,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 5 -5 6
-length is: 7.145320265078559
+length is: 7.154883568221573
 turning on: 1
 total heading change: 0.6499816400585078
 prim ID is: 740
@@ -31904,7 +31904,7 @@ trajectory is:
 -4.77733763746615 4.776019772041093
 -4.849222225269611 4.848491188721126
 -4.921311269574274 4.920759273544214
--4.9935073565836054 4.992920447536489
+-5 5
 ---
 collision is:
 0 0
@@ -31923,7 +31923,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -5 -5 10
-length is: 7.145320265078559
+length is: 7.154883568221573
 turning on: 1
 total heading change: 0.6499816400585078
 prim ID is: 741
@@ -31998,7 +31998,7 @@ trajectory is:
 -4.776019772041093 -4.77733763746615
 -4.848491188721126 -4.849222225269609
 -4.920759273544216 -4.921311269574273
--4.992920447536489 -4.993507356583605
+-5 -5
 ---
 collision is:
 0 0
@@ -32017,7 +32017,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -5 5 14
-length is: 7.145320265078559
+length is: 7.154883568221573
 turning on: 1
 total heading change: 0.6499816400585078
 prim ID is: 742
@@ -32092,7 +32092,7 @@ trajectory is:
 4.7773376374661485 -4.776019772041094
 4.849222225269608 -4.848491188721127
 4.921311269574272 -4.920759273544216
-4.993507356583605 -4.992920447536488
+5 -5
 ---
 collision is:
 0 0
@@ -32111,7 +32111,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 5 5 2
-length is: 7.145320265078559
+length is: 7.154883568221573
 turning on: 1
 total heading change: 0.6499816400585078
 prim ID is: 743
@@ -32186,7 +32186,7 @@ trajectory is:
 4.776019772041093 4.777337637466148
 4.848491188721127 4.849222225269608
 4.920759273544217 4.9213112695742725
-4.992920447536489 4.993507356583603
+5 5
 ---
 collision is:
 0 0
@@ -32205,7 +32205,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 1 7 0
-length is: 7.16657427696771
+length is: 7.176116628213135
 turning on: 1
 total heading change: 0.5075315502032265
 prim ID is: 744
@@ -32280,7 +32280,7 @@ trajectory is:
 6.683299286846273 0.9990518665378723
 6.785678884845452 0.9989742022311766
 6.888058514139121 0.998989073415054
-6.990438125957982 0.9990537306259494
+7 1
 ---
 collision is:
 0 0
@@ -32297,7 +32297,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 7 -1 4
-length is: 7.16657427696771
+length is: 7.176116628213135
 turning on: 1
 total heading change: 0.5075315502032265
 prim ID is: 745
@@ -32372,7 +32372,7 @@ trajectory is:
 -0.9990518665378718 6.683299286846275
 -0.9989742022311765 6.785678884845452
 -0.998989073415054 6.888058514139121
--0.9990537306259492 6.990438125957982
+-1 7
 ---
 collision is:
 0 0
@@ -32389,7 +32389,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -1 -7 8
-length is: 7.16657427696771
+length is: 7.176116628213135
 turning on: 1
 total heading change: 0.5075315502032265
 prim ID is: 746
@@ -32464,7 +32464,7 @@ trajectory is:
 -6.683299286846275 -0.9990518665378716
 -6.785678884845452 -0.9989742022311765
 -6.888058514139121 -0.9989890734150533
--6.990438125957983 -0.9990537306259486
+-7 -1
 ---
 collision is:
 0 0
@@ -32481,7 +32481,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -7 1 12
-length is: 7.16657427696771
+length is: 7.176116628213135
 turning on: 1
 total heading change: 0.5075315502032265
 prim ID is: 747
@@ -32556,7 +32556,7 @@ trajectory is:
 0.9990518665378713 -6.683299286846273
 0.9989742022311758 -6.785678884845452
 0.998989073415054 -6.888058514139121
-0.9990537306259476 -6.990438125957983
+1 -7
 ---
 collision is:
 0 0
@@ -32573,7 +32573,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 1 -7 8
-length is: 7.16657427696771
+length is: 7.176116628213135
 turning on: 1
 total heading change: 0.5075315502032265
 prim ID is: 748
@@ -32648,7 +32648,7 @@ trajectory is:
 -6.683299286846275 0.9990518665378734
 -6.785678884845452 0.9989742022311778
 -6.888058514139121 0.9989890734150548
--6.990438125957982 0.9990537306259504
+-7 1
 ---
 collision is:
 0 0
@@ -32665,7 +32665,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -7 -1 12
-length is: 7.16657427696771
+length is: 7.176116628213135
 turning on: 1
 total heading change: 0.5075315502032265
 prim ID is: 749
@@ -32740,7 +32740,7 @@ trajectory is:
 -0.9990518665378731 -6.683299286846273
 -0.9989742022311788 -6.785678884845452
 -0.9989890734150562 -6.88805851413912
--0.9990537306259504 -6.990438125957983
+-1 -7
 ---
 collision is:
 0 0
@@ -32757,7 +32757,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -1 7 0
-length is: 7.16657427696771
+length is: 7.176116628213135
 turning on: 1
 total heading change: 0.5075315502032265
 prim ID is: 750
@@ -32832,7 +32832,7 @@ trajectory is:
 6.683299286846273 -0.9990518665378726
 6.785678884845452 -0.9989742022311788
 6.88805851413912 -0.9989890734150566
-6.990438125957983 -0.9990537306259518
+7 -1
 ---
 collision is:
 0 0
@@ -32849,7 +32849,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 7 1 4
-length is: 7.16657427696771
+length is: 7.176116628213135
 turning on: 1
 total heading change: 0.5075315502032265
 prim ID is: 751
@@ -32924,7 +32924,7 @@ trajectory is:
 0.9990518665378739 6.683299286846273
 0.9989742022311782 6.785678884845452
 0.9989890734150558 6.88805851413912
-0.9990537306259524 6.990438125957983
+1 7
 ---
 collision is:
 0 0
@@ -32941,7 +32941,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 4 4 3
-length is: 5.791503780349734
+length is: 5.800644646728346
 turning on: 2
 total heading change: 0.6422260632330867
 prim ID is: 752
@@ -33002,7 +33002,7 @@ trajectory is:
 3.8540999699254637 3.7158434794679827
 3.9008142217303123 3.80811160829078
 3.9473117219591285 3.9004891820024294
-3.9936989358619885 3.9929221984671406
+4 4
 ---
 collision is:
 0 0
@@ -33019,7 +33019,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 4 -4 7
-length is: 5.791503780349734
+length is: 5.800644646728346
 turning on: 2
 total heading change: 0.6422260632330867
 prim ID is: 753
@@ -33080,7 +33080,7 @@ trajectory is:
 -3.7158434794679827 3.8540999699254637
 -3.8081116082907807 3.9008142217303123
 -3.9004891820024308 3.9473117219591285
--3.9929221984671406 3.9936989358619885
+-4 4
 ---
 collision is:
 0 0
@@ -33097,7 +33097,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): -4 -4 11
-length is: 5.791503780349734
+length is: 5.800644646728346
 turning on: 2
 total heading change: 0.6422260632330867
 prim ID is: 754
@@ -33158,7 +33158,7 @@ trajectory is:
 -3.854099969925464 -3.7158434794679827
 -3.9008142217303132 -3.8081116082907807
 -3.9473117219591294 -3.9004891820024294
--3.993698935861989 -3.9929221984671406
+-4 -4
 ---
 collision is:
 0 0
@@ -33175,7 +33175,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -4 4 15
-length is: 5.791503780349734
+length is: 5.800644646728346
 turning on: 2
 total heading change: 0.6422260632330867
 prim ID is: 755
@@ -33236,7 +33236,7 @@ trajectory is:
 3.7158434794679827 -3.854099969925465
 3.8081116082907793 -3.9008142217303137
 3.900489182002429 -3.9473117219591294
-3.9929221984671392 -3.993698935861989
+4 -4
 ---
 collision is:
 0 0
@@ -33253,7 +33253,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 4 -4 5
-length is: 5.791503780349734
+length is: 5.800644646728345
 turning on: 2
 total heading change: 0.6422260632330867
 prim ID is: 756
@@ -33314,7 +33314,7 @@ trajectory is:
 -3.8540999699254637 3.715843479467983
 -3.900814221730312 3.808111608290782
 -3.947311721959128 3.9004891820024308
--3.993698935861987 3.9929221984671406
+-4 4
 ---
 collision is:
 0 0
@@ -33331,7 +33331,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -4 -4 9
-length is: 5.791503780349734
+length is: 5.800644646728345
 turning on: 2
 total heading change: 0.6422260632330867
 prim ID is: 757
@@ -33392,7 +33392,7 @@ trajectory is:
 -3.7158434794679835 -3.8540999699254623
 -3.8081116082907807 -3.9008142217303132
 -3.9004891820024308 -3.947311721959128
--3.9929221984671415 -3.993698935861987
+-4 -4
 ---
 collision is:
 0 0
@@ -33409,7 +33409,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): -4 4 13
-length is: 5.791503780349734
+length is: 5.800644646728345
 turning on: 2
 total heading change: 0.6422260632330867
 prim ID is: 758
@@ -33470,7 +33470,7 @@ trajectory is:
 3.8540999699254623 -3.7158434794679835
 3.900814221730311 -3.808111608290781
 3.947311721959128 -3.9004891820024308
-3.993698935861987 -3.992922198467142
+4 -4
 ---
 collision is:
 0 0
@@ -33487,7 +33487,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 4 4 1
-length is: 5.791503780349734
+length is: 5.800644646728345
 turning on: 2
 total heading change: 0.6422260632330867
 prim ID is: 759
@@ -33548,7 +33548,7 @@ trajectory is:
 3.715843479467985 3.8540999699254623
 3.808111608290781 3.900814221730311
 3.9004891820024308 3.947311721959128
-3.992922198467142 3.993698935861987
+4 4
 ---
 collision is:
 0 0
@@ -33565,7 +33565,7 @@ prim end
 ===== prim description: =====
 start heading (number): 1
 goal state (i, j, heading num): 0 5 15
-length is: 5.2604664281948095
+length is: 5.269196989165094
 turning on: 2
 total heading change: 0.9252145423118407
 prim ID is: 760
@@ -33621,7 +33621,7 @@ trajectory is:
 4.713175219820687 0.13785059504830674
 4.805823418596445 0.0925133176762115
 4.898286841546606 0.04680022435359128
-4.9906555915225495 0.0008960530543725905
+5 0
 ---
 collision is:
 0 0
@@ -33637,7 +33637,7 @@ prim end
 ===== prim description: =====
 start heading (number): 5
 goal state (i, j, heading num): 5 0 3
-length is: 5.2604664281948095
+length is: 5.269196989165093
 turning on: 2
 total heading change: 0.9252145423118407
 prim ID is: 761
@@ -33693,7 +33693,7 @@ trajectory is:
 -0.13785059504830666 4.713175219820687
 -0.0925133176762113 4.805823418596446
 -0.04680022435359101 4.898286841546606
--0.0008960530543722652 4.9906555915225495
+0 5
 ---
 collision is:
 0 0
@@ -33709,7 +33709,7 @@ prim end
 ===== prim description: =====
 start heading (number): 9
 goal state (i, j, heading num): 0 -5 7
-length is: 5.2604664281948095
+length is: 5.269196989165093
 turning on: 2
 total heading change: 0.9252145423118407
 prim ID is: 762
@@ -33765,7 +33765,7 @@ trajectory is:
 -4.713175219820686 -0.13785059504830635
 -4.805823418596445 -0.09251331767621133
 -4.898286841546606 -0.04680022435359088
--4.9906555915225495 -0.0008960530543722024
+-5 0
 ---
 collision is:
 0 0
@@ -33781,7 +33781,7 @@ prim end
 ===== prim description: =====
 start heading (number): 13
 goal state (i, j, heading num): -5 0 11
-length is: 5.2604664281948095
+length is: 5.269196989165093
 turning on: 2
 total heading change: 0.9252145423118407
 prim ID is: 763
@@ -33837,7 +33837,7 @@ trajectory is:
 0.1378505950483062 -4.713175219820687
 0.09251331767621 -4.805823418596445
 0.04680022435359067 -4.898286841546606
-0.0008960530543716158 -4.9906555915225495
+0 -5
 ---
 collision is:
 0 0
@@ -33853,7 +33853,7 @@ prim end
 ===== prim description: =====
 start heading (number): 7
 goal state (i, j, heading num): 0 -5 9
-length is: 5.2604664281948095
+length is: 5.269196989165094
 turning on: 2
 total heading change: 0.9252145423118407
 prim ID is: 764
@@ -33909,7 +33909,7 @@ trajectory is:
 -4.713175219820687 0.1378505950483076
 -4.805823418596445 0.0925133176762124
 -4.898286841546606 0.046800224353591754
--4.9906555915225495 0.0008960530543733991
+-5 0
 ---
 collision is:
 0 0
@@ -33925,7 +33925,7 @@ prim end
 ===== prim description: =====
 start heading (number): 11
 goal state (i, j, heading num): -5 0 13
-length is: 5.2604664281948095
+length is: 5.269196989165094
 turning on: 2
 total heading change: 0.9252145423118407
 prim ID is: 765
@@ -33981,7 +33981,7 @@ trajectory is:
 -0.13785059504830782 -4.713175219820687
 -0.09251331767621176 -4.805823418596445
 -0.04680022435359205 -4.898286841546606
--0.0008960530543733196 -4.990655591522549
+0 -5
 ---
 collision is:
 0 0
@@ -33997,7 +33997,7 @@ prim end
 ===== prim description: =====
 start heading (number): 15
 goal state (i, j, heading num): 0 5 1
-length is: 5.2604664281948095
+length is: 5.269196989165094
 turning on: 2
 total heading change: 0.9252145423118407
 prim ID is: 766
@@ -34053,7 +34053,7 @@ trajectory is:
 4.713175219820687 -0.13785059504830816
 4.805823418596445 -0.09251331767621213
 4.898286841546606 -0.04680022435359212
-4.990655591522549 -0.0008960530543738042
+5 0
 ---
 collision is:
 0 0
@@ -34069,7 +34069,7 @@ prim end
 ===== prim description: =====
 start heading (number): 3
 goal state (i, j, heading num): 5 0 5
-length is: 5.2604664281948095
+length is: 5.269196989165094
 turning on: 2
 total heading change: 0.9252145423118407
 prim ID is: 767
@@ -34125,7 +34125,7 @@ trajectory is:
 0.13785059504830802 4.713175219820687
 0.09251331767621263 4.805823418596446
 0.04680022435359342 4.898286841546606
-0.0008960530543743199 4.990655591522549
+0 5
 ---
 collision is:
 0 0

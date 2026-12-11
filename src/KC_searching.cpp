@@ -155,7 +155,8 @@ bool NodeCompare::operator() (ptrSearchNode const (&n1), ptrSearchNode const (&n
     */
     if (n1->f != n2->f) return n1->f > n2->f;
     if (tie_break == OpenTieBreak::FIFO) return n1->open_order > n2->open_order;
-    if (tie_break == OpenTieBreak::Pose) {
+    if (tie_break == OpenTieBreak::LowCost && n1->g != n2->g) return n1->g > n2->g;
+    if (tie_break == OpenTieBreak::Pose || tie_break == OpenTieBreak::LowCost) {
         const auto a = n1->vertex, b = n2->vertex;
         return tie(a->i, a->j, a->theta) > tie(b->i, b->j, b->theta);
     }
@@ -166,7 +167,8 @@ bool NodeCompare::operator() (ptrSearchNode const (&n1), ptrSearchNode const (&n
 // SearchTree (OPEN/CLOSED) Implementation
 // -----------------------------------------------------------------------------
 
-SearchTree::SearchTree(OpenTieBreak tie_break) : open(NodeCompare{tie_break}), tie_break(tie_break) {
+SearchTree::SearchTree(OpenTieBreak tie_break, bool track_closed)
+    : open(NodeCompare{tie_break}), tie_break(tie_break) {
     /*
      Initializes the Search Tree.
      We allocate a bitset large enough to cover the entire state space:
@@ -180,7 +182,7 @@ SearchTree::SearchTree(OpenTieBreak tie_break) : open(NodeCompare{tie_break}), t
     uint64_t total_states = (uint64_t)MAX_MAP_HEIGHT * MAX_MAP_WIDTH * MAX_CONFIGS;
     
     // Allocate bytes (1 byte = 8 bits) + padding
-    fast_closed.assign((total_states / 8) + 1, 0); 
+    if (track_closed) fast_closed.assign((total_states / 8) + 1, 0);
 }
 
 static inline size_t index_in_closed(int i, int j, int layer_index) {
@@ -275,6 +277,7 @@ bool SearchTree::was_expanded(int i, int j, int layer_index) {
      O(1) complexity via bitmask lookup.
     */
     
+    if (fast_closed.empty()) return false;
     // Check bounds before access (debug only)
     #ifdef DEBUG
     rassert(i >= 0 && i < MAX_MAP_HEIGHT &&
@@ -288,7 +291,11 @@ bool SearchTree::was_expanded(int i, int j, int layer_index) {
     return (fast_closed[num / 8] & (1 << (num % 8))) != 0;
 }
 
-ptrSearchNode SearchTree::get_best_node_from_open() {
+void SearchTree::remove_from_open(int i, int j, int heading) {
+    best_open.erase(index_in_closed(i, j, heading));
+}
+
+ptrSearchNode SearchTree::peek_best_node_from_open() {
     /*
      Retrieves the node with the lowest f-value from OPEN.
      Lazy Removal: Nodes that have already been expanded (duplicates) are
@@ -297,16 +304,14 @@ ptrSearchNode SearchTree::get_best_node_from_open() {
 
     while (!open_is_empty()) {
         ptrSearchNode best_node = open.top();
-        open.pop();
-
+        const auto v = best_node->vertex;
         if (tie_break != OpenTieBreak::Legacy) {
-            const auto v = best_node->vertex;
             const auto entry = best_open.find(index_in_closed(v->i, v->j, v->theta));
             if (entry == best_open.end() || !(entry->second == best_node)) {
+                open.pop();
                 HEAP->delete_SearchNode(best_node);
                 continue;
             }
-            best_open.erase(entry);
         }
         
         // Check if this state is already in CLOSED
@@ -314,8 +319,10 @@ ptrSearchNode SearchTree::get_best_node_from_open() {
         // Access union field via config_id (aliases theta)
         int layer_index = best_node->vertex->config_id;
         
-        if (was_expanded(best_node->vertex->i, best_node->vertex->j, layer_index)) {
+        if (was_expanded(v->i, v->j, layer_index)) {
             // Duplicate found -> Discard and recycle
+            open.pop();
+            if (tie_break != OpenTieBreak::Legacy) remove_from_open(v->i, v->j, layer_index);
             HEAP->delete_SearchNode(best_node); 
         } else {
             // Valid unexpanded node -> Return it
@@ -324,6 +331,18 @@ ptrSearchNode SearchTree::get_best_node_from_open() {
     }
     
     return NULL_Node; // OPEN is exhausted
+}
+
+ptrSearchNode SearchTree::get_best_node_from_open() {
+    auto node = peek_best_node_from_open();
+    if (!(node == NULL_Node)) {
+        open.pop();
+        if (tie_break != OpenTieBreak::Legacy) {
+            const auto v = node->vertex;
+            remove_from_open(v->i, v->j, v->theta);
+        }
+    }
+    return node;
 }
 
 SearchTree::~SearchTree() {

@@ -64,7 +64,7 @@ struct Primitive {
     vector<int> swept_cells_i; 
     vector<int> swept_cells_j;
     
-    double length;                 // Arc length of the trajectory.
+    double length = -1.0;          // Length of the sampled trajectory between the lattice endpoints.
     double accumulated_heading_change; // Total change in heading (radians), used for AOL metric.
     
     int id;                        // Unique identifier of the primitive.
@@ -96,7 +96,7 @@ struct ControlSet {
     ControlSet();
     void load_primitives(string file);
     vector<int>& get_prims_by_heading(int heading);
-    float cost(int id);
+    double cost(int id);
 
     struct MeshStep {
         int i, j;
