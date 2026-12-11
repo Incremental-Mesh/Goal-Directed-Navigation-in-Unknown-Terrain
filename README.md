@@ -90,7 +90,7 @@ Open the local URL printed in the terminal. Press Ctrl+C in the terminal to stop
 
 ## Code attribution and license
 
-This project uses code from [PathPlanning/MeshAStar](https://github.com/PathPlanning/MeshAStar), released under the MIT License. Copyright (c) 2026 Marat Agranovskiy (PathPlanning). The full copyright and permission notice is included in [LICENSE.txt](LICENSE.txt).
+This project uses code from [PathPlanning/MeshAStar](https://github.com/PathPlanning/MeshAStar), released under the MIT License. Copyright (c) 2026 Marat Agranovskiy (PathPlanning). See the [MeshAStar MIT license](LICENSES/MeshAStar-MIT.txt) for the full upstream notice.
 
 ## Research references
 
