@@ -42,15 +42,22 @@ Executed cost: 16
 | `--map` | Path to a MovingAI grid map. The header contains `type octile`, `height`, `width`, and `map`, followed by the rows of the grid. In the [corridor map](examples/corridor.map), `.` marks a free cell and `@` marks a wall. |
 | `--start`, `--goal` | Three quoted integers in the order `"row column heading"`. Rows and columns start at zero in the upper-left corner. Heading indices range from 0 to 15. Heading 0 points right in the example. |
 | `--visibility-radius` | Nonnegative observation radius in grid cells. |
-| `--robot-size` | Centered, axis-aligned footprint in `widthxheight` cells. Dimensions must be positive and odd. Defaults to `1x1`. |
+| `--hidden-obstacles` | Use the input map as known terrain and add this percentage of hidden blocked cells. Accepts values from 0 to 100. |
+| `--seed` | Reproducible hidden-obstacle seed, from 0 to 4,294,967,295. Defaults to 42 and requires `--hidden-obstacles`. |
 | `--prim` | Motion primitive file. Each record describes the starting heading, relative endpoint and final heading, path length, ID, trajectory points, and cells to check for collisions. Defaults to the [base control set](data/base_control_set.txt). |
 | `--out-prefix` | Optional report filename prefix. To write to an existing directory, include a trailing `/` in its path. Defaults to `res/`. |
 
 The `repeated-compare` mode writes `result_EndpointComparison.txt`.
 
-The footprint stays aligned to the grid at every heading. The known map bounds block any footprint that extends beyond the map. A terrain obstacle blocks overlapping robot centers once the sensor observes that obstacle. Execution checks the whole footprint against the true map. An obstructed initial footprint is reported as `invalid_start`.
+The robot occupies one grid cell (1×1) at every heading. The sensor reveals obstacles within the visibility radius, and motion execution checks every cell traversed by the primitive against the true map. A blocked start cell is reported as `invalid_start`.
 
 Each algorithm reports its status, final pose, number of planner calls (`Replans` includes the first call), number and total cost of executed moves, and the primitive IDs in execution order. `Search steps` counts queue processing at the respective graph granularity (poses for lattice and extended cells for mesh). `Planner collision checks` counts cell queries by the planner. Timings are in seconds. `Search + reconstruction` measures search and path reconstruction, while `Episode wall time` also includes sensing and movement.
+
+### Known map with hidden obstacles
+
+Use `--hidden-obstacles` in either mode to give the planner the input map before its first observation. The simulation blocks a uniformly sampled set of distinct free cells. It rounds the requested share of all free cells to the nearest whole cell and caps the count to keep the start and goal cells free of added obstacles. A run with `--hidden-obstacles 0` uses the known map with no added obstacles. Omitting the option runs the original unknown-map scenario.
+
+The seed and endpoint cells determine the sample for each query. All variants and both radii use the same sample, and the 5% sample is a subset of the 10% sample at the same seed. The sensor reveals added obstacles only inside its visibility disk and the planner remembers them. Motion is checked against the true map, so a primitive that encounters an obstacle beyond sensor range can still end the episode with `blocked`.
 
 ## Reproduce the benchmark
 
@@ -60,12 +67,12 @@ The [query list](data/long_queries.txt) contains 200 queries, 50 for each of the
 Labyrinth 186 465 637 12 495 574 5
 ```
 
-Run all six planner variants on each query at visibility radii of 20 and 50 cells, for a total of 2,400 episodes per robot size.
+Run all six planner variants on each query at visibility radii of 20 and 50 cells, for a total of 2,400 episodes.
 
 ```sh
-for robot in 1x1 3x3 5x5; do
-    ./mesh_astar --mode benchmark --robot-size "$robot" --out "res/benchmark_$robot.txt"
-done
+./mesh_astar --mode benchmark --suite all --out res/benchmark_1x1.txt
+./mesh_astar --mode benchmark --suite all --hidden-obstacles 5 --seed 42 --out res/benchmark_hidden_5pct.txt
+./mesh_astar --mode benchmark --suite all --hidden-obstacles 10 --seed 42 --out res/benchmark_hidden_10pct.txt
 ```
 
 Use `--queries` to supply a query file in the same format. The `all` and `astar` suites run all six variants. Use `--suite repeated` for the Repeated A* pair. Each run overwrites the specified output file. Each episode header identifies the map, query ID, and visibility radius.
@@ -76,7 +83,7 @@ The [benchmark report](report.md) summarizes measurements and links to the raw l
 
 ### Search visualization
 
-The [visualizer](tools/Search%20Visualization/) displays an individual run in a browser and offers `1x1`, `3x3`, and `5x5` footprints. With Node.js installed, build the visualization runner and start its local server.
+The [visualizer](tools/Search%20Visualization/) displays an individual run in a browser. With Node.js installed, build the visualization runner and start its local server.
 
 ```sh
 vis='tools/Search Visualization'
@@ -87,7 +94,7 @@ g++ -std=c++17 -O2 -I include "$vis/runner.cpp" \
 node "$vis/server.cjs"
 ```
 
-Open the local URL printed in the terminal. Press Ctrl+C in the terminal to stop the server.
+Open the local URL printed in the terminal. Select **Known map with hidden obstacles** to set the percentage and seed, and use **All observed terrain** to see how added obstacles are revealed during playback. Press Ctrl+C in the terminal to stop the server.
 
 ### Control set generation
 
