@@ -2,8 +2,8 @@
 const $ = id => document.getElementById(id);
 const canvas = $('canvas'), ctx = canvas.getContext('2d');
 const families = ['start','goal'], axes=['Row','Column','Heading'];
-let catalog, rows=[], raster, result=null, poses=[], frame=0, timer, picking=null, transform, mapVersion=0, exporting=false;
-const palette={start:'#138346',goal:'#d54b45',trail:'#156451',plan:'#6281be',disk:'#56877b'};
+let catalog, rows=[], raster, obstacleRaster, result=null, poses=[], frame=0, timer, picking=null, transform, mapVersion=0, exporting=false;
+const palette={start:'#138346',goal:'#d54b45',trail:'#156451',plan:'#6281be',disk:'#56877b',obstacle:'#a94719'};
 const searchTimeKey = 'Search + reconstruction (s)';
 const metricKeys = ['Replans','Executed moves','Executed cost','Search steps','Planner collision checks',searchTimeKey];
 const labels=['Plans','Executed moves','Path cost','Search steps','Collision checks','Search time (ms)'];
@@ -19,7 +19,7 @@ function metricTable(stats={}) {
 }
 function stop(){clearInterval(timer);timer=null;$('play').textContent='Play';}
 function invalidate(){
-  stop();result=null;frame=0;poses=[];$('seek').value=0;$('seek').max=0;
+  stop();result=null;obstacleRaster=null;frame=0;poses=[];$('seek').value=0;$('seek').max=0;
   $('play').disabled=$('seek').disabled=$('export').disabled=true;
   $('status').textContent='Ready';metricTable();draw();
 }
@@ -101,13 +101,20 @@ function headingArrow([row,column,heading],color,size){
 }
 function drawTerrain(start,current,radius){
   const mode=$('terrain').value;
-  $('unknown').hidden=mode==='all';
+  const knownBase=$('scenario').value==='hidden';
+  const terrain=knownBase?obstacleRaster:raster;
+  $('unknown').hidden=knownBase||mode==='all';
+  $('hidden-obstacle-legend').hidden=!obstacleRaster;
+  if(knownBase)ctx.drawImage(raster,-.5,-.5);
+  if(!terrain)return;
   if(mode==='all'){
-    ctx.drawImage(raster,-.5,-.5);
+    ctx.drawImage(terrain,-.5,-.5);
     return;
   }
-  ctx.fillStyle='#c6cacf';
-  ctx.fillRect(-.5,-.5,raster.width,raster.height);
+  if(!knownBase){
+    ctx.fillStyle='#c6cacf';
+    ctx.fillRect(-.5,-.5,raster.width,raster.height);
+  }
   // Reveal complete cells whose centers fall inside a sensor disk.
   const observed=mode==='observed' && poses.length ? poses.slice(0,frame+1) : [current || start];
   ctx.save();
@@ -122,7 +129,7 @@ function drawTerrain(start,current,radius){
     }
   }
   ctx.clip();
-  ctx.drawImage(raster,-.5,-.5);
+  ctx.drawImage(terrain,-.5,-.5);
   ctx.restore();
 }
 function draw(){
@@ -156,10 +163,9 @@ function draw(){
     if(plan)trajectory(plan.path.slice(frame-plan.move),current,palette.plan,true);
     trajectory(result.moves.slice(0,frame),start,palette.trail,false);
   }
-  const [robotWidth,robotHeight]=$('robot').value.split('x').map(Number);
   ctx.fillStyle='rgba(16,46,37,.22)';ctx.strokeStyle='#102e25';ctx.lineWidth=1/scale;
-  ctx.fillRect(current[1]-robotWidth/2,current[0]-robotHeight/2,robotWidth,robotHeight);
-  ctx.strokeRect(current[1]-robotWidth/2,current[0]-robotHeight/2,robotWidth,robotHeight);
+  ctx.fillRect(current[1]-.5,current[0]-.5,1,1);
+  ctx.strokeRect(current[1]-.5,current[0]-.5,1,1);
   ctx.restore();
   headingArrow(start,palette.start,15);
   headingArrow(goal,palette.goal,15);
@@ -186,8 +192,19 @@ $('run').onclick=async()=>{
   for(const input of $('settings').querySelectorAll('input'))if(!input.reportValidity())return;
   invalidate();picking=null;canvas.style.cursor='';$('settings').disabled=true;$('status').textContent='Searching…';
   try{
-    const query=new URLSearchParams({map:$('map').value,start:pose('start').join(' '),goal:pose('goal').join(' '),radius:$('radius').value,robot:$('robot').value,variant:$('algo').selectedIndex*2+$('graph').selectedIndex});
+    const query=new URLSearchParams({map:$('map').value,start:pose('start').join(' '),goal:pose('goal').join(' '),radius:$('radius').value,variant:$('algo').selectedIndex*2+$('graph').selectedIndex});
+    if($('scenario').value==='hidden'){
+      query.set('hidden-obstacles',$('obstacle-percent').value);
+      query.set('seed',$('obstacle-seed').value);
+    }
     result=await request('/run?'+query,{method:'POST'});
+    if(result.hiddenObstacles?.length){
+      obstacleRaster=document.createElement('canvas');
+      obstacleRaster.width=raster.width;obstacleRaster.height=raster.height;
+      const obstacles=obstacleRaster.getContext('2d');
+      obstacles.fillStyle=palette.obstacle;
+      for(const cell of result.hiddenObstacles)obstacles.fillRect(cell%raster.width,Math.floor(cell/raster.width),1,1);
+    }
     poses=[pose('start')];for(const id of result.moves)poses.push(advance(poses.at(-1),id));
     $('status').textContent=result.stats.Status.replaceAll('_',' ');metricTable(result.stats);
     $('seek').max=result.moves.length;$('play').disabled=$('seek').disabled=!result.moves.length;
@@ -197,7 +214,14 @@ $('run').onclick=async()=>{
 $('play').onclick=()=>timer?stop():play();$('speed').onchange=()=>{if(timer)play();};
 $('seek').oninput=()=>{stop();showFrame(Number($('seek').value));};
 $('terrain').onchange=draw;$('view').onchange=draw;$('map').onchange=loadMap;
-for(const id of ['algo','graph','radius','robot'])$(id).oninput=invalidate;
+$('scenario').onchange=()=>{
+  const enabled=$('scenario').value==='hidden';
+  $('obstacle-settings').hidden=!enabled;
+  $('obstacle-percent').disabled=$('obstacle-seed').disabled=!enabled;
+  $('terrain').value=enabled?'observed':'all';
+  invalidate();
+};
+for(const id of ['algo','graph','radius','obstacle-percent','obstacle-seed'])$(id).oninput=invalidate;
 $('export').onclick=async()=>{
   if(!result||exporting)return;
   stop();exporting=true;const saved=frame, status=$('status').textContent;

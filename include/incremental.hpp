@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 #include "common.hpp"
 #include "searching.hpp"
 
@@ -9,7 +11,15 @@ struct PlanningQuery {
     Vertex goal;
 };
 
-// An observed-free or newly forbidden center cell in the planning map.
+struct HiddenObstacles {
+    double percent;
+    std::uint32_t seed;
+};
+
+// Sample distinct free cells while preserving the start and goal cells.
+Map add_hidden_obstacles(const Map &base, const PlanningQuery &query, HiddenObstacles settings);
+
+// A newly observed cell in the planning map.
 struct CellObservation {
     int row, column;
     bool blocked;
@@ -21,21 +31,13 @@ enum class MoveResult {
     InvalidPrimitive
 };
 
-// Axis-aligned footprint centered on the pose cell.
-struct RobotSize {
-    int width = 1, height = 1;
-
-    bool valid() const {
-        return width > 0 && height > 0 && width % 2 == 1 && height % 2 == 1 &&
-               width <= MAX_MAP_WIDTH && height <= MAX_MAP_HEIGHT;
-    }
-};
-
-// One run on a static world. The world and control set must outlive the scenario.
+// One run with a single-cell robot. The world and control set must outlive the scenario.
 class IncrementalScenario {
 public:
+    // The optional prior map describes terrain known before sensing.
     IncrementalScenario(const Map &world, const ControlSet &controls,
-                        const PlanningQuery &query, double visibility_radius, RobotSize robot = {});
+                        const PlanningQuery &query, double visibility_radius,
+                        const Map *prior_map = nullptr);
 
     const Vertex &pose() const { return current; }
     const Vertex &goal() const { return target; }
@@ -46,7 +48,7 @@ public:
     Map &planning_map() { return known_map; }
     bool is_observed(int row, int column) const;
 
-    // Reveal terrain in a Euclidean disk and expand obstacles by the footprint.
+    // Reveal terrain in a Euclidean disk.
     // There is no line-of-sight occlusion. Call at the start and after moving.
     vector<CellObservation> observe();
 
@@ -60,9 +62,8 @@ private:
     const ControlSet &controls;
     Vertex current, target;
     double radius;
-    int half_width, half_height;
     bool start_valid;
-    bool footprint_is_free(int row, int column) const;
+    bool cell_is_free(int row, int column) const;
     Map known_map;
     vector<vector<bool>> observed;
 };

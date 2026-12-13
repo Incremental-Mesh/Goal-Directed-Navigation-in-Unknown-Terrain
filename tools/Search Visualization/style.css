@@ -2,4 +2,4 @@
 
 .legend .agent{background:#102e25}.legend :is(.agent,.start,.goal){width:13px;border-radius:0;clip-path:polygon(0 0,100% 50%,0 100%,22% 50%)}
 
-.map-controls{display:flex;flex-wrap:wrap;gap:6px}.bar:has(.map-controls){flex-wrap:wrap}.legend [hidden]{display:none}.unknown{background:#c6cacf;border-radius:2px}.pose header{align-items:center;font-size:13px}
+.map-controls{display:flex;flex-wrap:wrap;gap:6px}.bar:has(.map-controls){flex-wrap:wrap}.legend [hidden]{display:none}.unknown{background:#c6cacf;border-radius:2px}.hidden-obstacle{background:#a94719;border-radius:2px}.pose header{align-items:center;font-size:13px}

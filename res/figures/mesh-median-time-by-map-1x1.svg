@@ -12,32 +12,30 @@
 <g transform="rotate(-90 30 260)"><text x="30" y="260" class="small" text-anchor="middle">Search time (ms)</text></g>
 <line x1="96" y1="367" x2="536" y2="367" stroke="#6f7e8d" stroke-width="1" />
 <text x="87" y="371" class="tick" text-anchor="end">0</text>
-<line x1="96" y1="313.5" x2="536" y2="313.5" stroke="#dce4ec" stroke-width="1" />
-<text x="87" y="317.5" class="tick" text-anchor="end">50</text>
-<line x1="96" y1="260" x2="536" y2="260" stroke="#dce4ec" stroke-width="1" />
-<text x="87" y="264" class="tick" text-anchor="end">100</text>
-<line x1="96" y1="206.5" x2="536" y2="206.5" stroke="#dce4ec" stroke-width="1" />
-<text x="87" y="210.5" class="tick" text-anchor="end">150</text>
+<line x1="96" y1="295.6666666666667" x2="536" y2="295.6666666666667" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="299.6666666666667" class="tick" text-anchor="end">50</text>
+<line x1="96" y1="224.33333333333334" x2="536" y2="224.33333333333334" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="228.33333333333334" class="tick" text-anchor="end">100</text>
 <line x1="96" y1="153" x2="536" y2="153" stroke="#dce4ec" stroke-width="1" />
-<text x="87" y="157" class="tick" text-anchor="end">200</text>
+<text x="87" y="157" class="tick" text-anchor="end">150</text>
 <text x="169.33333333333331" y="391" class="label" text-anchor="middle">Repeated A*</text>
 <text x="169.33333333333331" y="410" class="tick" text-anchor="middle">n = 100 pairs</text>
-<rect x="118.33333333333331" y="240.74" width="44" height="126.26" fill="#a85520" />
-<text x="140.33333333333331" y="233.74" class="tick" text-anchor="middle">118.0</text>
-<rect x="176.33333333333331" y="304.2644555" width="44" height="62.735544499999996" fill="#00796c" />
-<text x="198.33333333333331" y="297.2644555" class="tick" text-anchor="middle">58.6</text>
+<rect x="118.33333333333331" y="198.65333333333334" width="44" height="168.34666666666666" fill="#a85520" />
+<text x="140.33333333333331" y="191.65333333333334" class="tick" text-anchor="middle">118.0</text>
+<rect x="176.33333333333331" y="283.35260733333337" width="44" height="83.64739266666666" fill="#00796c" />
+<text x="198.33333333333331" y="276.35260733333337" class="tick" text-anchor="middle">58.6</text>
 <text x="316" y="391" class="label" text-anchor="middle">Adaptive A*</text>
 <text x="316" y="410" class="tick" text-anchor="middle">n = 100 pairs</text>
-<rect x="265" y="244.6788305" width="44" height="122.3211695" fill="#a85520" />
-<text x="287" y="237.6788305" class="tick" text-anchor="middle">114.3</text>
-<rect x="323" y="295.4294655" width="44" height="71.57053450000001" fill="#00796c" />
-<text x="345" y="288.4294655" class="tick" text-anchor="middle">66.9</text>
+<rect x="265" y="203.90510733333335" width="44" height="163.09489266666665" fill="#a85520" />
+<text x="287" y="196.90510733333335" class="tick" text-anchor="middle">114.3</text>
+<rect x="323" y="271.5726206666667" width="44" height="95.42737933333333" fill="#00796c" />
+<text x="345" y="264.5726206666667" class="tick" text-anchor="middle">66.9</text>
 <text x="462.6666666666667" y="391" class="label" text-anchor="middle">MPAA*</text>
 <text x="462.6666666666667" y="410" class="tick" text-anchor="middle">n = 100 pairs</text>
-<rect x="411.6666666666667" y="244.79920550000003" width="44" height="122.20079449999999" fill="#a85520" />
-<text x="433.6666666666667" y="237.79920550000003" class="tick" text-anchor="middle">114.2</text>
-<rect x="469.6666666666667" y="300.4081755" width="44" height="66.59182449999999" fill="#00796c" />
-<text x="491.6666666666667" y="293.4081755" class="tick" text-anchor="middle">62.2</text>
+<rect x="411.6666666666667" y="204.06560733333333" width="44" height="162.93439266666667" fill="#a85520" />
+<text x="433.6666666666667" y="197.06560733333333" class="tick" text-anchor="middle">114.2</text>
+<rect x="469.6666666666667" y="278.2109006666667" width="44" height="88.78909933333333" fill="#00796c" />
+<text x="491.6666666666667" y="271.2109006666667" class="tick" text-anchor="middle">62.2</text>
 <text x="870" y="138" class="head" text-anchor="middle">Hightown</text>
 <g transform="rotate(-90 584 260)"><text x="584" y="260" class="small" text-anchor="middle">Search time (ms)</text></g>
 <line x1="650" y1="367" x2="1090" y2="367" stroke="#6f7e8d" stroke-width="1" />
@@ -70,30 +68,32 @@
 <g transform="rotate(-90 30 580)"><text x="30" y="580" class="small" text-anchor="middle">Search time (ms)</text></g>
 <line x1="96" y1="687" x2="536" y2="687" stroke="#6f7e8d" stroke-width="1" />
 <text x="87" y="691" class="tick" text-anchor="end">0</text>
-<line x1="96" y1="615.6666666666666" x2="536" y2="615.6666666666666" stroke="#dce4ec" stroke-width="1" />
-<text x="87" y="619.6666666666666" class="tick" text-anchor="end">50</text>
-<line x1="96" y1="544.3333333333334" x2="536" y2="544.3333333333334" stroke="#dce4ec" stroke-width="1" />
-<text x="87" y="548.3333333333334" class="tick" text-anchor="end">100</text>
+<line x1="96" y1="633.5" x2="536" y2="633.5" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="637.5" class="tick" text-anchor="end">25</text>
+<line x1="96" y1="580" x2="536" y2="580" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="584" class="tick" text-anchor="end">50</text>
+<line x1="96" y1="526.5" x2="536" y2="526.5" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="530.5" class="tick" text-anchor="end">75</text>
 <line x1="96" y1="473" x2="536" y2="473" stroke="#dce4ec" stroke-width="1" />
-<text x="87" y="477" class="tick" text-anchor="end">150</text>
+<text x="87" y="477" class="tick" text-anchor="end">100</text>
 <text x="169.33333333333331" y="711" class="label" text-anchor="middle">Repeated A*</text>
 <text x="169.33333333333331" y="730" class="tick" text-anchor="middle">n = 100 pairs</text>
-<rect x="118.33333333333331" y="587.0573633333333" width="44" height="99.94263666666667" fill="#a85520" />
-<text x="140.33333333333331" y="580.0573633333333" class="tick" text-anchor="middle">70.1</text>
-<rect x="176.33333333333331" y="620.6049306666666" width="44" height="66.39506933333334" fill="#00796c" />
-<text x="198.33333333333331" y="613.6049306666666" class="tick" text-anchor="middle">46.5</text>
+<rect x="118.33333333333331" y="537.086045" width="44" height="149.91395500000002" fill="#a85520" />
+<text x="140.33333333333331" y="530.086045" class="tick" text-anchor="middle">70.1</text>
+<rect x="176.33333333333331" y="587.407396" width="44" height="99.59260400000001" fill="#00796c" />
+<text x="198.33333333333331" y="580.407396" class="tick" text-anchor="middle">46.5</text>
 <text x="316" y="711" class="label" text-anchor="middle">Adaptive A*</text>
 <text x="316" y="730" class="tick" text-anchor="middle">n = 100 pairs</text>
-<rect x="265" y="571.071492" width="44" height="115.92850799999998" fill="#a85520" />
-<text x="287" y="564.071492" class="tick" text-anchor="middle">81.3</text>
-<rect x="323" y="617.4405840000001" width="44" height="69.55941599999998" fill="#00796c" />
-<text x="345" y="610.4405840000001" class="tick" text-anchor="middle">48.8</text>
+<rect x="265" y="513.107238" width="44" height="173.89276199999998" fill="#a85520" />
+<text x="287" y="506.10723800000005" class="tick" text-anchor="middle">81.3</text>
+<rect x="323" y="582.660876" width="44" height="104.33912399999997" fill="#00796c" />
+<text x="345" y="575.660876" class="tick" text-anchor="middle">48.8</text>
 <text x="462.6666666666667" y="711" class="label" text-anchor="middle">MPAA*</text>
 <text x="462.6666666666667" y="730" class="tick" text-anchor="middle">n = 100 pairs</text>
-<rect x="411.6666666666667" y="569.359706" width="44" height="117.640294" fill="#a85520" />
-<text x="433.6666666666667" y="562.359706" class="tick" text-anchor="middle">82.5</text>
-<rect x="469.6666666666667" y="609.1563586666666" width="44" height="77.84364133333332" fill="#00796c" />
-<text x="491.6666666666667" y="602.1563586666666" class="tick" text-anchor="middle">54.6</text>
+<rect x="411.6666666666667" y="510.539559" width="44" height="176.460441" fill="#a85520" />
+<text x="433.6666666666667" y="503.539559" class="tick" text-anchor="middle">82.5</text>
+<rect x="469.6666666666667" y="570.234538" width="44" height="116.76546199999999" fill="#00796c" />
+<text x="491.6666666666667" y="563.234538" class="tick" text-anchor="middle">54.6</text>
 <text x="870" y="458" class="head" text-anchor="middle">AR0304SR</text>
 <g transform="rotate(-90 584 580)"><text x="584" y="580" class="small" text-anchor="middle">Search time (ms)</text></g>
 <line x1="650" y1="687" x2="1090" y2="687" stroke="#6f7e8d" stroke-width="1" />

@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <array>
+#include <charconv>
 #include <chrono>
 #include <cmath>
 #include <filesystem>
@@ -8,6 +9,7 @@
 #include <iomanip>
 #include <iostream>
 #include <map>
+#include <optional>
 #include <set>
 #include <sstream>
 #include <stdexcept>
@@ -148,8 +150,8 @@ static EndpointAstar make_planner(Map &map, ControlSet &controls, size_t variant
 }
 
 static void run_variant(ostream &out, const Map &world, ControlSet &controls,
-                        const PlanningQuery &query, double radius, size_t variant, RobotSize robot) {
-    IncrementalScenario scenario(world, controls, query, radius, robot);
+                        const PlanningQuery &query, double radius, size_t variant, const Map *prior_map) {
+    IncrementalScenario scenario(world, controls, query, radius, prior_map);
     auto planner = make_planner(scenario.planning_map(), controls, variant);
     run_repeated_episode(out, scenario, planner, controls);
     out << "Cached suffix reuses: " << planner.suffix_reuses << "\n\n";
@@ -161,7 +163,7 @@ static void print_poses(ostream &out, const PlanningQuery &query) {
 }
 
 static void run_trial(ostream &out, const Map &world, ControlSet &controls,
-                      const PlanningQuery &query, double radius, Suite suite, RobotSize robot,
+                      const PlanningQuery &query, double radius, Suite suite, const Map *prior_map,
                       size_t trial_index = 0, const string &header = "") {
     const size_t count = suite == Suite::Repeated ? 2 : planner_count;
     for (size_t position = 0; position < count; ++position) {
@@ -170,7 +172,7 @@ static void run_trial(ostream &out, const Map &world, ControlSet &controls,
             out << header << "\nVariant: " << variant << '\n';
             print_poses(out, query);
         }
-        run_variant(out, world, controls, query, radius, variant, robot);
+        run_variant(out, world, controls, query, radius, variant, prior_map);
         if (!header.empty()) out << "End episode\n\n";
         out.flush();
         if (!out) throw runtime_error("Cannot write benchmark results");
@@ -178,10 +180,10 @@ static void run_trial(ostream &out, const Map &world, ControlSet &controls,
 }
 
 static void run_benchmark(ostream &out, ControlSet &controls, const string &query_file,
-                          Suite suite, RobotSize robot) {
+                          Suite suite, const optional<HiddenObstacles> &obstacles) {
     ifstream input(query_file);
     if (!input) throw runtime_error("Cannot open query list: " + query_file);
-    Map world;
+    Map base;
     string loaded_map;
     set<pair<string, unsigned>> seen;
     size_t trial = 0;
@@ -195,15 +197,17 @@ static void run_benchmark(ostream &out, ControlSet &controls, const string &quer
             !seen.emplace(map, id).second)
             throw runtime_error("Invalid or duplicate benchmark query: " + line);
         if (map != loaded_map) {
-            world = Map{};
-            world.read_file_to_cells("maps/" + map + ".map");
+            base = Map{};
+            base.read_file_to_cells("maps/" + map + ".map");
             loaded_map = map;
         }
         const PlanningQuery query{Vertex(si, sj, st), Vertex(gi, gj, gt)};
+        const auto augmented = obstacles ? optional{add_hidden_obstacles(base, query, *obstacles)} : nullopt;
         for (int radius : {20, 50}) {
             const string header = "=== " + map + " | long " + to_string(id) +
                                   " | radius " + to_string(radius) + " ===";
-            run_trial(out, world, controls, query, radius, suite, robot, trial++, header);
+            run_trial(out, augmented ? *augmented : base, controls, query, radius, suite,
+                      augmented ? &base : nullptr, trial++, header);
         }
     }
     if (!input.eof() || trial == 0) throw runtime_error("Cannot read any more benchmark queries: " + query_file);
@@ -218,24 +222,33 @@ static Vertex parse_pose(const string &value) {
     return Vertex(i, j, heading);
 }
 
-static RobotSize parse_robot_size(const string &value) {
-    istringstream fields(value);
-    RobotSize robot;
-    char separator;
-    string extra;
-    if (!(fields >> robot.width >> separator >> robot.height) || separator != 'x' ||
-        (fields >> extra) || !robot.valid())
-        throw runtime_error("Expected a robot size with positive odd dimensions, e.g. 3x3: " + value);
-    return robot;
+static double parse_number(const string &value) {
+    size_t parsed = 0;
+    const double n = stod(value, &parsed);
+    if (parsed != value.size() || !isfinite(n)) throw runtime_error("Invalid number: " + value);
+    return n;
+}
+
+static HiddenObstacles parse_hidden_obstacles(const string &percent, const string &seed) {
+    const double value = parse_number(percent);
+    if (value < 0 || value > 100)
+        throw runtime_error("Hidden obstacle percentage must be between 0 and 100");
+    std::uint32_t parsed_seed;
+    const auto end = seed.data() + seed.size();
+    const auto parsed = from_chars(seed.data(), end, parsed_seed);
+    if (parsed.ec != errc{} || parsed.ptr != end)
+        throw runtime_error("Expected a 32-bit unsigned integer for --seed");
+    return {value, parsed_seed};
 }
 
 static void print_help() {
     cout << "mesh_astar --mode benchmark [--queries data/long_queries.txt]\n"
          << "          [--suite all|astar|repeated] [--out res/benchmark.txt] [--prim file]\n"
-         << "          [--robot-size 1x1]\n"
+         << "          [--hidden-obstacles percent [--seed 42]]\n"
          << "mesh_astar --mode repeated-compare\n"
          << "          --map file --start \"row column heading\" --goal \"row column heading\"\n"
-         << "          --visibility-radius cells [--prim file] [--out-prefix prefix] [--robot-size 1x1]\n";
+         << "          --visibility-radius cells [--prim file] [--out-prefix prefix]\n"
+         << "          [--hidden-obstacles percent [--seed 42]]\n";
 }
 
 int main(int argc, char **argv) {
@@ -244,7 +257,7 @@ int main(int argc, char **argv) {
             print_help();
             return 0;
         }
-        const set<string> common = {"--mode", "--prim", "--robot-size"};
+        const set<string> common = {"--mode", "--prim", "--hidden-obstacles", "--seed"};
         const set<string> batch = {"--queries", "--suite", "--out"};
         const set<string> single = {"--map", "--start", "--goal", "--visibility-radius", "--out-prefix"};
         map<string, string> options;
@@ -264,13 +277,11 @@ int main(int argc, char **argv) {
         for (const auto &entry : options)
             if (!common.count(entry.first) && !(benchmark ? batch : single).count(entry.first))
                 throw runtime_error("Unknown option for " + mode + ": " + entry.first);
-        const auto parse_number = [](const string &value) {
-            size_t parsed = 0;
-            const double n = stod(value, &parsed);
-            if (parsed != value.size() || !isfinite(n)) throw runtime_error("Invalid number: " + value);
-            return n;
-        };
-        const RobotSize robot = parse_robot_size(option("--robot-size", "1x1"));
+        optional<HiddenObstacles> obstacles;
+        if (options.count("--hidden-obstacles"))
+            obstacles = parse_hidden_obstacles(option("--hidden-obstacles"), option("--seed", "42"));
+        else if (options.count("--seed"))
+            throw runtime_error("--seed requires --hidden-obstacles");
         MyHEAP heap;
         HEAP = &heap;
         ControlSet controls;
@@ -289,23 +300,30 @@ int main(int argc, char **argv) {
             if (!out) throw runtime_error("Cannot open benchmark output: " + report);
             out << setprecision(9) << "Long incremental benchmark; query list: " << queries
                 << "; control set: " << primitive_file << "; suite: " << selection
-                << "; robot size: " << robot.width << 'x' << robot.height
-                << "; exact goals; weight 1; sequential execution\n\n";
-            run_benchmark(out, controls, queries, suite, robot);
+                << "; robot size: 1x1; exact goals; weight 1; sequential execution";
+            if (obstacles)
+                out << "; known base map; hidden obstacles (%): " << obstacles->percent << "; seed: " << obstacles->seed;
+            out << "\n\n";
+            run_benchmark(out, controls, queries, suite, obstacles);
         } else {
             const double radius = parse_number(option("--visibility-radius"));
             if (radius < 0) throw runtime_error("Visibility radius must be nonnegative");
             const PlanningQuery query{parse_pose(option("--start")), parse_pose(option("--goal"))};
-            Map world;
-            world.read_file_to_cells(option("--map"));
+            Map base;
+            base.read_file_to_cells(option("--map"));
+            const auto augmented = obstacles ? optional{add_hidden_obstacles(base, query, *obstacles)} : nullopt;
             const auto report = option("--out-prefix", "res/") + "result_EndpointComparison.txt";
             ofstream out(report);
             if (!out) throw runtime_error("Cannot open benchmark output: " + report);
-            out << setprecision(9) << "Map: " << world.filename << "\nControl set: " << primitive_file
+            out << setprecision(9) << "Map: " << base.filename << "\nControl set: " << primitive_file
                 << "\nVisibility radius: " << radius << "\nHeuristic weight: 1\n"
-                << "Robot size: " << robot.width << 'x' << robot.height << '\n';
+                << "Robot size: 1x1\n";
+            if (obstacles)
+                out << "Prior: known base map\nHidden obstacles (%): " << obstacles->percent
+                    << "\nObstacle seed: " << obstacles->seed << '\n';
             print_poses(out, query);
-            run_trial(out, world, controls, query, radius, Suite::Astar, robot);
+            run_trial(out, augmented ? *augmented : base, controls, query, radius, Suite::Astar,
+                      augmented ? &base : nullptr);
         }
         return 0;
     } catch (const exception &e) {

@@ -57,14 +57,18 @@ const server = http.createServer(async (req,res) => {
     };
     const radius = number('radius'), variant = number('variant');
     if (radius<0 || !Number.isInteger(variant) || variant<0 || variant>5) throw Error('Invalid search settings');
-    const robot = url.searchParams.get('robot') ?? '1x1';
-    if (!['1x1','3x3','5x5'].includes(robot)) throw Error('Choose a supported robot size');
-    const args = ['maps/'+map+'.map',pose('start'),pose('goal'),String(radius),String(variant),robot];
+    const args = ['maps/'+map+'.map',pose('start'),pose('goal'),String(radius),String(variant)];
+    if (url.searchParams.has('hidden-obstacles')) {
+      args.push(url.searchParams.get('hidden-obstacles'), url.searchParams.get('seed') ?? '42');
+    } else if (url.searchParams.has('seed')) {
+      throw Error('A seed requires a hidden obstacle percentage');
+    }
     busy = true;
     try {
       const exe = path.join(__dirname,'build',process.platform==='win32'?'runner.exe':'runner');
       const {stdout} = await exec(exe,args,{cwd:root,windowsHide:true,maxBuffer:64*1024*1024});
       const stats = {}, plans = [];
+      let hiddenObstacles;
       for (const line of stdout.split(/\r?\n/)) {
         const pos = line.indexOf(':');
         if (pos<0) continue;
@@ -72,11 +76,13 @@ const server = http.createServer(async (req,res) => {
         if (key==='Plan') {
           const [move,steps,checks,seconds,...path]=value.split(/\s+/).map(Number);
           plans.push({move,steps,checks,seconds,path});
+        } else if (key==='Hidden obstacles') {
+          hiddenObstacles=value?value.split(' ').map(Number):[];
         } else stats[key]=value;
       }
       const ids=stats['Executed primitive IDs'];
       if (ids===undefined) throw Error('Incomplete planner report');
-      json({stats,plans,moves:ids?ids.split(/\s+/).map(Number):[]});
+      json({stats,plans,moves:ids?ids.split(/\s+/).map(Number):[],hiddenObstacles});
     } finally {busy=false;}
   } catch(e) {json({error:e.stderr?.trim() || e.message},400);}
 });

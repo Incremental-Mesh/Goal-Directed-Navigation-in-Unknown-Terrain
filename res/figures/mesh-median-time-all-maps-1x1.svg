@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="431" viewBox="0 0 800 431" role="img" aria-labelledby="title desc">
+<title id="title">Median search time · 1×1 robot</title><desc id="desc">Both graphs reached the goal in each pair. All maps and both visibility radii are pooled.</desc>
+<style>text{font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:15px;fill:#16293a;font-variant-numeric:tabular-nums}.title{font-size:29px;font-weight:650}.sub{font-size:15px;fill:#4b6073}.head{font-size:18px;font-weight:650}.label{font-weight:600}.value{font-size:15px;font-weight:600}.tick{font-size:13px;fill:#4b6073}.small{font-size:14px;fill:#4b6073}.cell{font-size:16px;font-weight:650}</style>
+<rect x="0" y="0" width="800" height="431" fill="#ffffff" />
+<text x="28" y="43" class="title" text-anchor="start">Median search time · 1×1 robot</text>
+<text x="29" y="68" class="sub" text-anchor="start">Both graphs reached the goal in each pair. All maps and both visibility radii are pooled.</text>
+<rect x="574" y="90" width="14" height="11" fill="#a85520" />
+<text x="595" y="100" class="small" text-anchor="start">Lattice</text>
+<rect x="689" y="90" width="14" height="11" fill="#00796c" />
+<text x="710" y="100" class="small" text-anchor="start">Mesh</text>
+<text x="427" y="138" class="head" text-anchor="middle">All maps</text>
+<g transform="rotate(-90 30 260)"><text x="30" y="260" class="small" text-anchor="middle">Search time (ms)</text></g>
+<line x1="96" y1="367" x2="758" y2="367" stroke="#6f7e8d" stroke-width="1" />
+<text x="87" y="371" class="tick" text-anchor="end">0</text>
+<line x1="96" y1="295.6666666666667" x2="758" y2="295.6666666666667" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="299.6666666666667" class="tick" text-anchor="end">50</text>
+<line x1="96" y1="224.33333333333334" x2="758" y2="224.33333333333334" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="228.33333333333334" class="tick" text-anchor="end">100</text>
+<line x1="96" y1="153" x2="758" y2="153" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="157" class="tick" text-anchor="end">150</text>
+<text x="206.33333333333331" y="391" class="label" text-anchor="middle">Repeated A*</text>
+<text x="206.33333333333331" y="410" class="tick" text-anchor="middle">n = 400 pairs</text>
+<rect x="132.33333333333331" y="199.79224133333335" width="66" height="167.20775866666665" fill="#a85520" />
+<text x="165.33333333333331" y="192.79224133333335" class="tick" text-anchor="middle">117.2</text>
+<rect x="214.33333333333331" y="267.68609533333336" width="66" height="99.31390466666666" fill="#00796c" />
+<text x="247.33333333333331" y="260.68609533333336" class="tick" text-anchor="middle">69.6</text>
+<text x="427" y="391" class="label" text-anchor="middle">Adaptive A*</text>
+<text x="427" y="410" class="tick" text-anchor="middle">n = 400 pairs</text>
+<rect x="353" y="200.02878266666667" width="66" height="166.97121733333333" fill="#a85520" />
+<text x="386" y="193.02878266666667" class="tick" text-anchor="middle">117.0</text>
+<rect x="435" y="248.49849866666665" width="66" height="118.50150133333334" fill="#00796c" />
+<text x="468" y="241.49849866666665" class="tick" text-anchor="middle">83.1</text>
+<text x="647.6666666666666" y="391" class="label" text-anchor="middle">MPAA*</text>
+<text x="647.6666666666666" y="410" class="tick" text-anchor="middle">n = 400 pairs</text>
+<rect x="573.6666666666666" y="190.01422466666665" width="66" height="176.98577533333335" fill="#a85520" />
+<text x="606.6666666666666" y="183.01422466666665" class="tick" text-anchor="middle">124.1</text>
+<rect x="655.6666666666666" y="257.770976" width="66" height="109.229024" fill="#00796c" />
+<text x="688.6666666666666" y="250.77097600000002" class="tick" text-anchor="middle">76.6</text>
+</svg>
