@@ -7,11 +7,12 @@
 #include "common.hpp"
 
 IncrementalScenario::IncrementalScenario(const Map &world, const ControlSet &controls,
-                                         const PlanningQuery &query, double visibility_radius)
+                                         const PlanningQuery &query, double visibility_radius, RobotSize robot)
     : world(world), controls(controls), current(query.start), target(query.goal),
-      radius(visibility_radius) {
+      radius(visibility_radius), half_width(robot.width / 2), half_height(robot.height / 2) {
     if (!std::isfinite(radius) || radius < 0)
         throw std::invalid_argument("Visibility radius must be finite and nonnegative");
+    if (!robot.valid()) throw std::invalid_argument("Robot dimensions must be positive odd cell counts within map limits");
 
     // Keep the map optimistic for planning and track visibility separately.
     known_map.empty_map(world.width, world.height);
@@ -19,11 +20,27 @@ IncrementalScenario::IncrementalScenario(const Map &world, const ControlSet &con
         current.theta < 0 || current.theta >= NUM_HEADINGS ||
         target.theta < 0 || target.theta >= NUM_HEADINGS)
         throw std::invalid_argument("Scenario poses must be on the map with valid headings");
-    if (world.cells[current.i][current.j])
-        throw std::invalid_argument("Scenario start is blocked");
+    start_valid = footprint_is_free(current.i, current.j);
+
+    // The map limits are known before the first observation.
+    if (half_width || half_height) {
+        for (int row = 0; row < world.height; ++row)
+            for (int column = 0; column < world.width; ++column)
+                known_map.cells[row][column] = row < half_height || row >= world.height - half_height ||
+                                               column < half_width || column >= world.width - half_width;
+    }
 
     known_map.filename = world.filename + " (observed)";
     observed.assign(world.height, vector<bool>(world.width, false));
+}
+
+bool IncrementalScenario::footprint_is_free(int row, int column) const {
+    if (row < half_height || row >= world.height - half_height ||
+        column < half_width || column >= world.width - half_width) return false;
+    for (int i = row - half_height; i <= row + half_height; ++i)
+        for (int j = column - half_width; j <= column + half_width; ++j)
+            if (world.cells[i][j]) return false;
+    return true;
 }
 
 bool IncrementalScenario::is_observed(int row, int column) const {
@@ -45,10 +62,19 @@ vector<CellObservation> IncrementalScenario::observe() {
             // In a static world each cell needs to be reported only once.
             if (observed[row][column] || di * di + dj * dj > radius_squared) continue;
 
-            const bool blocked = world.cells[row][column];
-            changes.push_back({row, column, blocked});
             observed[row][column] = true;
-            known_map.cells[row][column] = blocked;
+            if (!world.cells[row][column]) {
+                if (!known_map.cells[row][column]) changes.push_back({row, column, false});
+                continue;
+            }
+            // Report each newly blocked center once, even when obstacles overlap.
+            for (int i = std::max(0, row - half_height); i <= std::min(world.height - 1, row + half_height); ++i) {
+                for (int j = std::max(0, column - half_width); j <= std::min(world.width - 1, column + half_width); ++j) {
+                    if (known_map.cells[i][j]) continue;
+                    known_map.cells[i][j] = true;
+                    changes.push_back({i, j, true});
+                }
+            }
         }
     }
     return changes;
@@ -60,14 +86,12 @@ MoveResult IncrementalScenario::try_move(int primitive_id) {
     const Primitive *primitive = controls.list_all_prims[primitive_id];
     if (!primitive || primitive->start_theta != current.theta)
         return MoveResult::InvalidPrimitive;
+    if (!start_valid) return MoveResult::Blocked;
 
     // Translate primitive-relative offsets from the current pose. Only this
     // execution check uses hidden terrain; planners use the observed map.
     const auto is_free = [this](int di, int dj) {
-        const int row = current.i + di;
-        const int column = current.j + dj;
-        return row >= 0 && row < world.height && column >= 0 && column < world.width &&
-               !world.cells[row][column];
+        return footprint_is_free(current.i + di, current.j + dj);
     };
     for (size_t k = 0; k < primitive->swept_cells_i.size(); ++k) {
         if (!is_free(primitive->swept_cells_i[k], primitive->swept_cells_j[k]))

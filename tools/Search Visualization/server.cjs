@@ -57,7 +57,9 @@ const server = http.createServer(async (req,res) => {
     };
     const radius = number('radius'), variant = number('variant');
     if (radius<0 || !Number.isInteger(variant) || variant<0 || variant>7) throw Error('Invalid search settings');
-    const args = ['maps/'+map+'.map',pose('start'),pose('goal'),String(radius),String(variant)];
+    const robot = url.searchParams.get('robot') ?? '1x1';
+    if (!['1x1','3x3','5x5'].includes(robot)) throw Error('Choose a supported robot size');
+    const args = ['maps/'+map+'.map',pose('start'),pose('goal'),String(radius),String(variant),robot];
     busy = true;
     try {
       const exe = path.join(__dirname,'build',process.platform==='win32'?'runner.exe':'runner');

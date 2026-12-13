@@ -59,7 +59,7 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
     double planning_seconds = 0.0, search_and_reconstruction_seconds = 0.0;
     double executed_cost = 0.0;
     vector<int> executed;
-    const char *status = "reached";
+    const char *status = scenario.valid_start() ? "reached" : "invalid_start";
     // The planner owns the path; this cursor skips primitives already executed.
     size_t next_primitive = planner.path.size();
 
@@ -67,8 +67,8 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
     // decision. Following a cached suffix does not make a new decision.
     set<tuple<int, int, int>> poses_since_map_change;
     const auto episode_start = Clock::now();
-    notify_obstacles(planner, scenario.observe());
-    while (true) {
+    if (scenario.valid_start()) notify_obstacles(planner, scenario.observe());
+    while (scenario.valid_start()) {
         Vertex current = scenario.pose();
         if (current.i == goal.i && current.j == goal.j && current.theta == goal.theta) break;
         if (next_primitive == planner.path.size()) {
@@ -146,8 +146,8 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
 enum class Suite { All, Astar, Repeated, DStarExtraLite };
 
 static void run_variant(ostream &out, const Map &world, ControlSet &controls,
-                        const PlanningQuery &query, double radius, size_t variant) {
-    IncrementalScenario scenario(world, controls, query, radius);
+                        const PlanningQuery &query, double radius, size_t variant, RobotSize robot) {
+    IncrementalScenario scenario(world, controls, query, radius, robot);
     if (variant < 6) {
         using Mode = EndpointAstar::Mode;
         using Successors = EndpointAstar::Successors;
@@ -173,7 +173,7 @@ static void print_poses(ostream &out, const PlanningQuery &query) {
 }
 
 static void run_trial(ostream &out, const Map &world, ControlSet &controls,
-                      const PlanningQuery &query, double radius, Suite suite,
+                      const PlanningQuery &query, double radius, Suite suite, RobotSize robot,
                       size_t trial_index = 0, const string &header = "") {
     const size_t first = suite == Suite::DStarExtraLite ? 6 : 0;
     const size_t count = suite == Suite::All ? 8 : suite == Suite::Astar ? 6 : 2;
@@ -183,14 +183,15 @@ static void run_trial(ostream &out, const Map &world, ControlSet &controls,
             out << header << "\nVariant: " << variant << '\n';
             print_poses(out, query);
         }
-        run_variant(out, world, controls, query, radius, variant);
+        run_variant(out, world, controls, query, radius, variant, robot);
         if (!header.empty()) out << "End episode\n\n";
         out.flush();
         if (!out) throw runtime_error("Cannot write benchmark results");
     }
 }
 
-static void run_benchmark(ostream &out, ControlSet &controls, const string &query_file, Suite suite) {
+static void run_benchmark(ostream &out, ControlSet &controls, const string &query_file,
+                          Suite suite, RobotSize robot) {
     ifstream input(query_file);
     if (!input) throw runtime_error("Cannot open query list: " + query_file);
     Map world;
@@ -215,7 +216,7 @@ static void run_benchmark(ostream &out, ControlSet &controls, const string &quer
         for (int radius : {20, 50}) {
             const string header = "=== " + map + " | long " + to_string(id) +
                                   " | radius " + to_string(radius) + " ===";
-            run_trial(out, world, controls, query, radius, suite, trial++, header);
+            run_trial(out, world, controls, query, radius, suite, robot, trial++, header);
         }
     }
     if (!input.eof() || trial == 0) throw runtime_error("Cannot read any more benchmark queries: " + query_file);
@@ -230,12 +231,24 @@ static Vertex parse_pose(const string &value) {
     return Vertex(i, j, heading);
 }
 
+static RobotSize parse_robot_size(const string &value) {
+    istringstream fields(value);
+    RobotSize robot;
+    char separator;
+    string extra;
+    if (!(fields >> robot.width >> separator >> robot.height) || separator != 'x' ||
+        (fields >> extra) || !robot.valid())
+        throw runtime_error("Expected a robot size with positive odd dimensions, e.g. 3x3: " + value);
+    return robot;
+}
+
 static void print_help() {
     cout << "mesh_astar --mode benchmark [--queries data/long_queries.txt]\n"
          << "          [--suite all|astar|repeated|dstar] [--out res/benchmark.txt] [--prim file]\n"
+         << "          [--robot-size 1x1]\n"
          << "mesh_astar --mode repeated-compare|repeated-dstar-extra-lite\n"
          << "          --map file --start \"row column heading\" --goal \"row column heading\"\n"
-         << "          --visibility-radius cells [--prim file] [--out-prefix prefix]\n";
+         << "          --visibility-radius cells [--prim file] [--out-prefix prefix] [--robot-size 1x1]\n";
 }
 
 int main(int argc, char **argv) {
@@ -244,7 +257,7 @@ int main(int argc, char **argv) {
             print_help();
             return 0;
         }
-        const set<string> common = {"--mode", "--prim"};
+        const set<string> common = {"--mode", "--prim", "--robot-size"};
         const set<string> batch = {"--queries", "--suite", "--out"};
         const set<string> single = {"--map", "--start", "--goal", "--visibility-radius", "--out-prefix"};
         map<string, string> options;
@@ -270,6 +283,7 @@ int main(int argc, char **argv) {
             if (parsed != value.size() || !isfinite(n)) throw runtime_error("Invalid number: " + value);
             return n;
         };
+        const RobotSize robot = parse_robot_size(option("--robot-size", "1x1"));
         MyHEAP heap;
         HEAP = &heap;
         ControlSet controls;
@@ -289,8 +303,9 @@ int main(int argc, char **argv) {
             if (!out) throw runtime_error("Cannot open benchmark output: " + report);
             out << setprecision(9) << "Long incremental benchmark; query list: " << queries
                 << "; control set: " << primitive_file << "; suite: " << selection
+                << "; robot size: " << robot.width << 'x' << robot.height
                 << "; exact goals; weight 1; sequential execution\n\n";
-            run_benchmark(out, controls, queries, suite);
+            run_benchmark(out, controls, queries, suite, robot);
         } else {
             const bool dstar = mode == "repeated-dstar-extra-lite";
             const auto suite = dstar ? Suite::DStarExtraLite : Suite::Astar;
@@ -304,9 +319,10 @@ int main(int argc, char **argv) {
             ofstream out(report);
             if (!out) throw runtime_error("Cannot open benchmark output: " + report);
             out << setprecision(9) << "Map: " << world.filename << "\nControl set: " << primitive_file
-                << "\nVisibility radius: " << radius << "\nHeuristic weight: 1\n";
+                << "\nVisibility radius: " << radius << "\nHeuristic weight: 1\n"
+                << "Robot size: " << robot.width << 'x' << robot.height << '\n';
             print_poses(out, query);
-            run_trial(out, world, controls, query, radius, suite);
+            run_trial(out, world, controls, query, radius, suite, robot);
         }
         return 0;
     } catch (const exception &e) {

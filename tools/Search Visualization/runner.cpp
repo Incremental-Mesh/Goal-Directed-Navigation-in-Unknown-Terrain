@@ -51,14 +51,17 @@ void record(Planner &planner, IncrementalScenario &scenario, ControlSet &control
 
 int main(int argc, char **argv) {
     try {
-        if (argc != 6) throw runtime_error("Expected map, start, goal, radius and variant");
+        if (argc != 6 && argc != 7)
+            throw runtime_error("Expected map, start, goal, radius, variant and optional robot size");
         MyHEAP heap;
         HEAP = &heap;
         ControlSet controls;
         controls.load_primitives("data/base_control_set.txt");
         Map world;
         world.read_file_to_cells(argv[1]);
-        IncrementalScenario scenario(world, controls, {parse_pose(argv[2]), parse_pose(argv[3])}, stod(argv[4]));
+        const auto robot = argc == 7 ? parse_robot_size(argv[6]) : RobotSize{};
+        IncrementalScenario scenario(world, controls, {parse_pose(argv[2]), parse_pose(argv[3])},
+                                     stod(argv[4]), robot);
         int variant = stoi(argv[5]);
         if (variant < 0 || variant > 7) throw runtime_error("Invalid variant");
         if (variant < 6) {

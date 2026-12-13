@@ -156,6 +156,10 @@ function draw(){
     if(plan)trajectory(plan.path.slice(frame-plan.move),current,palette.plan,true);
     trajectory(result.moves.slice(0,frame),start,palette.trail,false);
   }
+  const [robotWidth,robotHeight]=$('robot').value.split('x').map(Number);
+  ctx.fillStyle='rgba(16,46,37,.22)';ctx.strokeStyle='#102e25';ctx.lineWidth=1/scale;
+  ctx.fillRect(current[1]-robotWidth/2,current[0]-robotHeight/2,robotWidth,robotHeight);
+  ctx.strokeRect(current[1]-robotWidth/2,current[0]-robotHeight/2,robotWidth,robotHeight);
   ctx.restore();
   headingArrow(start,palette.start,15);
   headingArrow(goal,palette.goal,15);
@@ -182,7 +186,7 @@ $('run').onclick=async()=>{
   for(const input of $('settings').querySelectorAll('input'))if(!input.reportValidity())return;
   invalidate();picking=null;canvas.style.cursor='';$('settings').disabled=true;$('status').textContent='Searching…';
   try{
-    const query=new URLSearchParams({map:$('map').value,start:pose('start').join(' '),goal:pose('goal').join(' '),radius:$('radius').value,variant:$('algo').selectedIndex*2+$('graph').selectedIndex});
+    const query=new URLSearchParams({map:$('map').value,start:pose('start').join(' '),goal:pose('goal').join(' '),radius:$('radius').value,robot:$('robot').value,variant:$('algo').selectedIndex*2+$('graph').selectedIndex});
     result=await request('/run?'+query,{method:'POST'});
     poses=[pose('start')];for(const id of result.moves)poses.push(advance(poses.at(-1),id));
     $('status').textContent=result.stats.Status.replaceAll('_',' ');metricTable(result.stats);
@@ -193,7 +197,7 @@ $('run').onclick=async()=>{
 $('play').onclick=()=>timer?stop():play();$('speed').onchange=()=>{if(timer)play();};
 $('seek').oninput=()=>{stop();showFrame(Number($('seek').value));};
 $('terrain').onchange=draw;$('view').onchange=draw;$('map').onchange=loadMap;
-for(const id of ['algo','graph','radius'])$(id).oninput=invalidate;
+for(const id of ['algo','graph','radius','robot'])$(id).oninput=invalidate;
 $('export').onclick=async()=>{
   if(!result||exporting)return;
   stop();exporting=true;const saved=frame, status=$('status').textContent;
