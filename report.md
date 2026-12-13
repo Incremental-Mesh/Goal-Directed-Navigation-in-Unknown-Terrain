@@ -40,6 +40,16 @@ The median, mean, and upper percentiles show how slow episodes affect the aggreg
 
 ![Median, mean, 90th and 99th percentile search times for lattice and Mesh at each robot size](res/figures/mesh-time-tail.svg)
 
+### Mean and median search time by map
+
+Each pair of bars compares lattice and Mesh for the same algorithm and map. The figures pool all three robot sizes and both visibility radii, with the same valid-start filter as above. Each panel uses a zero-based vertical scale selected for that map and statistic.
+
+Mesh has a lower median in all 12 map and algorithm combinations. Its mean is lower for Repeated A* on Moscow 512 and higher in the other 11 combinations.
+
+![Mean search and reconstruction time for lattice and Mesh by algorithm on each of the four maps](res/figures/mesh-mean-time-by-map.svg)
+
+![Median search and reconstruction time for lattice and Mesh by algorithm on each of the four maps](res/figures/mesh-median-time-by-map.svg)
+
 ### Collision checks, replans, and outcomes
 
 Collision-check reductions use the lattice total as the baseline. Replan ratios use the Mesh total divided by the lattice total for the same group.

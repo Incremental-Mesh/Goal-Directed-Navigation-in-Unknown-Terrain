@@ -179,6 +179,64 @@ function timingTail() {
         'All valid starts, including unsuccessful runs. Algorithms, radii, and maps are pooled within each size.', 1140, 400, marks);
 }
 
+function timingBars(name, title, statistic) {
+    const marks = [];
+    const graphs = ['lattice', 'mesh'];
+    const tickFormat = new Intl.NumberFormat('en-US');
+    const valueFormat = new Intl.NumberFormat('en-US', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+
+    graphs.forEach((graph, index) => {
+        const x = 861 + 115 * index;
+        marks.push(rect(x, 90, 14, 11, palette[graph]), text(x + 21, 100, index === 0 ? 'Lattice' : 'Mesh', 'small'));
+    });
+
+    maps.forEach((map, index) => {
+        const left = 96 + 554 * (index % 2);
+        const top = 153 + 300 * Math.floor(index / 2);
+        const width = 440;
+        const bottom = top + 214;
+        const values = algorithms.map(algorithm => graphs.map(graph => {
+            const times = episodes.filter(ep => ep.map === map && ep.algorithm === algorithm &&
+                ep.graph === graph && ep.status !== 'invalid_start').map(ep => ep.time * 1000);
+            assert(times.length > 0);
+            return statistic(times);
+        }));
+        const paddedMax = Math.max(1, Math.max(...values.flat()) * 1.1);
+        const approxStep = paddedMax / 4;
+        const magnitude = 10 ** Math.floor(Math.log10(approxStep));
+        const tickStep = [1, 2, 2.5, 3, 5, 10].map(factor => factor * magnitude).find(step => step >= approxStep);
+        const tickCount = Math.ceil(paddedMax / tickStep);
+        const height = linear(0, tickCount * tickStep, 0, bottom - top);
+        const axisX = left - 66;
+        const axisY = (top + bottom) / 2;
+
+        marks.push(text(left + width / 2, top - 15, labels.get(map) ?? map, 'head', 'middle'),
+            `<g transform="rotate(-90 ${axisX} ${axisY})">` +
+            text(axisX, axisY, 'Search time (ms)', 'small', 'middle') + '</g>');
+        for (let tick = 0; tick <= tickCount; tick++) {
+            const value = tick * tickStep;
+            const y = bottom - height(value);
+            marks.push(line(left, y, left + width, y, tick === 0 ? palette.neutral : palette.grid),
+                text(left - 9, y + 4, tickFormat.format(value), 'tick', 'end'));
+        }
+        algorithms.forEach((algorithm, ai) => {
+            const center = left + width * (ai + .5) / algorithms.length;
+            marks.push(text(center, bottom + 24, algorithm, 'label', 'middle'));
+            graphs.forEach((graph, gi) => {
+                const value = values[ai][gi];
+                const x = center + (gi === 0 ? -29 : 29);
+                const barHeight = height(value);
+                const y = bottom - barHeight;
+                marks.push(rect(x - 22, y, 44, barHeight, palette[graph]),
+                    text(x, y - 7, valueFormat.format(value), 'tick', 'middle'));
+            });
+        });
+    });
+    save(name, title,
+        'Valid starts, including unsuccessful runs. Robot sizes and radii are pooled. Each map has its own vertical scale.',
+        1140, 715, marks);
+}
+
 function workMatrices() {
     const marks = [];
     const rowHeight = 43;
@@ -259,5 +317,7 @@ pairedFigure('steps', 'mesh-paired-search-steps', 'Paired OPEN search steps by p
     'Dot shows the median and line shows the middle 50%. Both variants reached the goal in each pair.',
     0, 16, [1, 4, 8, 12, 16], 'Mesh / lattice search steps  ·  above 1× means more steps for Mesh');
 timingTail();
+timingBars('mesh-mean-time-by-map', 'Mean search time by map and algorithm', values => sum(values, x => x) / values.length);
+timingBars('mesh-median-time-by-map', 'Median search time by map and algorithm', values => quantile(values, .5));
 workMatrices();
 outcomes();
