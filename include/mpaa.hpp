@@ -14,7 +14,7 @@ public:
     enum class Mode { Repeated, Adaptive, Multipath };
 
     EndpointAstar(Map &map, ControlSet &controls, Successors successors,
-                  Mode mode = Mode::Multipath, double heuristic_weight = 1.0);
+                  Mode mode = Mode::Multipath);
     void solve(const Vertex *start, const Vertex *finish);
 
     const char *const name;
@@ -37,7 +37,6 @@ private:
     Map &map;
     ControlSet &controls;
     const Mode mode;
-    const double heuristic_weight;
     int goal = -1;
     std::unordered_map<int, double> learned;
     std::unordered_map<int, int> next_primitive;

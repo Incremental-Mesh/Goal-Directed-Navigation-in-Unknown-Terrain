@@ -48,7 +48,7 @@ void EndpointAstar::search_mesh(const Vertex &start, const Vertex &finish) {
     std::unordered_map<int, EndpointLabel> labels;
     std::priority_queue<OpenCell> open;
     auto &start_label = labels.emplace(start_key, EndpointLabel{0.0}).first->second;
-    open.push({heuristic_weight * endpoint_h(start_cell), 0.0, start_cell.key(), &start_label});
+    open.push({endpoint_h(start_cell), 0.0, start_cell.key(), &start_label});
 
     vector<int> suffix;
     while (!open.empty()) {
@@ -115,7 +115,7 @@ void EndpointAstar::search_mesh(const Vertex &start, const Vertex &finish) {
                     if (!map.traversable(next.i, next.j)) continue;
                     label = labels.emplace(state, EndpointLabel{g, edge.primitive}).first;
                 }
-                open.push({g + heuristic_weight * endpoint_h(next), g, next.key(), &label->second});
+                open.push({g + endpoint_h(next), g, next.key(), &label->second});
             } else {
                 ++checked_cells;
                 if (!map.traversable(next.i, next.j)) continue;
@@ -130,7 +130,7 @@ void EndpointAstar::search_mesh(const Vertex &start, const Vertex &finish) {
                             h = std::min(h, completion.cost + endpoint_h(end));
                     }
                     if (!std::isfinite(h)) continue;
-                    f = current.g + heuristic_weight * h;
+                    f = current.g + h;
                 }
                 open.push({f, current.g, next.key(), current.origin});
             }

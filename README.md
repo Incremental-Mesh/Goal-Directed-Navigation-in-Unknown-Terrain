@@ -42,7 +42,6 @@ Executed cost: 16
 | `--map` | Path to a MovingAI grid map. The header contains `type octile`, `height`, `width`, and `map`, followed by the rows of the grid. In the [corridor map](examples/corridor.map), `.` marks a free cell and `@` marks a wall. |
 | `--start`, `--goal` | Three quoted integers in the order `"row column heading"`. Rows and columns start at zero in the upper-left corner. Heading indices range from 0 to 15. Heading 0 points right in the example. |
 | `--visibility-radius` | Nonnegative observation radius in grid cells. |
-| `--weight` | Heuristic weight, default `1`. With a weight greater than `1`, `repeated-compare` runs the two weighted Repeated A* variants and may return higher-cost paths. |
 | `--prim` | Motion primitive file. Each record describes the starting heading, relative endpoint and final heading, path length, ID, trajectory points, and cells to check for collisions. Defaults to the [base control set](data/base_control_set.txt). |
 | `--out-prefix` | Optional report filename prefix. To write to an existing directory, include a trailing `/` in its path. Defaults to `res/`. |
 
@@ -64,7 +63,7 @@ Run all eight planner variants sequentially on each query at visibility range of
 ./mesh_astar --mode benchmark --out res/benchmark.txt
 ```
 
-Use `--queries` to supply a query file in the same format. Use `--suite astar` for the six A* variants, `--suite repeated` for the Repeated A* pair, or `--suite dstar` for the two D* Extra Lite variants. A `--weight` greater than `1` selects the `repeated` suite by default. The paper tests weights `1`, `1.1`, `2`, `5`, and `10`. Each run overwrites the specified output file. Each episode header identifies the map, query ID, and visibility radius.
+Use `--queries` to supply a query file in the same format. Use `--suite astar` for the six A* variants, `--suite repeated` for the Repeated A* pair, or `--suite dstar` for the two D* Extra Lite variants. Each run overwrites the specified output file. Each episode header identifies the map, query ID, and visibility radius.
 
 The [historical benchmark report](report.md) summarizes measurements from the earlier endpoint-search implementation and links to its raw logs.
 

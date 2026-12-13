@@ -6,7 +6,6 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
-#include <stdexcept>
 
 namespace {
 
@@ -27,12 +26,8 @@ const char *planner_name(EndpointAstar::Successors successors, EndpointAstar::Mo
 } // namespace
 
 EndpointAstar::EndpointAstar(Map &map, ControlSet &controls, Successors successors,
-                             Mode mode, double heuristic_weight)
-    : name(planner_name(successors, mode)), map(map), controls(controls), mode(mode),
-      heuristic_weight(heuristic_weight) {
-    if (!std::isfinite(heuristic_weight) || heuristic_weight < 1.0 ||
-        (mode != Mode::Repeated && heuristic_weight != 1.0))
-        throw std::invalid_argument("Weighted search requires Repeated A* and a finite weight of at least 1");
+                             Mode mode)
+    : name(planner_name(successors, mode)), map(map), controls(controls), mode(mode) {
     if (successors == Successors::Mesh) mesh = &controls.mesh_graph();
 }
 
@@ -77,7 +72,7 @@ void EndpointAstar::search(const Vertex *start) {
     const bool reuse = mode == Mode::Multipath;
     const auto state_key = [this](ptrVertex vertex) { return key(*vertex.operator->()); };
     StateLatticeParams params(*start, map, controls,
-                              [&](ptrVertex vertex) { return heuristic_weight * heuristic(state_key(vertex)); });
+                              [&](ptrVertex vertex) { return heuristic(state_key(vertex)); });
 
     vector<int> suffix;
     const auto is_goal = [&](ptrSearchNode node) {
