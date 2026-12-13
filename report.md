@@ -40,15 +40,27 @@ The median, mean, and upper percentiles show how slow episodes affect the aggreg
 
 ![Median, mean, 90th and 99th percentile search times for lattice and Mesh at each robot size](res/figures/mesh-time-tail.svg)
 
-### Mean and median search time by map
+### Mean and median search time by map and robot size
 
-Each pair of bars compares lattice and Mesh for the same algorithm and map. The figures pool all three robot sizes and both visibility radii, with the same valid-start filter as above. Each panel uses a zero-based vertical scale selected for that map and statistic.
+Each pair of bars compares lattice and Mesh on the same queries. Both graphs reached the goal for the same robot size, algorithm, map, and visibility radius. The charts pool radii 20 and 50 within each size, and `n` shows the number of matched episodes per bar. For each map and statistic, the vertical scale is shared across the three robot sizes.
 
-Mesh has a lower median in all 12 map and algorithm combinations. Its mean is lower for Repeated A* on Moscow 512 and higher in the other 11 combinations.
+#### 1x1
 
-![Mean search and reconstruction time for lattice and Mesh by algorithm on each of the four maps](res/figures/mesh-mean-time-by-map.svg)
+![Mean search time for successful matched episodes by algorithm and map, 1x1 robot](res/figures/mesh-mean-time-by-map-1x1.svg)
 
-![Median search and reconstruction time for lattice and Mesh by algorithm on each of the four maps](res/figures/mesh-median-time-by-map.svg)
+![Median search time for successful matched episodes by algorithm and map, 1x1 robot](res/figures/mesh-median-time-by-map-1x1.svg)
+
+#### 3x3
+
+![Mean search time for successful matched episodes by algorithm and map, 3x3 robot](res/figures/mesh-mean-time-by-map-3x3.svg)
+
+![Median search time for successful matched episodes by algorithm and map, 3x3 robot](res/figures/mesh-median-time-by-map-3x3.svg)
+
+#### 5x5
+
+![Mean search time for successful matched episodes by algorithm and map, 5x5 robot](res/figures/mesh-mean-time-by-map-5x5.svg)
+
+![Median search time for successful matched episodes by algorithm and map, 5x5 robot](res/figures/mesh-median-time-by-map-5x5.svg)
 
 ### Collision checks, replans, and outcomes
 

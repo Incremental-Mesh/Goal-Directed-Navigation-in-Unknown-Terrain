@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="751" viewBox="0 0 1140 751" role="img" aria-labelledby="title desc">
+<title id="title">Mean search time · 5×5 robot</title><desc id="desc">Both graphs reached the goal in each pair. Visibility radii 20 and 50 are pooled.</desc>
+<style>text{font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:15px;fill:#16293a;font-variant-numeric:tabular-nums}.title{font-size:29px;font-weight:650}.sub{font-size:15px;fill:#4b6073}.head{font-size:18px;font-weight:650}.label{font-weight:600}.value{font-size:15px;font-weight:600}.tick{font-size:13px;fill:#4b6073}.small{font-size:14px;fill:#4b6073}.cell{font-size:16px;font-weight:650}</style>
+<rect x="0" y="0" width="1140" height="751" fill="#ffffff" />
+<text x="28" y="43" class="title" text-anchor="start">Mean search time · 5×5 robot</text>
+<text x="29" y="68" class="sub" text-anchor="start">Both graphs reached the goal in each pair. Visibility radii 20 and 50 are pooled.</text>
+<rect x="861" y="90" width="14" height="11" fill="#a85520" />
+<text x="882" y="100" class="small" text-anchor="start">Lattice</text>
+<rect x="976" y="90" width="14" height="11" fill="#00796c" />
+<text x="997" y="100" class="small" text-anchor="start">Mesh</text>
+<text x="316" y="138" class="head" text-anchor="middle">Labyrinth</text>
+<g transform="rotate(-90 30 260)"><text x="30" y="260" class="small" text-anchor="middle">Search time (ms)</text></g>
+<line x1="96" y1="367" x2="536" y2="367" stroke="#6f7e8d" stroke-width="1" />
+<text x="87" y="371" class="tick" text-anchor="end">0</text>
+<line x1="96" y1="295.6666666666667" x2="536" y2="295.6666666666667" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="299.6666666666667" class="tick" text-anchor="end">2,000</text>
+<line x1="96" y1="224.33333333333334" x2="536" y2="224.33333333333334" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="228.33333333333334" class="tick" text-anchor="end">4,000</text>
+<line x1="96" y1="153" x2="536" y2="153" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="157" class="tick" text-anchor="end">6,000</text>
+<text x="169.33333333333331" y="391" class="label" text-anchor="middle">Repeated A*</text>
+<text x="169.33333333333331" y="410" class="tick" text-anchor="middle">n = 76 pairs</text>
+<rect x="118.33333333333331" y="250.3104189741228" width="44" height="116.68958102587719" fill="#a85520" />
+<text x="140.33333333333331" y="243.3104189741228" class="tick" text-anchor="middle">3,271.7</text>
+<rect x="176.33333333333331" y="239.03699715131575" width="44" height="127.96300284868427" fill="#00796c" />
+<text x="198.33333333333331" y="232.03699715131575" class="tick" text-anchor="middle">3,587.7</text>
+<text x="316" y="391" class="label" text-anchor="middle">Adaptive A*</text>
+<text x="316" y="410" class="tick" text-anchor="middle">n = 76 pairs</text>
+<rect x="265" y="305.11846863201754" width="44" height="61.88153136798247" fill="#a85520" />
+<text x="287" y="298.11846863201754" class="tick" text-anchor="middle">1,735.0</text>
+<rect x="323" y="314.73015506578946" width="44" height="52.26984493421053" fill="#00796c" />
+<text x="345" y="307.73015506578946" class="tick" text-anchor="middle">1,465.5</text>
+<text x="462.6666666666667" y="391" class="label" text-anchor="middle">MPAA*</text>
+<text x="462.6666666666667" y="410" class="tick" text-anchor="middle">n = 76 pairs</text>
+<rect x="411.6666666666667" y="310.6577739236842" width="44" height="56.34222607631579" fill="#a85520" />
+<text x="433.6666666666667" y="303.6577739236842" class="tick" text-anchor="middle">1,579.7</text>
+<rect x="469.6666666666667" y="306.8254473285088" width="44" height="60.17455267149122" fill="#00796c" />
+<text x="491.6666666666667" y="299.8254473285088" class="tick" text-anchor="middle">1,687.1</text>
+<text x="870" y="138" class="head" text-anchor="middle">Hightown</text>
+<g transform="rotate(-90 584 260)"><text x="584" y="260" class="small" text-anchor="middle">Search time (ms)</text></g>
+<line x1="650" y1="367" x2="1090" y2="367" stroke="#6f7e8d" stroke-width="1" />
+<text x="641" y="371" class="tick" text-anchor="end">0</text>
+<line x1="650" y1="295.6666666666667" x2="1090" y2="295.6666666666667" stroke="#dce4ec" stroke-width="1" />
+<text x="641" y="299.6666666666667" class="tick" text-anchor="end">2,000</text>
+<line x1="650" y1="224.33333333333334" x2="1090" y2="224.33333333333334" stroke="#dce4ec" stroke-width="1" />
+<text x="641" y="228.33333333333334" class="tick" text-anchor="end">4,000</text>
+<line x1="650" y1="153" x2="1090" y2="153" stroke="#dce4ec" stroke-width="1" />
+<text x="641" y="157" class="tick" text-anchor="end">6,000</text>
+<text x="723.3333333333334" y="391" class="label" text-anchor="middle">Repeated A*</text>
+<text x="723.3333333333334" y="410" class="tick" text-anchor="middle">n = 29 pairs</text>
+<rect x="672.3333333333334" y="267.75677941034485" width="44" height="99.24322058965517" fill="#a85520" />
+<text x="694.3333333333334" y="260.75677941034485" class="tick" text-anchor="middle">2,782.5</text>
+<rect x="730.3333333333334" y="279.7051545597701" width="44" height="87.29484544022989" fill="#00796c" />
+<text x="752.3333333333334" y="272.7051545597701" class="tick" text-anchor="middle">2,447.5</text>
+<text x="870" y="391" class="label" text-anchor="middle">Adaptive A*</text>
+<text x="870" y="410" class="tick" text-anchor="middle">n = 29 pairs</text>
+<rect x="819" y="313.33802413793103" width="44" height="53.66197586206897" fill="#a85520" />
+<text x="841" y="306.33802413793103" class="tick" text-anchor="middle">1,504.5</text>
+<rect x="877" y="315.31012834712647" width="44" height="51.68987165287354" fill="#00796c" />
+<text x="899" y="308.31012834712647" class="tick" text-anchor="middle">1,449.2</text>
+<text x="1016.6666666666667" y="391" class="label" text-anchor="middle">MPAA*</text>
+<text x="1016.6666666666667" y="410" class="tick" text-anchor="middle">n = 29 pairs</text>
+<rect x="965.6666666666667" y="313.6653025781609" width="44" height="53.334697421839095" fill="#a85520" />
+<text x="987.6666666666667" y="306.6653025781609" class="tick" text-anchor="middle">1,495.4</text>
+<rect x="1023.6666666666667" y="320.3336360494253" width="44" height="46.66636395057471" fill="#00796c" />
+<text x="1045.6666666666667" y="313.3336360494253" class="tick" text-anchor="middle">1,308.4</text>
+<text x="316" y="458" class="head" text-anchor="middle">Moscow 512</text>
+<g transform="rotate(-90 30 580)"><text x="30" y="580" class="small" text-anchor="middle">Search time (ms)</text></g>
+<line x1="96" y1="687" x2="536" y2="687" stroke="#6f7e8d" stroke-width="1" />
+<text x="87" y="691" class="tick" text-anchor="end">0</text>
+<line x1="96" y1="633.5" x2="536" y2="633.5" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="637.5" class="tick" text-anchor="end">100</text>
+<line x1="96" y1="580" x2="536" y2="580" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="584" class="tick" text-anchor="end">200</text>
+<line x1="96" y1="526.5" x2="536" y2="526.5" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="530.5" class="tick" text-anchor="end">300</text>
+<line x1="96" y1="473" x2="536" y2="473" stroke="#dce4ec" stroke-width="1" />
+<text x="87" y="477" class="tick" text-anchor="end">400</text>
+<text x="169.33333333333331" y="711" class="label" text-anchor="middle">Repeated A*</text>
+<text x="169.33333333333331" y="730" class="tick" text-anchor="middle">n = 72 pairs</text>
+<rect x="118.33333333333331" y="495.6792607916667" width="44" height="191.3207392083333" fill="#a85520" />
+<text x="140.33333333333331" y="488.6792607916667" class="tick" text-anchor="middle">357.6</text>
+<rect x="176.33333333333331" y="555.4291553125" width="44" height="131.57084468749997" fill="#00796c" />
+<text x="198.33333333333331" y="548.4291553125" class="tick" text-anchor="middle">245.9</text>
+<text x="316" y="711" class="label" text-anchor="middle">Adaptive A*</text>
+<text x="316" y="730" class="tick" text-anchor="middle">n = 72 pairs</text>
+<rect x="265" y="536.5173615486112" width="44" height="150.48263845138882" fill="#a85520" />
+<text x="287" y="529.5173615486112" class="tick" text-anchor="middle">281.3</text>
+<rect x="323" y="574.9708134930555" width="44" height="112.02918650694444" fill="#00796c" />
+<text x="345" y="567.9708134930555" class="tick" text-anchor="middle">209.4</text>
+<text x="462.6666666666667" y="711" class="label" text-anchor="middle">MPAA*</text>
+<text x="462.6666666666667" y="730" class="tick" text-anchor="middle">n = 72 pairs</text>
+<rect x="411.6666666666667" y="530.5783778194444" width="44" height="156.42162218055557" fill="#a85520" />
+<text x="433.6666666666667" y="523.5783778194444" class="tick" text-anchor="middle">292.4</text>
+<rect x="469.6666666666667" y="573.5899049305556" width="44" height="113.41009506944444" fill="#00796c" />
+<text x="491.6666666666667" y="566.5899049305556" class="tick" text-anchor="middle">212.0</text>
+<text x="870" y="458" class="head" text-anchor="middle">AR0304SR</text>
+<g transform="rotate(-90 584 580)"><text x="584" y="580" class="small" text-anchor="middle">Search time (ms)</text></g>
+<line x1="650" y1="687" x2="1090" y2="687" stroke="#6f7e8d" stroke-width="1" />
+<text x="641" y="691" class="tick" text-anchor="end">0</text>
+<line x1="650" y1="633.5" x2="1090" y2="633.5" stroke="#dce4ec" stroke-width="1" />
+<text x="641" y="637.5" class="tick" text-anchor="end">250</text>
+<line x1="650" y1="580" x2="1090" y2="580" stroke="#dce4ec" stroke-width="1" />
+<text x="641" y="584" class="tick" text-anchor="end">500</text>
+<line x1="650" y1="526.5" x2="1090" y2="526.5" stroke="#dce4ec" stroke-width="1" />
+<text x="641" y="530.5" class="tick" text-anchor="end">750</text>
+<line x1="650" y1="473" x2="1090" y2="473" stroke="#dce4ec" stroke-width="1" />
+<text x="641" y="477" class="tick" text-anchor="end">1,000</text>
+<text x="723.3333333333334" y="711" class="label" text-anchor="middle">Repeated A*</text>
+<text x="723.3333333333334" y="730" class="tick" text-anchor="middle">n = 70 pairs</text>
+<rect x="672.3333333333334" y="513.8748905457143" width="44" height="173.12510945428576" fill="#a85520" />
+<text x="694.3333333333334" y="506.87489054571427" class="tick" text-anchor="middle">809.0</text>
+<rect x="730.3333333333334" y="567.4507098285715" width="44" height="119.54929017142855" fill="#00796c" />
+<text x="752.3333333333334" y="560.4507098285715" class="tick" text-anchor="middle">558.6</text>
+<text x="870" y="711" class="label" text-anchor="middle">Adaptive A*</text>
+<text x="870" y="730" class="tick" text-anchor="middle">n = 70 pairs</text>
+<rect x="819" y="548.0396087085714" width="44" height="138.96039129142855" fill="#a85520" />
+<text x="841" y="541.0396087085714" class="tick" text-anchor="middle">649.3</text>
+<rect x="877" y="559.3605556942857" width="44" height="127.63944430571433" fill="#00796c" />
+<text x="899" y="552.3605556942857" class="tick" text-anchor="middle">596.4</text>
+<text x="1016.6666666666667" y="711" class="label" text-anchor="middle">MPAA*</text>
+<text x="1016.6666666666667" y="730" class="tick" text-anchor="middle">n = 70 pairs</text>
+<rect x="965.6666666666667" y="546.0359841828572" width="44" height="140.96401581714284" fill="#a85520" />
+<text x="987.6666666666667" y="539.0359841828572" class="tick" text-anchor="middle">658.7</text>
+<rect x="1023.6666666666667" y="565.1709024057143" width="44" height="121.82909759428568" fill="#00796c" />
+<text x="1045.6666666666667" y="558.1709024057143" class="tick" text-anchor="middle">569.3</text>
+</svg>
