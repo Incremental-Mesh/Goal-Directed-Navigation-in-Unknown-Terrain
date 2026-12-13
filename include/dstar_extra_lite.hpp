@@ -5,11 +5,12 @@
 #include <array>
 #include <cstdint>
 #include <memory>
+#include <tuple>
 #include <unordered_set>
 
 #include "common.hpp"
+#include "mesh_graph.hpp"
 
-// Both predecessor generators search the directed motion-primitive lattice.
 // The map and control set must stay the same size/content (except occupancy).
 class DStarExtraLite {
 public:
@@ -25,7 +26,7 @@ public:
     vector<int> path;
     bool is_solved = false;
     double cost_path = -1.0, total_runtime = 0.0;
-    int steps = 0, checked_cells = 0;
+    std::int64_t steps = 0, checked_cells = 0;
     size_t nodes_cut = 0, seeds_reopened = 0;
 
 private:
@@ -37,22 +38,13 @@ private:
     struct SweepOffset {
         int i, j, primitive;
     };
-    struct MeshCell {
-        int i, j;
-        std::uint64_t checked_at = 0;
-        bool free = false;
-    };
 
     Map &map;
     ControlSet &controls;
-    const Predecessors predecessors;
     double key_bias = 0.0;
     int start = -1, goal = -1;
     std::array<vector<int>, NUM_HEADINGS> incoming;
     vector<SweepOffset> sweep_offsets;
-    vector<MeshCell> predecessor_mesh;
-    vector<vector<size_t>> reverse_traces;
-    std::uint64_t mesh_expansion = 0;
     std::unordered_map<int, Label> tree;
     std::unordered_map<int, bool> changed_cells;
     std::unique_ptr<SearchTree> frontier;
@@ -62,10 +54,31 @@ private:
     Vertex pose(int state) const;
     double distance(int a, int b) const;
     double first_key(int state, double g) const;
-    void compile_predecessor_mesh();
-    bool mesh_motion_is_free(const Vertex &to, int primitive_id);
     void enqueue(int state);
     void repair();
     void cut_branches(vector<int> roots, std::unordered_set<int> &seeds);
     void search();
+
+    struct MeshLabel {
+        double g;
+        MeshState::Id next = MeshState::none;
+        int primitive = -1;
+        size_t cell_slot = 0;
+        std::uint64_t revision = 0;
+    };
+    using MeshEntry = std::tuple<double, double, MeshState::Id, std::uint64_t>;
+
+    const MeshGraph *mesh = nullptr;
+    MeshState::Id mesh_start = MeshState::none, mesh_goal = MeshState::none;
+    std::unordered_map<MeshState::Id, MeshLabel> mesh_tree;
+    std::unordered_map<int, vector<int>> mesh_cells;
+    std::priority_queue<MeshEntry, vector<MeshEntry>, std::greater<MeshEntry>> mesh_open;
+    std::uint64_t mesh_revision = 0;
+
+    int cell_index(MeshState state) const;
+    double mesh_first_key(MeshState state, double g) const;
+    void mesh_enqueue(MeshState state, MeshLabel &label);
+    void repair_mesh();
+    void search_mesh();
+    void solve_mesh(const Vertex &from, const Vertex &finish);
 };

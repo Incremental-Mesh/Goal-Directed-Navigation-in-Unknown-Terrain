@@ -6,7 +6,7 @@
 struct PlanEvent {
     int move;
     vector<int> path;
-    int steps, checks;
+    std::int64_t steps, checks;
     double seconds;
 };
 

@@ -8,6 +8,8 @@ HEADERS = include/rassert.hpp include/common.hpp include/astar.hpp include/heap.
 
 OBJECTS += obj/incremental.o obj/mpaa.o obj/dstar_extra_lite.o
 HEADERS += include/incremental.hpp include/mpaa.hpp include/dstar_extra_lite.hpp
+OBJECTS += obj/mesh_graph.o obj/mesh_astar.o obj/mesh_dstar.o
+HEADERS += include/mesh_graph.hpp
 
 OUTPUT = mesh_astar
 .DEFAULT_GOAL := $(OUTPUT)

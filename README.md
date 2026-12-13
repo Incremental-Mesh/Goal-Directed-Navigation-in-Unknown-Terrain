@@ -2,11 +2,11 @@
 
 This project compares the **Mesh** and **lattice** approaches to goal-directed navigation in unknown terrain with motion primitives. An agent must reach a specified grid cell with a given heading while discovering obstacles within a limited visibility range. It treats unknown cells as free, follows short trajectories called motion primitives, and replans when a newly observed obstacle blocks its path.
 
-The lattice approach checks the cells swept by each motion primitive independently. Mesh shares collision checks along common segments of primitive traces. To measure how this difference affects navigation, the benchmark runs both approaches on the same queries with each of four planners (Repeated A*, Adaptive A*, Multipath Adaptive A*, and D* Extra Lite). 
+Lattice search expands poses and checks the full swept trace of each candidate motion primitive. Mesh search expands extended cells `(row, column, configuration)` as in [MeshA*](https://arxiv.org/html/2412.10320#S4). A configuration represents the primitives that share the current trace prefix. Intermediate edges have zero cost, and the final edge charges the primitive's length and records its ID. Repeated A*, Adaptive A*, and Multipath Adaptive A* search forward. D* Extra Lite searches the same mesh graph backward and repairs its search tree when cells change.
 
 ![Animated run of the Multipath Adaptive A* Mesh planner on the Moscow_0_512 map](examples/Moscow_0_512-MPAA_-Mesh.gif)
 
-*MPAA\* navigating the `Moscow_0_512` map with the Mesh approach.*
+*MPAA\* navigating the `Moscow_0_512` map with the earlier endpoint-search implementation.*
 
 ## Build
 
@@ -24,15 +24,13 @@ In the [example](examples/), the agent travels from left to right along a straig
 ./mesh_astar --mode repeated-compare --map examples/corridor.map --start "2 1 0" --goal "2 17 0" --visibility-radius 20
 ```
 
-Compare `res/result_EndpointComparison.txt` with the [reference report](examples/result_EndpointComparison.txt). All six variants should reach the goal in two moves and report the following values. Timings vary between runs.
+All six variants should reach the goal after one planner call at a total cost of 16. The number of moves and primitive IDs can vary because the corridor has several equal-cost paths. The [reference report](examples/result_EndpointComparison.txt) records the earlier endpoint-search implementation.
 
 ```text
 Status: reached
 Final pose: 2 17 0
 Replans: 1
-Executed moves: 2
 Executed cost: 16
-Executed primitive IDs: 384 384
 ```
 
 ## Inputs and outputs for a single run
@@ -47,7 +45,7 @@ Executed primitive IDs: 384 384
 
 The `repeated-compare` mode writes `result_EndpointComparison.txt`. To compare both D* Extra Lite variants on the same inputs, change the mode to `repeated-dstar-extra-lite` and open `result_DStarExtraLite.txt` in the output directory.
 
-Each algorithm reports its status, final pose, number of planner calls (`Replans` includes the first call), number and total cost of executed moves, and the primitive IDs in execution order. Use `Search steps` and `Planner collision checks` to compare search effort. Timings are in seconds. `Search + reconstruction` measures search and path reconstruction, while `Episode wall time` also includes sensing and movement.
+Each algorithm reports its status, final pose, number of planner calls (`Replans` includes the first call), number and total cost of executed moves, and the primitive IDs in execution order. `Search steps` counts queue processing at the respective graph granularity (poses for lattice and extended cells for mesh). `Planner collision checks` counts cell queries by the planner. Timings are in seconds. `Search + reconstruction` measures search and path reconstruction, while `Episode wall time` also includes sensing and movement.
 
 ## Reproduce the benchmark
 
@@ -65,7 +63,7 @@ Run all eight planner variants sequentially on each query at visibility range of
 
 Use `--queries` to supply a query file in the same format. Use `--suite astar` for the six A* variants or `--suite dstar` for the two D* Extra Lite variants. Each run overwrites the specified output file. Each episode header identifies the map, query ID, and visibility radius.
 
-The [benchmark report](report.md) summarizes the recorded results and links to the raw logs. Those measurements came from parallel workers, so timings can differ from a sequential run.
+The [historical benchmark report](report.md) summarizes measurements from the earlier endpoint-search implementation and links to its raw logs.
 
 ## Utilities
 
@@ -77,7 +75,8 @@ The [visualizer](tools/Search%20Visualization/) displays an individual run in a 
 vis='tools/Search Visualization'
 mkdir -p "$vis/build"
 g++ -std=c++17 -O2 -I include "$vis/runner.cpp" \
-    src/dstar_extra_lite.cpp src/heap.cpp src/incremental.cpp src/mpaa.cpp \
+    src/dstar_extra_lite.cpp src/heap.cpp src/incremental.cpp \
+    src/mesh_astar.cpp src/mesh_dstar.cpp src/mesh_graph.cpp src/mpaa.cpp \
     src/search_params.cpp src/searching.cpp src/structs.cpp -o "$vis/build/runner"
 node "$vis/server.cjs"
 ```

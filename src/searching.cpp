@@ -141,9 +141,6 @@ bool Map::traversable(int i, int j) {
 SearchNode::SearchNode(ptrVertex v) {
     vertex = v;
     parent = NULL_Node;
-    
-    // Default: Keep nodes in memory (State Lattice behavior).
-    // MeshA* overrides this for intermediate nodes.
 }
 
 bool NodeCompare::operator()(ptrSearchNode const (&n1), ptrSearchNode const (&n2)) const {

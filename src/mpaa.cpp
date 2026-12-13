@@ -27,9 +27,8 @@ const char *planner_name(EndpointAstar::Successors successors, EndpointAstar::Mo
 
 EndpointAstar::EndpointAstar(Map &map, ControlSet &controls, Successors successors,
                              Mode mode)
-    : name(planner_name(successors, mode)), map(map), controls(controls),
-      successors(successors), mode(mode) {
-    if (successors == Successors::Mesh) controls.compile_endpoint_mesh();
+    : name(planner_name(successors, mode)), map(map), controls(controls), mode(mode) {
+    if (successors == Successors::Mesh) mesh = &controls.mesh_graph();
 }
 
 int EndpointAstar::key(const Vertex &v) const {
@@ -76,7 +75,7 @@ bool EndpointAstar::reusable_suffix(int state, StateLatticeParams &params, vecto
 void EndpointAstar::search(const Vertex *start) {
     const bool reuse = mode == Mode::Multipath;
     const auto state_key = [this](ptrVertex vertex) { return key(*vertex.operator->()); };
-    StateLatticeParams params(*start, map, controls, successors == Successors::Mesh,
+    StateLatticeParams params(*start, map, controls,
                               [&](ptrVertex vertex) { return heuristic(state_key(vertex)); });
 
     vector<int> suffix;
@@ -137,9 +136,13 @@ void EndpointAstar::solve(const Vertex *start, const Vertex *finish) {
             goal = target;
             learned.clear();
             next_primitive.clear();
+            mesh_learned.clear();
+            mesh_suffix.clear();
             suffix_reuses = 0;
         }
-        if (map.traversable(start->i, start->j) && map.traversable(finish->i, finish->j))
-            search(start);
+        if (map.traversable(start->i, start->j) && map.traversable(finish->i, finish->j)) {
+            if (mesh) search_mesh(*start, *finish);
+            else search(start);
+        }
     }
 }

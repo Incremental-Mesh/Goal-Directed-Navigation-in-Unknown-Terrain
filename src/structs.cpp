@@ -2,12 +2,11 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
-#include <map>
-#include <tuple>
 
 #include "structs.hpp"
 #include "common.hpp"
 #include "rassert.hpp"
+#include "mesh_graph.hpp"
 
 // Global memory pool
 extern MyHEAP* HEAP;
@@ -69,7 +68,7 @@ void ControlSet::load_primitives(string _file) {
     */
 
     filename = _file;
-    endpoint_mesh.clear();
+    mesh.reset();
     ifstream file(_file);
     rassert(file.is_open(), "Error: Cannot open Control Set file: " + _file);
     
@@ -175,44 +174,9 @@ void ControlSet::load_primitives(string _file) {
     cout << "Motion Primitives loaded successfully from " << _file << endl;
 }
 
-void ControlSet::compile_endpoint_mesh() {
-    if (!endpoint_mesh.empty()) return;
-
-    struct Branch {
-        map<pair<int, int>, size_t> children;
-        vector<int> endpoints;
-    };
-
-    endpoint_mesh.resize(NUM_HEADINGS);
-    for (int heading = 0; heading < NUM_HEADINGS; ++heading) {
-        vector<Branch> branches(1);
-        for (int id : prims_by_heading[heading]) {
-            const Primitive *prim = list_all_prims[id];
-            size_t branch = 0;
-            for (size_t k = 0; k < prim->swept_cells_i.size(); ++k) {
-                auto child = branches[branch].children.emplace(
-                    make_pair(prim->swept_cells_i[k], prim->swept_cells_j[k]), branches.size());
-                branch = child.first->second;
-                if (child.second) branches.emplace_back();
-            }
-            branches[branch].endpoints.push_back(id);
-        }
-
-        auto &steps = endpoint_mesh[heading];
-        auto flatten = [&](auto &visit, size_t branch) -> void {
-            for (int id : branches[branch].endpoints) {
-                const auto goal = list_all_prims[id]->goal;
-                steps.push_back({goal->i, goal->j, id, steps.size() + 1});
-            }
-            for (const auto &child : branches[branch].children) {
-                const size_t index = steps.size();
-                steps.push_back({child.first.first, child.first.second, -1, 0});
-                visit(visit, child.second);
-                steps[index].after_subtree = steps.size();
-            }
-        };
-        flatten(flatten, 0);
-    }
+const MeshGraph &ControlSet::mesh_graph() {
+    if (!mesh) mesh = std::make_unique<MeshGraph>(*this);
+    return *mesh;
 }
 
 vector<int>& ControlSet::get_prims_by_heading(int heading) {

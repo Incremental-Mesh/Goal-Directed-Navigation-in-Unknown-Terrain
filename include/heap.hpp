@@ -76,9 +76,6 @@ struct MyHEAP {
     // Allocates a Vertex for Lattice-based search (State: x, y, theta).
     ptrVertex new_Vertex(int i, int j, int theta);
 
-    // Allocates a Vertex for MeshA* (Extended Cell: x, y, Psi).
-    // Note: 'info' legacy parameter removed.
-    
     // Allocates a SearchNode wrapping a given Vertex.
     ptrSearchNode new_SearchNode(ptrVertex v);
     

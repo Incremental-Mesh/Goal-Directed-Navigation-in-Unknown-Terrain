@@ -4,6 +4,7 @@
 #include <string>
 #include <tuple>
 #include <map>
+#include <memory>
 
 #include "heap.hpp"
 
@@ -12,6 +13,7 @@ using namespace std;
 // Forward declarations
 struct Primitive;
 struct ControlSet;
+class MeshGraph;
 
 // -----------------------------------------------------------------------------
 // Data Structures
@@ -65,15 +67,9 @@ struct ControlSet {
     vector<int>& get_prims_by_heading(int heading);
     double cost(int id);
 
-    struct MeshStep {
-        int i, j;
-        int primitive_id; // -1 for a collision check; otherwise emit an endpoint.
-        size_t after_subtree;
-    };
-
-    void compile_endpoint_mesh();
-    vector<vector<MeshStep>> endpoint_mesh;
-    
-    
+    const MeshGraph &mesh_graph();
     ~ControlSet();
+
+private:
+    std::unique_ptr<MeshGraph> mesh;
 };
