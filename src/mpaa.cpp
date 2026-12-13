@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <stdexcept>
 
 namespace {
 
@@ -26,13 +27,13 @@ const char *planner_name(EndpointAstar::Successors successors, EndpointAstar::Mo
 } // namespace
 
 EndpointAstar::EndpointAstar(Map &map, ControlSet &controls, Successors successors,
-                             Mode mode)
-    : name(planner_name(successors, mode)), map(map), controls(controls), mode(mode) {
+                             Mode mode, double heuristic_weight)
+    : name(planner_name(successors, mode)), map(map), controls(controls), mode(mode),
+      heuristic_weight(heuristic_weight) {
+    if (!std::isfinite(heuristic_weight) || heuristic_weight < 1.0 ||
+        (mode != Mode::Repeated && heuristic_weight != 1.0))
+        throw std::invalid_argument("Weighted search requires Repeated A* and a finite weight of at least 1");
     if (successors == Successors::Mesh) mesh = &controls.mesh_graph();
-}
-
-int EndpointAstar::key(const Vertex &v) const {
-    return (v.i * map.width + v.j) * NUM_HEADINGS + v.theta;
 }
 
 Vertex EndpointAstar::pose(int state) const {
@@ -47,7 +48,7 @@ double EndpointAstar::heuristic(int state) const {
     return std::hypot(from.i - to.i, from.j - to.j);
 }
 
-bool EndpointAstar::reusable_suffix(int state, StateLatticeParams &params, vector<int> &suffix) {
+bool EndpointAstar::reusable_suffix(int state, std::int64_t &checks, vector<int> &suffix) {
     suffix.clear();
     // A chain of tight edges is still optimal if it reaches the goal and
     // every primitive is still collision-free on the current planning map.
@@ -62,7 +63,7 @@ bool EndpointAstar::reusable_suffix(int state, StateLatticeParams &params, vecto
         const double via_next = controls.cost(id) + heuristic(next);
         const double tolerance = 1e-10 * std::max({1.0, h, via_next});
         if (std::abs(h - via_next) > tolerance) return false;
-        if (!params.motion_is_free(from, primitive)) {
+        if (!endpoint_motion_is_free(map, from, primitive, checks)) {
             next_primitive.erase(link);
             return false;
         }
@@ -76,7 +77,7 @@ void EndpointAstar::search(const Vertex *start) {
     const bool reuse = mode == Mode::Multipath;
     const auto state_key = [this](ptrVertex vertex) { return key(*vertex.operator->()); };
     StateLatticeParams params(*start, map, controls,
-                              [&](ptrVertex vertex) { return heuristic(state_key(vertex)); });
+                              [&](ptrVertex vertex) { return heuristic_weight * heuristic(state_key(vertex)); });
 
     vector<int> suffix;
     const auto is_goal = [&](ptrSearchNode node) {
@@ -85,7 +86,7 @@ void EndpointAstar::search(const Vertex *start) {
             suffix.clear();
             return true;
         }
-        return reuse && reusable_suffix(state, params, suffix);
+        return reuse && reusable_suffix(state, params.checked_cells, suffix);
     };
 
     using Clock = std::chrono::steady_clock;
@@ -136,8 +137,6 @@ void EndpointAstar::solve(const Vertex *start, const Vertex *finish) {
             goal = target;
             learned.clear();
             next_primitive.clear();
-            mesh_learned.clear();
-            mesh_suffix.clear();
             suffix_reuses = 0;
         }
         if (map.traversable(start->i, start->j) && map.traversable(finish->i, finish->j)) {

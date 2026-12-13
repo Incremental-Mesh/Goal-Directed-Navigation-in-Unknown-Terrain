@@ -4,6 +4,8 @@ This project compares the **Mesh** and **lattice** approaches to goal-directed n
 
 Lattice search expands poses and checks the full swept trace of each candidate motion primitive. Mesh search expands extended cells `(row, column, configuration)` as in [MeshA*](https://arxiv.org/html/2412.10320#S4). A configuration represents the primitives that share the current trace prefix. Intermediate edges have zero cost, and the final edge charges the primitive's length and records its ID. Repeated A*, Adaptive A*, and Multipath Adaptive A* search forward. D* Extra Lite searches the same mesh graph backward and repairs its search tree when cells change.
 
+Forward mesh search uses precomputed configuration transitions and prunes a prefix when each completion is out of bounds or dominated by a known route. Regular extended cells live only in OPEN. Path reconstruction, adaptive heuristic updates, and MPAA* suffix caching use the initial extended cells. D* Extra Lite retains intermediate labels so that occupancy changes can invalidate the branches that cross those cells.
+
 ![Animated run of the Multipath Adaptive A* Mesh planner on the Moscow_0_512 map](examples/Moscow_0_512-MPAA_-Mesh.gif)
 
 *MPAA\* navigating the `Moscow_0_512` map with the earlier endpoint-search implementation.*
@@ -40,6 +42,7 @@ Executed cost: 16
 | `--map` | Path to a MovingAI grid map. The header contains `type octile`, `height`, `width`, and `map`, followed by the rows of the grid. In the [corridor map](examples/corridor.map), `.` marks a free cell and `@` marks a wall. |
 | `--start`, `--goal` | Three quoted integers in the order `"row column heading"`. Rows and columns start at zero in the upper-left corner. Heading indices range from 0 to 15. Heading 0 points right in the example. |
 | `--visibility-radius` | Nonnegative observation radius in grid cells. |
+| `--weight` | Heuristic weight, default `1`. With a weight greater than `1`, `repeated-compare` runs the two weighted Repeated A* variants and may return higher-cost paths. |
 | `--prim` | Motion primitive file. Each record describes the starting heading, relative endpoint and final heading, path length, ID, trajectory points, and cells to check for collisions. Defaults to the [base control set](data/base_control_set.txt). |
 | `--out-prefix` | Optional report filename prefix. To write to an existing directory, include a trailing `/` in its path. Defaults to `res/`. |
 
@@ -61,7 +64,7 @@ Run all eight planner variants sequentially on each query at visibility range of
 ./mesh_astar --mode benchmark --out res/benchmark.txt
 ```
 
-Use `--queries` to supply a query file in the same format. Use `--suite astar` for the six A* variants or `--suite dstar` for the two D* Extra Lite variants. Each run overwrites the specified output file. Each episode header identifies the map, query ID, and visibility radius.
+Use `--queries` to supply a query file in the same format. Use `--suite astar` for the six A* variants, `--suite repeated` for the Repeated A* pair, or `--suite dstar` for the two D* Extra Lite variants. A `--weight` greater than `1` selects the `repeated` suite by default. The paper tests weights `1`, `1.1`, `2`, `5`, and `10`. Each run overwrites the specified output file. Each episode header identifies the map, query ID, and visibility radius.
 
 The [historical benchmark report](report.md) summarizes measurements from the earlier endpoint-search implementation and links to its raw logs.
 

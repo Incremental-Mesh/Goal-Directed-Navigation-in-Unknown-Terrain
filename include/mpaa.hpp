@@ -5,8 +5,6 @@
 
 #include <unordered_map>
 
-struct StateLatticeParams;
-
 // Replanning to an exact pose on a fixed-size map.
 // In adaptive modes, traversable cells may become blocked between calls
 // with the same goal, but not the reverse.
@@ -16,7 +14,7 @@ public:
     enum class Mode { Repeated, Adaptive, Multipath };
 
     EndpointAstar(Map &map, ControlSet &controls, Successors successors,
-                  Mode mode = Mode::Multipath);
+                  Mode mode = Mode::Multipath, double heuristic_weight = 1.0);
     void solve(const Vertex *start, const Vertex *finish);
 
     const char *const name;
@@ -28,28 +26,20 @@ public:
     size_t suffix_reuses = 0; // Successful early stops since the goal was set.
 
 private:
-    int key(const Vertex &v) const;
+    int key(int i, int j, int heading) const { return (i * map.width + j) * NUM_HEADINGS + heading; }
+    int key(const Vertex &v) const { return key(v.i, v.j, v.theta); }
     Vertex pose(int state) const;
     double heuristic(int state) const;
-    bool reusable_suffix(int state, StateLatticeParams &params, vector<int> &suffix);
+    bool reusable_suffix(int state, std::int64_t &checks, vector<int> &suffix);
     void search(const Vertex *start);
     void search_mesh(const Vertex &start, const Vertex &finish);
-    double mesh_heuristic(MeshState state, const Vertex &finish) const;
-    bool reusable_mesh_suffix(MeshState::Id state, MeshState::Id target,
-                              const Vertex &finish, vector<int> &suffix);
-
-    struct MeshLink {
-        MeshState::Id next;
-        int primitive;
-    };
 
     Map &map;
     ControlSet &controls;
     const Mode mode;
+    const double heuristic_weight;
     int goal = -1;
     std::unordered_map<int, double> learned;
     std::unordered_map<int, int> next_primitive;
     const MeshGraph *mesh = nullptr;
-    std::unordered_map<MeshState::Id, double> mesh_learned;
-    std::unordered_map<MeshState::Id, MeshLink> mesh_suffix;
 };

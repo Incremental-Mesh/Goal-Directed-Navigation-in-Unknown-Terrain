@@ -2,13 +2,11 @@
 
 #include <algorithm>
 #include <chrono>
-#include <cmath>
 
 namespace {
 
-struct MeshLabel {
+struct EndpointLabel {
     double g;
-    MeshState::Id parent = MeshState::none;
     int primitive = -1;
     bool expanded = false;
 };
@@ -16,6 +14,7 @@ struct MeshLabel {
 struct OpenCell {
     double f, g;
     MeshState::Id state;
+    const EndpointLabel *origin;
 
     bool operator<(const OpenCell &other) const {
         if (f != other.f) return f > other.f;
@@ -26,115 +25,115 @@ struct OpenCell {
 
 } // namespace
 
-double EndpointAstar::mesh_heuristic(MeshState state, const Vertex &finish) const {
-    const auto known = mesh_learned.find(state.key());
-    if (known != mesh_learned.end()) return known->second;
-    const auto distance = [&](int i, int j) { return mesh_distance(i - finish.i, j - finish.j); };
-    if (state.initial()) return distance(state.i, state.j);
-
-    // Internal edges are free. The first cost is paid at one of these endpoints.
-    double best = std::numeric_limits<double>::infinity();
-    for (const auto &edge : (*mesh)[state.configuration].finals)
-        best = std::min(best, edge.cost + distance(state.i + edge.di, state.j + edge.dj));
-    return best;
-}
-
-bool EndpointAstar::reusable_mesh_suffix(MeshState::Id state, MeshState::Id target,
-                                         const Vertex &finish, vector<int> &suffix) {
-    suffix.clear();
-    for (size_t length = 0; state != target && length < mesh_suffix.size(); ++length) {
-        const auto link = mesh_suffix.find(state);
-        if (link == mesh_suffix.end()) return false;
-        const auto next = MeshState::decode(link->second.next);
-        const int id = link->second.primitive;
-        const double cost = id < 0 ? 0.0 : controls.cost(id);
-        const double h = mesh_heuristic(MeshState::decode(state), finish);
-        const double via_next = cost + mesh_heuristic(next, finish);
-        if (std::abs(h - via_next) > 1e-10 * std::max({1.0, h, via_next})) return false;
-        ++checked_cells;
-        if (!map.traversable(next.i, next.j)) {
-            mesh_suffix.erase(link);
-            return false;
-        }
-        if (id >= 0) suffix.push_back(id);
-        state = next.key();
-    }
-    return state == target;
-}
-
 void EndpointAstar::search_mesh(const Vertex &start, const Vertex &finish) {
     const auto begin = std::chrono::steady_clock::now();
     const MeshState start_cell{start.i, start.j, start.theta};
-    const auto target = MeshState{finish.i, finish.j, finish.theta}.key();
+    const int start_key = key(start);
+    const bool adaptive = mode != Mode::Repeated;
     const bool reuse = mode == Mode::Multipath;
+    const auto endpoint_key = [&](MeshState cell) {
+        return key(cell.i, cell.j, cell.configuration);
+    };
+    const auto endpoint_h = [&](MeshState cell) {
+        if (adaptive) {
+            const auto known = learned.find(endpoint_key(cell));
+            if (known != learned.end()) return known->second;
+        }
+        return mesh_distance(cell.i - finish.i, cell.j - finish.j);
+    };
+
+    // Regular configurations have one prefix and every prefix edge costs zero.
+    // They only need an OPEN entry referring to the label at their origin.
+    // References to unordered_map elements survive insertions and rehashing.
+    std::unordered_map<int, EndpointLabel> labels;
     std::priority_queue<OpenCell> open;
-    std::unordered_map<MeshState::Id, MeshLabel> labels;
-    labels.emplace(start_cell.key(), MeshLabel{0.0});
-    open.push({mesh_heuristic(start_cell, finish), 0.0, start_cell.key()});
+    auto &start_label = labels.emplace(start_key, EndpointLabel{0.0}).first->second;
+    open.push({heuristic_weight * endpoint_h(start_cell), 0.0, start_cell.key(), &start_label});
 
     vector<int> suffix;
     while (!open.empty()) {
         const auto current = open.top();
         open.pop();
-        auto &label = labels.at(current.state);
-        if (current.g != label.g) continue;
+        if (current.g != current.origin->g) continue;
         ++steps;
-        if (current.state == target ||
-            (reuse && reusable_mesh_suffix(current.state, target, finish, suffix))) {
-            if (current.state == target) suffix.clear();
-            else ++suffix_reuses;
-            if (mode != Mode::Repeated) {
-                for (const auto &entry : labels) {
-                    if (!entry.second.expanded) continue;
-                    const auto cell = MeshState::decode(entry.first);
-                    const double h = mesh_heuristic(cell, finish);
-                    mesh_learned[entry.first] = std::max(h, current.f - entry.second.g);
-                }
-            }
-            for (auto state = current.state; state != start_cell.key();) {
-                const auto &link = labels.at(state);
-                if (link.primitive >= 0) path.push_back(link.primitive);
-                if (reuse) mesh_suffix[link.parent] = {state, link.primitive};
-                state = link.parent;
-            }
-            std::reverse(path.begin(), path.end());
-            path.insert(path.end(), suffix.begin(), suffix.end());
-            cost_path = 0.0;
-            for (int id : path) cost_path += controls.cost(id);
-            is_solved = true;
-            break;
-        }
-
         const auto cell = MeshState::decode(current.state);
         const auto &config = (*mesh)[cell.configuration];
-        // Every completion is already reachable at no greater cost.
-        if (!cell.initial() && std::all_of(config.finals.begin(), config.finals.end(),
-            [&](const MeshGraph::Edge &edge) {
-                const auto end = edge.follow(cell);
-                if (!map.in_bounds(end.i, end.j)) return true;
-                const auto known = labels.find(end.key());
-                return known != labels.end() && known->second.g <= current.g + edge.cost;
-            })) continue;
 
-        label.expanded = true;
+        if (cell.initial()) {
+            const int state = endpoint_key(cell);
+            if (state == goal || (reuse && reusable_suffix(state, checked_cells, suffix))) {
+                if (state == goal) suffix.clear();
+                else ++suffix_reuses;
+                if (adaptive) {
+                    // Lift the learned endpoint heuristic to regular cells on demand.
+                    for (const auto &entry : labels) {
+                        if (!entry.second.expanded) continue;
+                        const double h = heuristic(entry.first);
+                        learned[entry.first] = std::max(h, current.f - entry.second.g);
+                    }
+                }
+                for (int id = state; id != start_key;) {
+                    const int primitive_id = labels.at(id).primitive;
+                    const auto &primitive = *controls.list_all_prims[primitive_id];
+                    const auto end = pose(id);
+                    id = key(end.i - primitive.goal->i, end.j - primitive.goal->j, primitive.start_theta);
+                    path.push_back(primitive_id);
+                    if (reuse) next_primitive[id] = primitive_id;
+                }
+                std::reverse(path.begin(), path.end());
+                path.insert(path.end(), suffix.begin(), suffix.end());
+                cost_path = 0.0;
+                for (int id : path) cost_path += controls.cost(id);
+                is_solved = true;
+                break;
+            }
+            labels.at(state).expanded = true;
+        } else if (std::all_of(config.finals.begin(), config.finals.end(), [&](const MeshGraph::Edge &edge) {
+            const auto end = edge.follow(cell);
+            if (!map.in_bounds(end.i, end.j)) return true;
+            const auto known = labels.find(endpoint_key(end));
+            return known != labels.end() && known->second.g <= current.g + edge.cost;
+        })) {
+            continue; // Every completion is unavailable or dominated by a known route.
+        }
+
         for (const auto &edge : config.outgoing) {
             const auto next = edge.follow(cell);
             if (!map.in_bounds(next.i, next.j)) {
                 ++checked_cells;
                 continue;
             }
-            const auto state = next.key();
-            const double g = current.g + edge.cost;
-            const auto previous = labels.find(state);
-            if (previous != labels.end()) {
-                if (previous->second.g <= g) continue;
-                previous->second = {g, current.state, edge.primitive};
+            if (next.initial()) {
+                const int state = endpoint_key(next);
+                const double g = current.g + edge.cost;
+                auto label = labels.find(state);
+                if (label != labels.end()) {
+                    if (label->second.g <= g) continue;
+                    label->second = {g, edge.primitive};
+                } else {
+                    ++checked_cells;
+                    if (!map.traversable(next.i, next.j)) continue;
+                    label = labels.emplace(state, EndpointLabel{g, edge.primitive}).first;
+                }
+                open.push({g + heuristic_weight * endpoint_h(next), g, next.key(), &label->second});
             } else {
                 ++checked_cells;
                 if (!map.traversable(next.i, next.j)) continue;
-                labels.emplace(state, MeshLabel{g, current.state, edge.primitive});
+                const auto &finals = (*mesh)[next.configuration].finals;
+                double f = current.f;
+                // A regular successor can only narrow its parent's completion set.
+                if (cell.initial() || finals.size() != config.finals.size()) {
+                    double h = std::numeric_limits<double>::infinity();
+                    for (const auto &completion : finals) {
+                        const auto end = completion.follow(next);
+                        if (map.in_bounds(end.i, end.j))
+                            h = std::min(h, completion.cost + endpoint_h(end));
+                    }
+                    if (!std::isfinite(h)) continue;
+                    f = current.g + heuristic_weight * h;
+                }
+                open.push({f, current.g, next.key(), current.origin});
             }
-            open.push({g + mesh_heuristic(next, finish), g, state});
         }
     }
     total_runtime = std::chrono::duration<double>(std::chrono::steady_clock::now() - begin).count();

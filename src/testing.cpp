@@ -143,10 +143,10 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
 }
 
 
-enum class Suite { All, Astar, DStarExtraLite };
+enum class Suite { All, Astar, Repeated, DStarExtraLite };
 
 static void run_variant(ostream &out, const Map &world, ControlSet &controls,
-                        const PlanningQuery &query, double radius, size_t variant) {
+                        const PlanningQuery &query, double radius, size_t variant, double weight) {
     IncrementalScenario scenario(world, controls, query, radius);
     if (variant < 6) {
         using Mode = EndpointAstar::Mode;
@@ -154,7 +154,7 @@ static void run_variant(ostream &out, const Map &world, ControlSet &controls,
         const Mode modes[] = {Mode::Repeated, Mode::Adaptive, Mode::Multipath};
         EndpointAstar planner(scenario.planning_map(), controls,
                               variant % 2 == 0 ? Successors::Lattice : Successors::Mesh,
-                              modes[variant / 2]);
+                              modes[variant / 2], weight);
         run_repeated_episode(out, scenario, planner, controls);
         out << "Cached suffix reuses: " << planner.suffix_reuses << "\n\n";
     } else {
@@ -173,7 +173,7 @@ static void print_poses(ostream &out, const PlanningQuery &query) {
 }
 
 static void run_trial(ostream &out, const Map &world, ControlSet &controls,
-                      const PlanningQuery &query, double radius, Suite suite,
+                      const PlanningQuery &query, double radius, Suite suite, double weight,
                       size_t trial_index = 0, const string &header = "") {
     const size_t first = suite == Suite::DStarExtraLite ? 6 : 0;
     const size_t count = suite == Suite::All ? 8 : suite == Suite::Astar ? 6 : 2;
@@ -183,14 +183,15 @@ static void run_trial(ostream &out, const Map &world, ControlSet &controls,
             out << header << "\nVariant: " << variant << '\n';
             print_poses(out, query);
         }
-        run_variant(out, world, controls, query, radius, variant);
+        run_variant(out, world, controls, query, radius, variant, weight);
         if (!header.empty()) out << "End episode\n\n";
         out.flush();
         if (!out) throw runtime_error("Cannot write benchmark results");
     }
 }
 
-static void run_benchmark(ostream &out, ControlSet &controls, const string &query_file, Suite suite) {
+static void run_benchmark(ostream &out, ControlSet &controls, const string &query_file,
+                          Suite suite, double weight) {
     ifstream input(query_file);
     if (!input) throw runtime_error("Cannot open query list: " + query_file);
     Map world;
@@ -215,7 +216,7 @@ static void run_benchmark(ostream &out, ControlSet &controls, const string &quer
         for (int radius : {20, 50}) {
             const string header = "=== " + map + " | long " + to_string(id) +
                                   " | radius " + to_string(radius) + " ===";
-            run_trial(out, world, controls, query, radius, suite, trial++, header);
+            run_trial(out, world, controls, query, radius, suite, weight, trial++, header);
         }
     }
     if (!input.eof() || trial == 0) throw runtime_error("Cannot read any more benchmark queries: " + query_file);
@@ -232,10 +233,11 @@ static Vertex parse_pose(const string &value) {
 
 static void print_help() {
     cout << "mesh_astar --mode benchmark [--queries data/long_queries.txt]\n"
-         << "          [--suite all|astar|dstar] [--out res/benchmark.txt] [--prim file]\n"
+         << "          [--suite all|astar|repeated|dstar] [--out res/benchmark.txt] [--prim file]\n"
          << "mesh_astar --mode repeated-compare|repeated-dstar-extra-lite\n"
          << "          --map file --start \"row column heading\" --goal \"row column heading\"\n"
-         << "          --visibility-radius cells [--prim file] [--out-prefix prefix]\n";
+         << "          --visibility-radius cells [--prim file] [--out-prefix prefix]\n"
+         << "          [--weight w] (w >= 1; w > 1 compares the two Repeated A* variants)\n";
 }
 
 int main(int argc, char **argv) {
@@ -270,8 +272,11 @@ int main(int argc, char **argv) {
             if (parsed != value.size() || !isfinite(n)) throw runtime_error("Invalid number: " + value);
             return n;
         };
-        if (parse_number(option("--weight", "1")) != 1.0)
-            throw runtime_error("The retained planners require weight 1");
+        const double weight = parse_number(option("--weight", "1"));
+        if (weight < 1.0) throw runtime_error("Heuristic weight must be at least 1");
+        const bool weighted = weight > 1.0;
+        if (weighted && mode == "repeated-dstar-extra-lite")
+            throw runtime_error("D* Extra Lite requires weight 1");
 
         MyHEAP heap;
         HEAP = &heap;
@@ -279,10 +284,13 @@ int main(int argc, char **argv) {
         const auto primitive_file = option("--prim", "data/base_control_set.txt");
         controls.load_primitives(primitive_file);
         if (benchmark) {
-            const auto selection = option("--suite", "all");
+            const auto selection = option("--suite", weighted ? "repeated" : "all");
             const Suite suite = selection == "astar" ? Suite::Astar
+                              : selection == "repeated" ? Suite::Repeated
                               : selection == "dstar" ? Suite::DStarExtraLite : Suite::All;
             if (suite == Suite::All && selection != "all") throw runtime_error("Unknown suite: " + selection);
+            if (weighted && suite != Suite::Repeated)
+                throw runtime_error("Use --suite repeated with weight greater than 1");
             const auto report = option("--out", "res/benchmark.txt");
             const auto queries = option("--queries", "data/long_queries.txt");
             if (filesystem::exists(report) && filesystem::equivalent(report, queries))
@@ -291,11 +299,11 @@ int main(int argc, char **argv) {
             if (!out) throw runtime_error("Cannot open benchmark output: " + report);
             out << setprecision(9) << "Long incremental benchmark; query list: " << queries
                 << "; control set: " << primitive_file << "; suite: " << selection
-                << "; exact goals; weight 1; sequential execution\n\n";
-            run_benchmark(out, controls, queries, suite);
+                << "; exact goals; weight " << weight << "; sequential execution\n\n";
+            run_benchmark(out, controls, queries, suite, weight);
         } else {
             const bool dstar = mode == "repeated-dstar-extra-lite";
-            const auto suite = dstar ? Suite::DStarExtraLite : Suite::Astar;
+            const auto suite = dstar ? Suite::DStarExtraLite : weighted ? Suite::Repeated : Suite::Astar;
             const double radius = parse_number(option("--visibility-radius"));
             if (radius < 0) throw runtime_error("Visibility radius must be nonnegative");
             const PlanningQuery query{parse_pose(option("--start")), parse_pose(option("--goal"))};
@@ -306,9 +314,9 @@ int main(int argc, char **argv) {
             ofstream out(report);
             if (!out) throw runtime_error("Cannot open benchmark output: " + report);
             out << setprecision(9) << "Map: " << world.filename << "\nControl set: " << primitive_file
-                << "\nVisibility radius: " << radius << "\nHeuristic weight: 1\n";
+                << "\nVisibility radius: " << radius << "\nHeuristic weight: " << weight << '\n';
             print_poses(out, query);
-            run_trial(out, world, controls, query, radius, suite);
+            run_trial(out, world, controls, query, radius, suite, weight);
         }
         return 0;
     } catch (const exception &e) {
