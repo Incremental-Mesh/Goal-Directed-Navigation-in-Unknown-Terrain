@@ -1,53 +1,71 @@
-# Mesh vs lattice
-Mesh reduced collision checks by **64.6–65.3%** for Repeated A*, Adaptive A*, and MPAA*, and by **43.5–45.9%** for D* Extra Lite. All lattice/mesh pairs followed identical paths within each algorithm. The A* mesh variants took **5.4–8.7% less** search time on the median paired query; D* Extra Lite stayed within **1%** of lattice.
+# Mesh vs lattice by robot footprint
 
-## Benchmark setup
+Mesh reduced collision checks by 92.6–94.5% across the 18 planner, footprint, and radius combinations. Median paired search-time ratios ranged from 0.62× to 0.74×. The arithmetic mean search time was higher for Mesh in all 18 combinations.
 
-The two runs cover **8 planner variants and 3,200 episodes**. Each variant used the same 50 long exact-pose queries per map on Labyrinth, ht_0_hightown, Moscow_0_512, and AR0304SR, at visibility radius 20 and 50. Both runs used corrected base trajectories and unscaled Euclidean distance (weight 1). The six A* variants used the same pose tie-break.
+All 7,200 episodes cover 200 exact-pose queries on four maps, six planner variants, and visibility radii of 20 and 50 for each of the three robot sizes. The executable was built from commit `e34a05b` with MSVC x64 (`/O2 /GL /LTCG`). Two-query batches ran in up to six concurrent processes. Executed trajectories were independently replayed to check footprint clearance and final poses. Search times can reflect CPU contention.
 
-**Search time** is the internal timer summed over an episode’s replans. The tables show the median and arithmetic mean across all 200 episodes per row. The timer excludes per-search setup and cleanup. Neither includes sensing, executing motion, or validating the saved plan outside the planner. Collision checks and replans are totals; M and B denote millions and billions.
+The robot footprint is an axis-aligned rectangle centered on the pose cell. It covers the same cells at every heading. The sensor reveals terrain inside a disk around the center. Each observed obstacle blocks every center whose footprint would overlap it. Map bounds apply from the start and movement checks the full footprint against the true terrain. A start outside footprint clearance is recorded as `invalid_start` with zero planner calls. Goal occupancy is resolved through normal observations and planning.
 
-[Benchmark query list](data/long_queries.txt) · [Raw A* results](res/long_all_algorithms_R20_R50.txt) · [Raw D* Extra Lite results](res/dstar_extra_lite_50long_R20_R50.txt)
+[Query list](data/long_queries.txt) · [Raw 1x1 results (gzip)](res/mesh_robot_1x1_R20_R50.txt.gz) · [Raw 3x3 results (gzip)](res/mesh_robot_3x3_R20_R50.txt.gz) · [Raw 5x5 results (gzip)](res/mesh_robot_5x5_R20_R50.txt.gz)
 
-## Radius 20
+## Outcomes
 
-| Algorithm | Variant | Goals reached | Collision checks | Replans | Median search time (ms) | Mean search time (ms) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Repeated A* | Lattice | 200/200 | 16.55B | 2,397 | 302.5 | 5,131.6 |
-| Repeated A* | Mesh | 200/200 | 5.79B | 2,397 | 295.5 | 4,520.2 |
-| Adaptive A* | Lattice | 200/200 | 7.41B | 2,021 | 260.6 | 3,098.1 |
-| Adaptive A* | Mesh | 200/200 | 2.62B | 2,021 | 268.9 | 2,997.6 |
-| MPAA* | Lattice | 200/200 | 6.40B | 1,987 | 289.2 | 2,647.6 |
-| MPAA* | Mesh | 200/200 | 2.26B | 1,987 | 275.5 | 2,544.2 |
-| D* Extra Lite | Lattice | 199/200 | 762.67M | 1,929 | 249.9 | 985.7 |
-| D* Extra Lite | Mesh | 199/200 | 412.53M | 1,929 | 242.1 | 999.8 |
+| Robot | Valid starts / 200 | Goals reached / 2,400 | Invalid starts | No path | Blocked in execution | Other |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1x1 | 200 | 2,400 | 0 | 0 | 0 | 0 |
+| 3x3 | 190 | 2,014 | 120 | 266 | 0 | 0 |
+| 5x5 | 174 | 1,482 | 312 | 606 | 0 | 0 |
 
-## Radius 50
+| Robot | Labyrinth | ht_0_hightown | Moscow_0_512 | AR0304SR |
+| --- | ---: | ---: | ---: | ---: |
+| 1x1 | 50/50 | 50/50 | 50/50 | 50/50 |
+| 3x3 | 49/50 | 46/50 | 47/50 | 48/50 |
+| 5x5 | 47/50 | 36/50 | 45/50 | 46/50 |
 
-| Algorithm | Variant | Goals reached | Collision checks | Replans | Median search time (ms) | Mean search time (ms) |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Repeated A* | Lattice | 200/200 | 11.08B | 1,047 | 217.7 | 3,581.7 |
-| Repeated A* | Mesh | 200/200 | 3.85B | 1,047 | 217.8 | 3,013.6 |
-| Adaptive A* | Lattice | 200/200 | 4.89B | 902 | 236.2 | 1,789.2 |
-| Adaptive A* | Mesh | 200/200 | 1.69B | 902 | 239.2 | 1,892.4 |
-| MPAA* | Lattice | 200/200 | 4.81B | 903 | 267.0 | 1,938.7 |
-| MPAA* | Mesh | 200/200 | 1.67B | 903 | 233.4 | 1,804.6 |
-| D* Extra Lite | Lattice | 200/200 | 550.21M | 843 | 206.6 | 726.3 |
-| D* Extra Lite | Mesh | 200/200 | 310.83M | 843 | 208.8 | 698.9 |
+## Mesh and lattice results
 
-## Mesh vs. lattice by algorithm and radius
+Each row contains 200 episodes per variant at one radius. Paired values are lattice / mesh. Search timings sum search and reconstruction across an episode’s planner calls. Medians and means use valid starts, including unsuccessful runs. The time ratio uses pairs that reached the goal in both variants and had positive search times. Ratios below 1 favor mesh. Checks count center-cell queries in the planning map. The final column counts identical executed primitive sequences among pairs that both reached the goal.
 
-Check reduction is based on the total collision checks. The time ratio is the median of the **per-query** mesh/lattice search time ratios, not the ratio of the two medians shown above. A ratio below 1.0 favors mesh.
+### 1x1
 
-| Algorithm | Radius | Mesh check reduction | Median search time ratio |
-| --- | ---: | ---: | ---: |
-| Repeated A* | 20 | 65.0% | 0.940× |
-| Adaptive A* | 20 | 64.6% | 0.938× |
-| MPAA* | 20 | 64.7% | 0.946× |
-| D* Extra Lite | 20 | 45.9% | 1.005× |
-| Repeated A* | 50 | 65.3% | 0.913× |
-| Adaptive A* | 50 | 65.3% | 0.932× |
-| MPAA* | 50 | 65.3% | 0.920× |
-| D* Extra Lite | 50 | 43.5% | 1.009× |
+| Radius | Planner | Goals reached | Collision checks | Replans | Median search (ms) | Mean search (ms) | Median paired mesh/lattice | Same path / both reached |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | Repeated A* | 200 / 200 | 16.55B / 1.13B | 2,397 / 2,490 | 142.7 / 71.1 | 2652.3 / 2740.0 | 0.62× | 8 / 200 |
+| 20 | Adaptive A* | 200 / 200 | 7.41B / 484.99M | 2,021 / 2,515 | 127.8 / 83.1 | 1608.1 / 1683.2 | 0.62× | 9 / 200 |
+| 20 | MPAA* | 200 / 200 | 6.40B / 472.15M | 1,987 / 2,532 | 136.8 / 80.9 | 1370.1 / 1628.3 | 0.64× | 9 / 200 |
+| 50 | Repeated A* | 200 / 200 | 11.08B / 697.94M | 1,047 / 995 | 108.3 / 67.9 | 1587.6 / 1626.2 | 0.65× | 13 / 200 |
+| 50 | Adaptive A* | 200 / 200 | 4.89B / 347.15M | 902 / 1,133 | 102.8 / 83.4 | 951.4 / 1119.6 | 0.74× | 11 / 200 |
+| 50 | MPAA* | 200 / 200 | 4.81B / 318.04M | 903 / 1,135 | 100.6 / 76.3 | 965.1 / 983.2 | 0.74× | 11 / 200 |
 
-Both D* Extra Lite variants returned `no_path` on Hightown query 224 at radius 20, stopping at the same pose `(300, 316, 0)`. The other 399 queries reached the goal for both variants.
+### 3x3
+
+| Radius | Planner | Goals reached | Collision checks | Replans | Median search (ms) | Mean search (ms) | Median paired mesh/lattice | Same path / both reached |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | Repeated A* | 167 / 165 | 23.65B / 1.36B | 2,221 / 2,108 | 168.1 / 88.8 | 4376.7 / 4636.3 | 0.62× | 6 / 165 |
+| 20 | Adaptive A* | 166 / 167 | 16.33B / 897.21M | 1,705 / 2,265 | 126.1 / 88.5 | 3704.0 / 4477.8 | 0.62× | 6 / 166 |
+| 20 | MPAA* | 168 / 167 | 15.73B / 884.22M | 1,854 / 2,244 | 134.2 / 83.5 | 3768.1 / 4383.3 | 0.62× | 6 / 167 |
+| 50 | Repeated A* | 169 / 169 | 20.79B / 1.29B | 995 / 947 | 110.0 / 83.2 | 3680.3 / 4417.9 | 0.69× | 8 / 169 |
+| 50 | Adaptive A* | 169 / 169 | 15.31B / 979.46M | 883 / 1,038 | 110.0 / 82.3 | 3446.8 / 5026.1 | 0.70× | 9 / 169 |
+| 50 | MPAA* | 169 / 169 | 15.44B / 985.65M | 890 / 1,059 | 110.2 / 80.5 | 3696.8 / 4867.3 | 0.72× | 9 / 169 |
+
+### 5x5
+
+| Radius | Planner | Goals reached | Collision checks | Replans | Median search (ms) | Mean search (ms) | Median paired mesh/lattice | Same path / both reached |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | Repeated A* | 122 / 122 | 25.17B / 1.53B | 2,145 / 2,202 | 153.5 / 90.2 | 5056.2 / 5444.2 | 0.64× | 6 / 122 |
+| 20 | Adaptive A* | 122 / 122 | 15.60B / 895.40M | 1,645 / 2,027 | 118.2 / 67.0 | 4048.7 / 4906.5 | 0.62× | 10 / 122 |
+| 20 | MPAA* | 122 / 122 | 14.17B / 882.60M | 1,648 / 2,038 | 121.6 / 73.2 | 3630.5 / 4747.6 | 0.63× | 10 / 122 |
+| 50 | Repeated A* | 125 / 125 | 54.18B / 3.90B | 1,314 / 1,373 | 111.3 / 76.4 | 11694.4 / 14135.9 | 0.70× | 8 / 125 |
+| 50 | Adaptive A* | 125 / 125 | 29.76B / 2.09B | 1,104 / 1,454 | 104.2 / 86.8 | 7719.8 / 10339.0 | 0.72× | 10 / 125 |
+| 50 | MPAA* | 125 / 125 | 27.60B / 1.97B | 1,110 / 1,458 | 116.5 / 78.8 | 7008.6 / 9824.8 | 0.69× | 10 / 125 |
+
+## Reproduce
+
+```sh
+make
+for robot in 1x1 3x3 5x5; do
+    ./mesh_astar --mode benchmark --suite all --robot-size "$robot" --out "res/benchmark_$robot.txt"
+done
+```
+
+The earlier endpoint-search measurements are available in the [historical A* logs](res/long_all_algorithms_R20_R50.txt).

@@ -2,7 +2,6 @@
 
 #include <cmath>
 #include <cstdint>
-#include <limits>
 #include <vector>
 
 #include "common.hpp"
@@ -16,8 +15,6 @@ inline double mesh_distance(double di, double dj) {
 // The first NUM_HEADINGS configurations are initial extended cells.
 struct MeshState {
     using Id = std::uint64_t;
-    static constexpr Id none = std::numeric_limits<Id>::max();
-
     int i, j, configuration;
 
     bool initial() const { return configuration < NUM_HEADINGS; }
@@ -42,16 +39,13 @@ public:
     };
 
     struct Configuration {
-        int i = 0, j = 0; // Offset from the common primitive origin.
-        std::vector<Edge> outgoing, incoming;
+        std::vector<Edge> outgoing;
         std::vector<Edge> finals; // From this cell to each possible completion.
     };
 
     explicit MeshGraph(ControlSet &controls);
     const Configuration &operator[](int id) const { return configurations[id]; }
-    int size() const { return static_cast<int>(configurations.size()); }
 
 private:
     std::vector<Configuration> configurations;
-    void add_edge(int from, Edge edge);
 };

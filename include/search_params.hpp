@@ -19,7 +19,7 @@ struct StateLatticeParams {
     double heuristic(ptrSearchNode node);
     bool motion_is_free(const Vertex &from, const Primitive &primitive);
 
-    SearchTree ast{OpenTieBreak::Pose};
+    SearchTree ast;
     std::int64_t checked_cells = 0;
 
 private:

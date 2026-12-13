@@ -28,11 +28,9 @@ MeshGraph::MeshGraph(ControlSet &controls) : configurations(NUM_HEADINGS) {
             if (child != outgoing.end()) {
                 next = child->configuration;
             } else {
-                next = size();
+                next = static_cast<int>(configurations.size());
                 configurations.emplace_back();
-                configurations.back().i = next_i;
-                configurations.back().j = next_j;
-                add_edge(configuration, {di, dj, next, -1, 0.0});
+                configurations[configuration].outgoing.push_back({di, dj, next, -1, 0.0});
             }
             configuration = next;
             i = next_i;
@@ -41,12 +39,6 @@ MeshGraph::MeshGraph(ControlSet &controls) : configurations(NUM_HEADINGS) {
             configurations[configuration].finals.push_back(
                 {goal->i - i, goal->j - j, goal->theta, primitive->id, cost});
         }
-        add_edge(configuration, {goal->i - i, goal->j - j, goal->theta, primitive->id, cost});
+        configurations[configuration].outgoing.push_back({goal->i - i, goal->j - j, goal->theta, primitive->id, cost});
     }
-}
-
-void MeshGraph::add_edge(int from, Edge edge) {
-    configurations[from].outgoing.push_back(edge);
-    configurations[edge.configuration].incoming.push_back(
-        {-edge.di, -edge.dj, from, edge.primitive, edge.cost});
 }

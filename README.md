@@ -2,9 +2,9 @@
 
 This project compares the **Mesh** and **lattice** approaches to goal-directed navigation in unknown terrain with motion primitives. An agent must reach a specified grid cell with a given heading while discovering obstacles within a limited visibility range. It treats unknown cells as free, follows short trajectories called motion primitives, and replans when a newly observed obstacle blocks its path.
 
-Lattice search expands poses and checks the full swept trace of each candidate motion primitive. Mesh search expands extended cells `(row, column, configuration)` as in [MeshA*](https://arxiv.org/html/2412.10320#S4). A configuration represents the primitives that share the current trace prefix. Intermediate edges have zero cost, and the final edge charges the primitive's length and records its ID. Repeated A*, Adaptive A*, and Multipath Adaptive A* search forward. D* Extra Lite searches the same mesh graph backward and repairs its search tree when cells change.
+Lattice search expands poses and checks the full swept trace of each candidate motion primitive. Mesh search expands extended cells `(row, column, configuration)` as in [MeshA*](https://arxiv.org/html/2412.10320#S4). A configuration represents the primitives that share the current trace prefix. Intermediate edges have zero cost, and the final edge charges the primitive's length and records its ID. The benchmark compares both graph types for Repeated A*, Adaptive A*, and Multipath Adaptive A*.
 
-Forward mesh search uses precomputed configuration transitions and prunes a prefix when each completion is out of bounds or dominated by a known route. Regular extended cells live only in OPEN. Path reconstruction, adaptive heuristic updates, and MPAA* suffix caching use the initial extended cells. D* Extra Lite retains intermediate labels so that occupancy changes can invalidate the branches that cross those cells.
+Mesh search uses precomputed configuration transitions and prunes a prefix when each completion is out of bounds or dominated by a known route. Regular extended cells live only in OPEN. Path reconstruction, adaptive heuristic updates, and MPAA* suffix caching use the initial extended cells.
 
 ![Animated run of the Multipath Adaptive A* Mesh planner on the Moscow_0_512 map](examples/Moscow_0_512-MPAA_-Mesh.gif)
 
@@ -46,7 +46,7 @@ Executed cost: 16
 | `--prim` | Motion primitive file. Each record describes the starting heading, relative endpoint and final heading, path length, ID, trajectory points, and cells to check for collisions. Defaults to the [base control set](data/base_control_set.txt). |
 | `--out-prefix` | Optional report filename prefix. To write to an existing directory, include a trailing `/` in its path. Defaults to `res/`. |
 
-The `repeated-compare` mode writes `result_EndpointComparison.txt`. To compare both D* Extra Lite variants on the same inputs, change the mode to `repeated-dstar-extra-lite` and open `result_DStarExtraLite.txt` in the output directory.
+The `repeated-compare` mode writes `result_EndpointComparison.txt`.
 
 The footprint stays aligned to the grid at every heading. The known map bounds block any footprint that extends beyond the map. A terrain obstacle blocks overlapping robot centers once the sensor observes that obstacle. Execution checks the whole footprint against the true map. An obstructed initial footprint is reported as `invalid_start`.
 
@@ -60,7 +60,7 @@ The [query list](data/long_queries.txt) contains 200 queries, 50 for each of the
 Labyrinth 186 465 637 12 495 574 5
 ```
 
-Run all eight planner variants sequentially on each query at visibility range of 20 and 50 cells, for a total of 3,200 episodes.
+Run all six planner variants on each query at visibility radii of 20 and 50 cells, for a total of 2,400 episodes per robot size.
 
 ```sh
 for robot in 1x1 3x3 5x5; do
@@ -68,7 +68,7 @@ for robot in 1x1 3x3 5x5; do
 done
 ```
 
-Use `--queries` to supply a query file in the same format. Use `--suite astar` for the six A* variants, `--suite repeated` for the Repeated A* pair, or `--suite dstar` for the two D* Extra Lite variants. Each run overwrites the specified output file. Each episode header identifies the map, query ID, and visibility radius.
+Use `--queries` to supply a query file in the same format. The `all` and `astar` suites run all six variants. Use `--suite repeated` for the Repeated A* pair. Each run overwrites the specified output file. Each episode header identifies the map, query ID, and visibility radius.
 
 The [benchmark report](report.md) summarizes measurements and links to the raw logs.
 
@@ -82,8 +82,7 @@ The [visualizer](tools/Search%20Visualization/) displays an individual run in a 
 vis='tools/Search Visualization'
 mkdir -p "$vis/build"
 g++ -std=c++17 -O2 -I include "$vis/runner.cpp" \
-    src/dstar_extra_lite.cpp src/heap.cpp src/incremental.cpp \
-    src/mesh_astar.cpp src/mesh_dstar.cpp src/mesh_graph.cpp src/mpaa.cpp \
+    src/heap.cpp src/incremental.cpp src/mesh_astar.cpp src/mesh_graph.cpp src/mpaa.cpp \
     src/search_params.cpp src/searching.cpp src/structs.cpp -o "$vis/build/runner"
 node "$vis/server.cjs"
 ```
@@ -104,7 +103,7 @@ This project uses code from [PathPlanning/MeshAStar](https://github.com/PathPlan
 
 Hernandez Ulloa, C., Baier, J. A., & Asin-Acha, R. (2020). Multipath Adaptive A*: Factors That Influence Performance in Goal-Directed Navigation in Unknown Terrain. *IEEE Access*, 8, 116724–116732. [IEEE article](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9120005) · [DOI](https://doi.org/10.1109/ACCESS.2020.3003344)
 
-The paper compares MPAA*, D* Lite, and D* Extra Lite and examines how heuristic accuracy affects their relative performance. It provides background for the choice of planners in this repository’s Mesh–lattice comparison.
+The paper examines how heuristic accuracy affects goal-directed navigation in unknown terrain and provides background for using MPAA* in this benchmark.
 
 ### Original MeshA* method
 

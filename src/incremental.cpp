@@ -67,7 +67,7 @@ vector<CellObservation> IncrementalScenario::observe() {
                 if (!known_map.cells[row][column]) changes.push_back({row, column, false});
                 continue;
             }
-            // Report each newly blocked center once, even when obstacles overlap.
+            // Report each newly blocked center once, even when expanded obstacles overlap.
             for (int i = std::max(0, row - half_height); i <= std::min(world.height - 1, row + half_height); ++i) {
                 for (int j = std::max(0, column - half_width); j <= std::min(world.width - 1, column + half_width); ++j) {
                     if (known_map.cells[i][j]) continue;

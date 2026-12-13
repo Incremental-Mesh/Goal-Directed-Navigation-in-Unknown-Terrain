@@ -1,8 +1,10 @@
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
 #include <map>
@@ -10,7 +12,6 @@
 #include <sstream>
 #include <stdexcept>
 
-#include "dstar_extra_lite.hpp"
 #include "incremental.hpp"
 #include "mpaa.hpp"
 
@@ -40,18 +41,9 @@ static bool remaining_plan_is_clear(Map &map, const ControlSet &controls, Vertex
     return true;
 }
 
-template <typename Planner>
-static void notify_obstacles(Planner &, const vector<CellObservation> &) {}
-
-static void notify_obstacles(DStarExtraLite &planner, const vector<CellObservation> &observations) {
-    // Unknown and observed-free cells have the same optimistic cost.
-    for (const auto &cell : observations)
-        if (cell.blocked) planner.notify_cell_changed(cell.row, cell.column);
-}
-
-template <typename Planner>
 static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
-                                 Planner &planner, ControlSet &controls) {
+                                 EndpointAstar &planner, ControlSet &controls,
+                                 const std::function<void(size_t, const EndpointAstar &)> &record_plan = {}) {
     using Clock = chrono::steady_clock;
     Vertex goal = scenario.goal();
     int replans = 0;
@@ -67,7 +59,7 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
     // decision. Following a cached suffix does not make a new decision.
     set<tuple<int, int, int>> poses_since_map_change;
     const auto episode_start = Clock::now();
-    if (scenario.valid_start()) notify_obstacles(planner, scenario.observe());
+    if (scenario.valid_start()) scenario.observe();
     while (scenario.valid_start()) {
         Vertex current = scenario.pose();
         if (current.i == goal.i && current.j == goal.j && current.theta == goal.theta) break;
@@ -84,6 +76,7 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
             search_and_reconstruction_seconds += planner.total_runtime;
             search_steps += planner.steps;
             checked_cells += planner.checked_cells;
+            if (record_plan) record_plan(executed.size(), planner);
 
             if (!planner.is_solved) {
                 status = "no_path";
@@ -109,7 +102,6 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
         executed_cost += controls.cost(id);
         ++next_primitive;
         const auto observations = scenario.observe();
-        notify_obstacles(planner, observations);
         // Unknown and observed-free cells both look free to the planner, so
         // only a newly observed obstacle can invalidate the saved suffix.
         if (any_of(observations.begin(), observations.end(),
@@ -143,28 +135,24 @@ static void run_repeated_episode(ostream &out, IncrementalScenario &scenario,
 }
 
 
-enum class Suite { All, Astar, Repeated, DStarExtraLite };
+enum class Suite { Astar, Repeated };
+
+static constexpr std::array planner_modes{EndpointAstar::Mode::Repeated, EndpointAstar::Mode::Adaptive,
+                                          EndpointAstar::Mode::Multipath};
+static constexpr size_t planner_count = 2 * planner_modes.size();
+
+static EndpointAstar make_planner(Map &map, ControlSet &controls, size_t variant) {
+    using Successors = EndpointAstar::Successors;
+    return EndpointAstar(map, controls, variant % 2 ? Successors::Mesh : Successors::Lattice,
+                         planner_modes[variant / 2]);
+}
 
 static void run_variant(ostream &out, const Map &world, ControlSet &controls,
                         const PlanningQuery &query, double radius, size_t variant, RobotSize robot) {
     IncrementalScenario scenario(world, controls, query, radius, robot);
-    if (variant < 6) {
-        using Mode = EndpointAstar::Mode;
-        using Successors = EndpointAstar::Successors;
-        const Mode modes[] = {Mode::Repeated, Mode::Adaptive, Mode::Multipath};
-        EndpointAstar planner(scenario.planning_map(), controls,
-                              variant % 2 == 0 ? Successors::Lattice : Successors::Mesh,
-                              modes[variant / 2]);
-        run_repeated_episode(out, scenario, planner, controls);
-        out << "Cached suffix reuses: " << planner.suffix_reuses << "\n\n";
-    } else {
-        using Predecessors = DStarExtraLite::Predecessors;
-        DStarExtraLite planner(scenario.planning_map(), controls,
-                               variant == 6 ? Predecessors::Lattice : Predecessors::Mesh);
-        run_repeated_episode(out, scenario, planner, controls);
-        out << "Tree nodes cut: " << planner.nodes_cut << '\n'
-            << "Frontier seeds reopened: " << planner.seeds_reopened << "\n\n";
-    }
+    auto planner = make_planner(scenario.planning_map(), controls, variant);
+    run_repeated_episode(out, scenario, planner, controls);
+    out << "Cached suffix reuses: " << planner.suffix_reuses << "\n\n";
 }
 
 static void print_poses(ostream &out, const PlanningQuery &query) {
@@ -175,10 +163,9 @@ static void print_poses(ostream &out, const PlanningQuery &query) {
 static void run_trial(ostream &out, const Map &world, ControlSet &controls,
                       const PlanningQuery &query, double radius, Suite suite, RobotSize robot,
                       size_t trial_index = 0, const string &header = "") {
-    const size_t first = suite == Suite::DStarExtraLite ? 6 : 0;
-    const size_t count = suite == Suite::All ? 8 : suite == Suite::Astar ? 6 : 2;
+    const size_t count = suite == Suite::Repeated ? 2 : planner_count;
     for (size_t position = 0; position < count; ++position) {
-        const size_t variant = first + (trial_index + position) % count;
+        const size_t variant = (trial_index + position) % count;
         if (!header.empty()) {
             out << header << "\nVariant: " << variant << '\n';
             print_poses(out, query);
@@ -244,9 +231,9 @@ static RobotSize parse_robot_size(const string &value) {
 
 static void print_help() {
     cout << "mesh_astar --mode benchmark [--queries data/long_queries.txt]\n"
-         << "          [--suite all|astar|repeated|dstar] [--out res/benchmark.txt] [--prim file]\n"
+         << "          [--suite all|astar|repeated] [--out res/benchmark.txt] [--prim file]\n"
          << "          [--robot-size 1x1]\n"
-         << "mesh_astar --mode repeated-compare|repeated-dstar-extra-lite\n"
+         << "mesh_astar --mode repeated-compare\n"
          << "          --map file --start \"row column heading\" --goal \"row column heading\"\n"
          << "          --visibility-radius cells [--prim file] [--out-prefix prefix] [--robot-size 1x1]\n";
 }
@@ -272,7 +259,7 @@ int main(int argc, char **argv) {
 
         const string mode = option("--mode");
         const bool benchmark = mode == "benchmark";
-        if (!benchmark && mode != "repeated-compare" && mode != "repeated-dstar-extra-lite")
+        if (!benchmark && mode != "repeated-compare")
             throw runtime_error("Unknown mode: " + mode);
         for (const auto &entry : options)
             if (!common.count(entry.first) && !(benchmark ? batch : single).count(entry.first))
@@ -291,10 +278,9 @@ int main(int argc, char **argv) {
         controls.load_primitives(primitive_file);
         if (benchmark) {
             const auto selection = option("--suite", "all");
-            const Suite suite = selection == "astar" ? Suite::Astar
-                              : selection == "repeated" ? Suite::Repeated
-                              : selection == "dstar" ? Suite::DStarExtraLite : Suite::All;
-            if (suite == Suite::All && selection != "all") throw runtime_error("Unknown suite: " + selection);
+            if (selection != "all" && selection != "astar" && selection != "repeated")
+                throw runtime_error("Unknown suite: " + selection);
+            const auto suite = selection == "repeated" ? Suite::Repeated : Suite::Astar;
             const auto report = option("--out", "res/benchmark.txt");
             const auto queries = option("--queries", "data/long_queries.txt");
             if (filesystem::exists(report) && filesystem::equivalent(report, queries))
@@ -307,22 +293,19 @@ int main(int argc, char **argv) {
                 << "; exact goals; weight 1; sequential execution\n\n";
             run_benchmark(out, controls, queries, suite, robot);
         } else {
-            const bool dstar = mode == "repeated-dstar-extra-lite";
-            const auto suite = dstar ? Suite::DStarExtraLite : Suite::Astar;
             const double radius = parse_number(option("--visibility-radius"));
             if (radius < 0) throw runtime_error("Visibility radius must be nonnegative");
             const PlanningQuery query{parse_pose(option("--start")), parse_pose(option("--goal"))};
             Map world;
             world.read_file_to_cells(option("--map"));
-            const auto report = option("--out-prefix", "res/") +
-                (dstar ? "result_DStarExtraLite.txt" : "result_EndpointComparison.txt");
+            const auto report = option("--out-prefix", "res/") + "result_EndpointComparison.txt";
             ofstream out(report);
             if (!out) throw runtime_error("Cannot open benchmark output: " + report);
             out << setprecision(9) << "Map: " << world.filename << "\nControl set: " << primitive_file
                 << "\nVisibility radius: " << radius << "\nHeuristic weight: 1\n"
                 << "Robot size: " << robot.width << 'x' << robot.height << '\n';
             print_poses(out, query);
-            run_trial(out, world, controls, query, radius, suite, robot);
+            run_trial(out, world, controls, query, radius, Suite::Astar, robot);
         }
         return 0;
     } catch (const exception &e) {

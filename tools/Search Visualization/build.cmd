@@ -7,5 +7,5 @@ if errorlevel 1 (
 )
 if not exist build mkdir build
 pushd build
-cl /nologo /EHsc /std:c++17 /O2 /I"..\..\..\include" "..\runner.cpp" "..\..\..\src\dstar_extra_lite.cpp" "..\..\..\src\heap.cpp" "..\..\..\src\incremental.cpp" "..\..\..\src\mesh_astar.cpp" "..\..\..\src\mesh_dstar.cpp" "..\..\..\src\mesh_graph.cpp" "..\..\..\src\mpaa.cpp" "..\..\..\src\search_params.cpp" "..\..\..\src\searching.cpp" "..\..\..\src\structs.cpp" /Fe:runner.exe
+cl /nologo /EHsc /std:c++17 /O2 /I"..\..\..\include" "..\runner.cpp" "..\..\..\src\heap.cpp" "..\..\..\src\incremental.cpp" "..\..\..\src\mesh_astar.cpp" "..\..\..\src\mesh_graph.cpp" "..\..\..\src\mpaa.cpp" "..\..\..\src\search_params.cpp" "..\..\..\src\searching.cpp" "..\..\..\src\structs.cpp" /Fe:runner.exe
 exit /b %errorlevel%

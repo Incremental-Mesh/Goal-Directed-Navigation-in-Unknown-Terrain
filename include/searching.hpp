@@ -50,15 +50,11 @@ struct SearchNode {
     SearchNode(ptrVertex v);
 };
 
-// Both orders end with a pose tie-break; D* Extra Lite compares g first.
-enum class OpenTieBreak { Pose, LowCost };
-
 struct NodeCompare {
     /*
      Comparator for the priority queue (OPEN list).
      Orders nodes such that the node with the lowest f-value is at the top.
     */
-    OpenTieBreak tie_break = OpenTieBreak::Pose;
     bool operator() (ptrSearchNode const (&n1), ptrSearchNode const (&n2)) const;
 };
 
@@ -78,8 +74,7 @@ struct SearchTree {
     // Keeps track of expanded nodes to facilitate memory cleanup and path reconstruction.
     vector<ptrSearchNode> expanded_nodes;
 
-    // Incremental planners can reuse OPEN while tracking the tree themselves.
-    explicit SearchTree(OpenTieBreak tie_break = OpenTieBreak::Pose, bool track_closed = true);
+    SearchTree();
     
     bool open_is_empty();
     void add_to_open(ptrSearchNode item);
@@ -87,14 +82,10 @@ struct SearchTree {
     
     bool was_expanded(int i, int j, int heading);
     
-    ptrSearchNode peek_best_node_from_open();
     ptrSearchNode get_best_node_from_open();
-    // Invalidate an entry in an indexed OPEN without freeing a queued handle.
-    void remove_from_open(int i, int j, int heading);
     
     ~SearchTree();
 
 private:
-    OpenTieBreak tie_break;
     std::unordered_map<size_t, ptrSearchNode> best_open;
 };

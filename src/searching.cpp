@@ -145,15 +145,13 @@ SearchNode::SearchNode(ptrVertex v) {
 
 bool NodeCompare::operator()(ptrSearchNode const (&n1), ptrSearchNode const (&n2)) const {
     if (n1->f != n2->f) return n1->f > n2->f;
-    if (tie_break == OpenTieBreak::LowCost && n1->g != n2->g) return n1->g > n2->g;
     const auto a = n1->vertex, b = n2->vertex;
     return tie(a->i, a->j, a->theta) > tie(b->i, b->j, b->theta);
 }
 
-SearchTree::SearchTree(OpenTieBreak tie_break, bool track_closed)
-    : open(NodeCompare{tie_break}), tie_break(tie_break) {
+SearchTree::SearchTree() {
     constexpr size_t total_states = size_t{MAX_MAP_HEIGHT} * MAX_MAP_WIDTH * NUM_HEADINGS;
-    if (track_closed) fast_closed.assign((total_states + 7) / 8, 0);
+    fast_closed.assign((total_states + 7) / 8, 0);
 }
 
 static size_t index_in_closed(int i, int j, int heading) {
@@ -172,8 +170,7 @@ void SearchTree::add_to_open(ptrSearchNode item) {
     if (!entry.second) {
         const auto previous = entry.first->second;
         if (item->g >= previous->g) {
-            if (tie_break == OpenTieBreak::Pose && item->g == previous->g &&
-                item->parent == previous->parent) {
+            if (item->g == previous->g && item->parent == previous->parent) {
                 // Pick the same primitive for duplicate edges in either successor order.
                 previous->incoming_primitive = min(previous->incoming_primitive, item->incoming_primitive);
             }
@@ -193,38 +190,23 @@ void SearchTree::add_to_closed(ptrSearchNode item) {
 }
 
 bool SearchTree::was_expanded(int i, int j, int heading) {
-    if (fast_closed.empty()) return false;
     const size_t index = index_in_closed(i, j, heading);
     return (fast_closed[index / 8] & (1 << (index % 8))) != 0;
 }
 
-void SearchTree::remove_from_open(int i, int j, int heading) {
-    best_open.erase(index_in_closed(i, j, heading));
-}
-
-ptrSearchNode SearchTree::peek_best_node_from_open() {
+ptrSearchNode SearchTree::get_best_node_from_open() {
     while (!open_is_empty()) {
         const auto node = open.top();
+        open.pop();
         const auto v = node->vertex;
         const auto entry = best_open.find(index_in_closed(v->i, v->j, v->theta));
         if (entry != best_open.end() && entry->second == node) {
-            if (!was_expanded(v->i, v->j, v->theta)) return node;
             best_open.erase(entry);
+            if (!was_expanded(v->i, v->j, v->theta)) return node;
         }
-        open.pop();
         HEAP->delete_SearchNode(node);
     }
     return NULL_Node;
-}
-
-ptrSearchNode SearchTree::get_best_node_from_open() {
-    const auto node = peek_best_node_from_open();
-    if (!(node == NULL_Node)) {
-        const auto v = node->vertex;
-        open.pop();
-        remove_from_open(v->i, v->j, v->theta);
-    }
-    return node;
 }
 
 SearchTree::~SearchTree() {
