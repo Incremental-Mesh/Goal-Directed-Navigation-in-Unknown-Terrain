@@ -1,6 +1,6 @@
 # Mesh vs lattice by robot footprint
 
-Mesh reduced collision checks by 92.6–94.5% across the 18 planner, footprint, and radius combinations. Median paired search-time ratios ranged from 0.62× to 0.74×. The arithmetic mean search time was higher for Mesh in all 18 combinations.
+Mesh reduced collision checks by 92.6–94.5% across the 18 planner, footprint, and radius combinations. Median paired search-time ratios ranged from 0.62× to 0.74×, and median paired OPEN step ratios ranged from 10.1× to 12.1×. The arithmetic mean search time was higher for Mesh in all 18 combinations.
 
 All 7,200 episodes cover 200 exact-pose queries on four maps, six planner variants, and visibility radii of 20 and 50 for each of the three robot sizes. The executable was built from commit `e34a05b` with MSVC x64 (`/O2 /GL /LTCG`). Two-query batches ran in up to six concurrent processes. Executed trajectories were independently replayed to check footprint clearance and final poses. Search times can reflect CPU contention.
 
@@ -21,6 +21,32 @@ The robot footprint is an axis-aligned rectangle centered on the pose cell. It c
 | 1x1 | 50/50 | 50/50 | 50/50 | 50/50 |
 | 3x3 | 49/50 | 46/50 | 47/50 | 48/50 |
 | 5x5 | 47/50 | 36/50 | 45/50 | 46/50 |
+
+## Visual comparisons
+
+### Paired search time and OPEN work
+
+Each pair uses the same map, query, robot size, planner, and visibility radius. Both variants reached the goal, yielding 122 to 200 pairs per group. The dots show the median ratio and the lines span the 25th to 75th percentiles. The dashed line marks parity.
+
+![Paired Mesh-to-lattice search-time ratios by algorithm, robot size, and visibility radius](res/figures/mesh-paired-time.svg)
+
+![Paired Mesh-to-lattice OPEN search-step ratios by algorithm, robot size, and visibility radius](res/figures/mesh-paired-search-steps.svg)
+
+Search steps measure processing at each graph’s granularity. Lattice processes poses and Mesh processes extended cells. The recorded counter includes goal checks and Mesh cells pruned after removal from OPEN.
+
+### Timing distribution
+
+The median, mean, and upper percentiles show how slow episodes affect the aggregate. Time includes replanning and path reconstruction. The comparison pools algorithms and radii at each footprint and includes all valid starts, including unsuccessful runs.
+
+![Median, mean, 90th and 99th percentile search times for lattice and Mesh at each robot size](res/figures/mesh-time-tail.svg)
+
+### Collision checks, replans, and outcomes
+
+Collision-check reductions use the lattice total as the baseline. Replan ratios use the Mesh total divided by the lattice total for the same group.
+
+![Collision-check reductions and replan ratios by algorithm, footprint, and visibility radius](res/figures/mesh-collision-checks-and-replans.svg)
+
+![Reached goals, unsuccessful runs with a valid start, and invalid starts by map, graph, and robot size](res/figures/mesh-goal-outcomes.svg)
 
 ## Mesh and lattice results
 
@@ -67,5 +93,7 @@ for robot in 1x1 3x3 5x5; do
     ./mesh_astar --mode benchmark --suite all --robot-size "$robot" --out "res/benchmark_$robot.txt"
 done
 ```
+
+To regenerate the figures from the archived logs, run `node tools/plot_footprint_benchmarks.cjs`.
 
 The earlier endpoint-search measurements are available in the [historical A* logs](res/long_all_algorithms_R20_R50.txt).

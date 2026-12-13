@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="421" viewBox="0 0 1140 421" role="img" aria-labelledby="title desc">
+<title id="title">Goal outcomes by footprint and map</title><desc id="desc">300 episodes per bar. Both radii and all three algorithms are pooled. Labels show the share reaching the goal.</desc>
+<style>text{font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:15px;fill:#16293a;font-variant-numeric:tabular-nums}.title{font-size:29px;font-weight:650}.sub{font-size:15px;fill:#4b6073}.head{font-size:18px;font-weight:650}.label{font-weight:600}.value{font-size:15px;font-weight:600}.tick{font-size:13px;fill:#4b6073}.small{font-size:14px;fill:#4b6073}.cell{font-size:16px;font-weight:650}</style>
+<rect x="0" y="0" width="1140" height="421" fill="#ffffff" />
+<text x="28" y="43" class="title" text-anchor="start">Goal outcomes by footprint and map</text>
+<text x="29" y="68" class="sub" text-anchor="start">300 episodes per bar. Both radii and all three algorithms are pooled. Labels show the share reaching the goal.</text>
+<rect x="30" y="89" width="15" height="11" fill="#168375" />
+<text x="53" y="100" class="small" text-anchor="start">Goal reached</text>
+<rect x="181" y="89" width="15" height="11" fill="#efb65c" />
+<text x="204" y="100" class="small" text-anchor="start">Valid start, goal not reached</text>
+<rect x="444" y="89" width="15" height="11" fill="#d6dfe7" />
+<text x="467" y="100" class="small" text-anchor="start">Invalid start</text>
+<text x="28" y="181" class="label" text-anchor="start">Labyrinth</text>
+<text x="170" y="165" class="tick" text-anchor="end">Lattice</text>
+<text x="170" y="192" class="tick" text-anchor="end">Mesh</text>
+<text x="28" y="252" class="label" text-anchor="start">Hightown</text>
+<text x="170" y="236" class="tick" text-anchor="end">Lattice</text>
+<text x="170" y="263" class="tick" text-anchor="end">Mesh</text>
+<text x="28" y="323" class="label" text-anchor="start">Moscow 512</text>
+<text x="170" y="307" class="tick" text-anchor="end">Lattice</text>
+<text x="170" y="334" class="tick" text-anchor="end">Mesh</text>
+<text x="28" y="394" class="label" text-anchor="start">AR0304SR</text>
+<text x="170" y="378" class="tick" text-anchor="end">Lattice</text>
+<text x="170" y="405" class="tick" text-anchor="end">Mesh</text>
+<text x="187" y="133" class="head" text-anchor="start">1×1 robot</text>
+<rect x="187" y="147" width="230" height="19" fill="#168375" />
+<text x="427" y="162" class="value" text-anchor="start">100.0%</text>
+<rect x="187" y="174" width="230" height="19" fill="#168375" />
+<text x="427" y="189" class="value" text-anchor="start">100.0%</text>
+<rect x="187" y="218" width="230" height="19" fill="#168375" />
+<text x="427" y="233" class="value" text-anchor="start">100.0%</text>
+<rect x="187" y="245" width="230" height="19" fill="#168375" />
+<text x="427" y="260" class="value" text-anchor="start">100.0%</text>
+<rect x="187" y="289" width="230" height="19" fill="#168375" />
+<text x="427" y="304" class="value" text-anchor="start">100.0%</text>
+<rect x="187" y="316" width="230" height="19" fill="#168375" />
+<text x="427" y="331" class="value" text-anchor="start">100.0%</text>
+<rect x="187" y="360" width="230" height="19" fill="#168375" />
+<text x="427" y="375" class="value" text-anchor="start">100.0%</text>
+<rect x="187" y="387" width="230" height="19" fill="#168375" />
+<text x="427" y="402" class="value" text-anchor="start">100.0%</text>
+<text x="497" y="133" class="head" text-anchor="start">3×3 robot</text>
+<rect x="497" y="147" width="216.2" height="19" fill="#168375" />
+<rect x="713.2" y="147" width="9.200000000000001" height="19" fill="#efb65c" />
+<rect x="722.4000000000001" y="147" width="4.6000000000000005" height="19" fill="#d6dfe7" />
+<text x="737" y="162" class="value" text-anchor="start">94.0%</text>
+<rect x="497" y="174" width="216.2" height="19" fill="#168375" />
+<rect x="713.2" y="174" width="9.200000000000001" height="19" fill="#efb65c" />
+<rect x="722.4000000000001" y="174" width="4.6000000000000005" height="19" fill="#d6dfe7" />
+<text x="737" y="189" class="value" text-anchor="start">94.0%</text>
+<rect x="497" y="218" width="161" height="19" fill="#168375" />
+<rect x="658" y="218" width="50.6" height="19" fill="#efb65c" />
+<rect x="708.6" y="218" width="18.400000000000002" height="19" fill="#d6dfe7" />
+<text x="737" y="233" class="value" text-anchor="start">70.0%</text>
+<rect x="497" y="245" width="159.46666666666667" height="19" fill="#168375" />
+<rect x="656.4666666666667" y="245" width="52.13333333333333" height="19" fill="#efb65c" />
+<rect x="708.6" y="245" width="18.400000000000002" height="19" fill="#d6dfe7" />
+<text x="737" y="260" class="value" text-anchor="start">69.3%</text>
+<rect x="497" y="289" width="207" height="19" fill="#168375" />
+<rect x="704" y="289" width="9.200000000000001" height="19" fill="#efb65c" />
+<rect x="713.2" y="289" width="13.799999999999999" height="19" fill="#d6dfe7" />
+<text x="737" y="304" class="value" text-anchor="start">90.0%</text>
+<rect x="497" y="316" width="207" height="19" fill="#168375" />
+<rect x="704" y="316" width="9.200000000000001" height="19" fill="#efb65c" />
+<rect x="713.2" y="316" width="13.799999999999999" height="19" fill="#d6dfe7" />
+<text x="737" y="331" class="value" text-anchor="start">90.0%</text>
+<rect x="497" y="360" width="188.6" height="19" fill="#168375" />
+<rect x="685.6" y="360" width="32.2" height="19" fill="#efb65c" />
+<rect x="717.8000000000001" y="360" width="9.200000000000001" height="19" fill="#d6dfe7" />
+<text x="737" y="375" class="value" text-anchor="start">82.0%</text>
+<rect x="497" y="387" width="188.6" height="19" fill="#168375" />
+<rect x="685.6" y="387" width="32.2" height="19" fill="#efb65c" />
+<rect x="717.8000000000001" y="387" width="9.200000000000001" height="19" fill="#d6dfe7" />
+<text x="737" y="402" class="value" text-anchor="start">82.0%</text>
+<text x="807" y="133" class="head" text-anchor="start">5×5 robot</text>
+<rect x="807" y="147" width="174.8" height="19" fill="#168375" />
+<rect x="981.8" y="147" width="41.4" height="19" fill="#efb65c" />
+<rect x="1023.1999999999999" y="147" width="13.799999999999999" height="19" fill="#d6dfe7" />
+<text x="1047" y="162" class="value" text-anchor="start">76.0%</text>
+<rect x="807" y="174" width="174.8" height="19" fill="#168375" />
+<rect x="981.8" y="174" width="41.4" height="19" fill="#efb65c" />
+<rect x="1023.1999999999999" y="174" width="13.799999999999999" height="19" fill="#d6dfe7" />
+<text x="1047" y="189" class="value" text-anchor="start">76.0%</text>
+<rect x="807" y="218" width="66.69999999999999" height="19" fill="#168375" />
+<rect x="873.7" y="218" width="98.89999999999999" height="19" fill="#efb65c" />
+<rect x="972.6" y="218" width="64.4" height="19" fill="#d6dfe7" />
+<text x="1047" y="233" class="value" text-anchor="start">29.0%</text>
+<rect x="807" y="245" width="66.69999999999999" height="19" fill="#168375" />
+<rect x="873.7" y="245" width="98.89999999999999" height="19" fill="#efb65c" />
+<rect x="972.6" y="245" width="64.4" height="19" fill="#d6dfe7" />
+<text x="1047" y="260" class="value" text-anchor="start">29.0%</text>
+<rect x="807" y="289" width="165.6" height="19" fill="#168375" />
+<rect x="972.6" y="289" width="41.4" height="19" fill="#efb65c" />
+<rect x="1014" y="289" width="23" height="19" fill="#d6dfe7" />
+<text x="1047" y="304" class="value" text-anchor="start">72.0%</text>
+<rect x="807" y="316" width="165.6" height="19" fill="#168375" />
+<rect x="972.6" y="316" width="41.4" height="19" fill="#efb65c" />
+<rect x="1014" y="316" width="23" height="19" fill="#d6dfe7" />
+<text x="1047" y="331" class="value" text-anchor="start">72.0%</text>
+<rect x="807" y="360" width="161" height="19" fill="#168375" />
+<rect x="968" y="360" width="50.6" height="19" fill="#efb65c" />
+<rect x="1018.6" y="360" width="18.400000000000002" height="19" fill="#d6dfe7" />
+<text x="1047" y="375" class="value" text-anchor="start">70.0%</text>
+<rect x="807" y="387" width="161" height="19" fill="#168375" />
+<rect x="968" y="387" width="50.6" height="19" fill="#efb65c" />
+<rect x="1018.6" y="387" width="18.400000000000002" height="19" fill="#d6dfe7" />
+<text x="1047" y="402" class="value" text-anchor="start">70.0%</text>
+</svg>
